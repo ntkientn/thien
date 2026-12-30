@@ -1605,3 +1605,52 @@ body.practicing .visualizer-card .pacing-bars { margin-bottom: 20px; }
 @media (max-width: 768px) { .visualizer-card .phase-badge { font-size: 13px; letter-spacing: 0.5px; } }
 /* Desktop: khung thiền cao vừa đủ để nút Bắt đầu không bị đẩy khỏi màn hình */
 @media (min-width: 850px) { .practice-dashboard { align-items: start; } }
+
+/* ===== FOCUS MODE ===== */
+#tab2 .practice-dashboard { grid-template-columns: minmax(0, 1fr); }
+#tab2 #btn-start-practice { width: 100%; margin-top: 8px; }
+
+.focus-overlay { position: fixed; inset: 0; z-index: 1500; display: flex; overflow-y: auto; background: #f7f5f0;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; }
+.focus-overlay.hidden, .end-confirm.hidden { display: none; }
+.focus-overlay .visualizer-card { width: 100%; max-width: 480px; min-width: 0; margin: auto; background: transparent; border: none; box-shadow: none; box-sizing: border-box; }
+#completion-modal { z-index: 2000; }
+
+.btn-end-practice { margin-top: 24px; padding: 10px 32px; border: 1px solid #2c4a3e; border-radius: 999px; background: transparent; color: #2c4a3e; font: 600 14px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+
+.end-confirm { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; background: rgba(27, 61, 47, 0.45); }
+.end-confirm-box { width: 100%; max-width: 340px; padding: 24px; border-radius: 16px; background: #ffffff; text-align: center; color: #333d38; box-sizing: border-box; }
+.end-confirm-box button { display: block; width: 100%; margin-top: 12px; padding: 12px; border-radius: 10px; border: 1px solid #2c4a3e; background: #2c4a3e; color: #ffffff; font: 600 14px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+.end-confirm-box #btn-confirm-end { background: #ffffff; color: #2c4a3e; }
+
+#tab2 .practice-subtitle { max-width: 680px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+.end-confirm { z-index: 10; }
+
+/* Desktop: thẻ Chuẩn bị rộng bằng bảng Thống kê, chia 2 cột */
+@media (min-width: 850px) {
+    #tab2 #settings-silent:not([style*="none"]) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; align-content: start; }
+    #tab2 #settings-silent > .form-group { grid-column: 1; min-width: 0; }
+    #tab2 #settings-silent > .checklist-group { grid-column: 2; grid-row: 1 / span 3; }
+    #tab2 #settings-guided .form-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; align-items: start; }
+    #tab2 #settings-guided label { grid-column: 1 / -1; }
+    #tab2 #guided-track-info { margin-top: 0 !important; }
+    #tab2 #btn-start-practice { display: block; max-width: 360px; margin-left: auto; margin-right: auto; }
+}
+
+/* 2. Bốn pha thở dạng ô chữ */
+.focus-overlay .visualizer-card .pacing-bars:not([style*="none"]) { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 400px; margin-left: auto; margin-right: auto; }
+.focus-overlay .visualizer-card .pace-phase { width: auto; height: auto; min-width: 0; padding: 10px 4px; font-size: 13px; line-height: 1.4; border-radius: 10px; border: 1px solid #eae3d5; background: #ffffff; color: #6b7770; text-align: center; }
+.focus-overlay .visualizer-card .pace-phase.active-phase { background: #2c4a3e; border-color: #2c4a3e; color: #ffffff; transform: none; }
+
+/* 3. Nút Kết thúc màu đỏ đất như trước */
+.btn-end-practice { background: #a35c4c; border-color: #a35c4c; color: #ffffff; }
+.btn-end-practice:hover { background: #824436; }
+
+/* 1. Thiền theo chỉ dẫn: trái chọn bài và thông tin, phải mô tả */
+@media (min-width: 850px) {
+    #tab2 #settings-guided .form-group { grid-template-rows: repeat(5, auto) 1fr; }
+    #tab2 #guided-track-info { display: contents; }
+    #tab2 #guided-track-select, #tab2 #guided-info-title, #tab2 #guided-info-author, #tab2 #guided-info-duration { grid-column: 1; }
+    #tab2 #guided-info-title { margin-top: 16px; }
+    #tab2 #guided-info-desc { grid-column: 2; grid-row: 2 / 7; margin-top: 0 !important; padding: 16px; background: #f9fbf9; border: 1px solid #eae3d5; border-radius: 8px; line-height: 1.7; }
+}

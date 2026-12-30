@@ -425,6 +425,8 @@ function togglePractice() {
         // ==========================================
         clearInterval(breatheInterval);
         clearInterval(totalTimerInterval);
+        clearTimeout(transitionTimeout);
+        timerPaused = false;
         isPracticing = false;
         document.body.classList.remove("practicing");
 
@@ -465,9 +467,9 @@ function togglePractice() {
         }
 
         // --- BƯỚC 4: KÍCH HOẠT MODAL NẾU DỪNG SỚM (> 2 PHÚT) ---
-        if (!isFinishedNaturally && elapsedTime >= 120) {
-            // Đợi 0.5s cho UI kịp dọn dẹp rồi mới hiện bảng chúc mừng
-            setTimeout(() => { showCompletionModal(); }, 500);
+        if (!isFinishedNaturally) {
+            if (elapsedTime >= 120) showCompletionModal();
+            else closeFocus();
         }
     } else {
         // ==========================================
@@ -477,9 +479,6 @@ function togglePractice() {
         elapsedTime = 0;
         stopSoundPreview();
         document.body.classList.add("practicing");
-        if (window.matchMedia("(max-width: 768px)").matches) {
-            document.querySelector(".visualizer-card").scrollIntoView({ behavior: "smooth", block: "start" });
-        }
         sessionStartTime = new Date(); // THÊM DÒNG NÀY: Chốt giờ bắt đầu
 
         startBtn.innerText = "Dừng lại";
@@ -528,7 +527,7 @@ function togglePractice() {
                 if (totalTimeRemaining <= 0) {
                     togglePractice();
                     playPhaseSound(528, 2.5, 'sine'); // Báo chuông kết thúc nhẹ nhàng
-                    setTimeout(() => { showCompletionModal(); }, 3000);
+                    showCompletionModal(); // Lưu ngay khi hết giờ
                 }
             }, 1000);
 
@@ -585,6 +584,7 @@ function startBreathingEngine(chosenPace, totalCycleSeconds) {
     }, 1000);
 
     totalTimerInterval = setInterval(() => {
+        if (timerPaused) return; // Đang phát lời dẫn thì không đếm
         totalTimeRemaining--;
         elapsedTime++; // Tính thời gian trôi qua cho 2 phút thở hộp
         updateTimerDisplay(totalTimeRemaining);
@@ -599,12 +599,7 @@ function startBreathingEngine(chosenPace, totalCycleSeconds) {
             togglePractice();
             
             playPhaseSound(528, 2.5, 'sine'); 
-            setTimeout(() => { 
-                voiceEnd.currentTime = 0;
-                voiceEnd.play(); 
-            }, 2000); 
-            
-            setTimeout(() => { showCompletionModal(); }, 10000);
+            finishWithVoice();
         }
     }, 1000);
 }
@@ -616,7 +611,10 @@ function transitionToMeditation() {
     
     // 2. Phát MỘT tiếng chuông duy nhất và chờ 2 giây để phát giọng nói
     playPhaseSound(432, 2.5, 'sine');
-    setTimeout(() => { voiceTransition.play(); }, 2000);
+    timerPaused = true;
+    transitionTimeout = setTimeout(() => {
+        playThen(voiceTransition, 100000, () => { timerPaused = false; });
+    }, 2000);
     
     // 3. Cập nhật UI sang Giai đoạn Chuyển giao -> Thiền định
     const phaseBadge = document.getElementById("phase-indicator");
@@ -672,14 +670,14 @@ function executeFixedBreathingStep(pace) {
 // --- HỆ THỐNG MODAL ĐÁNH GIÁ SAU THIỀN ---
 let selectedBenefits = [];
 
-function showCompletionModal() {
+function showCompletionModal(alreadySaved) {
     // 1. TỰ ĐỘNG LƯU NGAY (Đề phòng người dùng ngủ quên hoặc tắt ngang)
-    saveMeditationSession([]);
+    if (!alreadySaved) saveMeditationSession([]);
     
     // 2. Lấy ID của chính phiên vừa lưu để chuyển sang chế độ "Ghi đè" (Edit). 
     // Nếu lát nữa user chọn Benefit và bấm "Lưu ghi nhận", hệ thống sẽ update record này thay vì tạo mới.
     let history = JSON.parse(localStorage.getItem('zenPracticeHistory')) || [];
-    if (history.length > 0) {
+    if (!alreadySaved && history.length > 0) {
         editingRecordId = history[history.length - 1].id;
     }
 
@@ -710,6 +708,7 @@ document.getElementById('benefit-chips').addEventListener('click', (e) => {
 // Xử lý nút LƯU
 document.getElementById('btn-save-modal').addEventListener('click', () => {
     saveMeditationSession(selectedBenefits);
+    closeFocus();
     document.getElementById('completion-modal').classList.add('hidden');
     
     // Đợi modal mờ đi một chút (0.3 giây) để không bị giật cục, rồi refresh trang
@@ -718,7 +717,8 @@ document.getElementById('btn-save-modal').addEventListener('click', () => {
 
 // Xử lý nút BỎ QUA 
 document.getElementById('btn-skip-modal').addEventListener('click', () => {
-    saveMeditationSession([]);
+    editingRecordId = null;
+    closeFocus();
     document.getElementById('completion-modal').classList.add('hidden');
     
     // Tương tự, đợi 0.3s rồi refresh
@@ -2005,7 +2005,7 @@ function goToPractice() {
         .scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-// ===== NGHE THỬ ÂM THANH NỀN (10 giây, nhỏ dần ở cuối) =====
+// ===== NGHE THỬ ÂM THANH NỀN (15 giây, nhỏ dần ở cuối) =====
 const previewPlayer = new Audio();
 let previewTimers = [];
 
@@ -2029,11 +2029,137 @@ function toggleSoundPreview() {
 
     // iPhone không cho chỉnh volume bằng code, khi đó nhạc chỉ dừng lại
     for (let step = 1; step <= 8; step++) {
-        previewTimers.push(setTimeout(() => { previewPlayer.volume = 0.8 * (1 - step / 8); }, 8000 + step * 230));
+        previewTimers.push(setTimeout(() => { previewPlayer.volume = 0.8 * (1 - step / 8); }, 13000 + step * 230));
     }
-    previewTimers.push(setTimeout(stopSoundPreview, 10000));
+    previewTimers.push(setTimeout(stopSoundPreview, 15000));
 }
 
 previewPlayer.addEventListener("ended", stopSoundPreview);
 document.getElementById("bg-music").addEventListener("change", stopSoundPreview);
 document.getElementById("mode-guided").addEventListener("click", stopSoundPreview);
+
+// ===== FOCUS MODE: màn hình thiền toàn màn hình =====
+let wakeLock = null;
+
+function keepScreenOn() {
+    if (!navigator.wakeLock) return;
+    navigator.wakeLock.request("screen").then(lock => {
+        wakeLock = lock;
+        if (!isPracticing) releaseScreen();
+    }).catch(() => {});
+}
+
+function releaseScreen() {
+    if (wakeLock) wakeLock.release().catch(() => {});
+    wakeLock = null;
+}
+
+function startFocus() {
+    if (isPracticing) return;
+    // Chờ data.json tải xong mới cho bắt đầu bài có chỉ dẫn
+    const guided = document.getElementById("mode-guided").classList.contains("active");
+    if (guided && !(siteData && siteData.guided_meditations)) return;
+
+    document.getElementById("focus-overlay").classList.remove("hidden");
+    document.body.classList.add("no-scroll");
+    document.documentElement.classList.add("no-scroll");
+    history.pushState({ focus: true }, "");
+    togglePractice();
+    keepScreenOn();
+}
+
+function closeFocus() {
+    releaseScreen();
+    const overlay = document.getElementById("focus-overlay");
+    if (overlay.classList.contains("hidden")) return;
+    overlay.classList.add("hidden");
+    document.getElementById("end-confirm").classList.add("hidden");
+    document.body.classList.remove("no-scroll");
+    document.documentElement.classList.remove("no-scroll");
+    if (history.state && history.state.focus) history.back();
+}
+
+function askToEnd() {
+    if (skipClosingVoice) return skipClosingVoice(); // Ngắt lời kết: hiện bảng ngay
+    document.getElementById("end-confirm-text").innerText = elapsedTime >= 120
+        ? "Bạn muốn kết thúc buổi thiền?"
+        : "Buổi tập chưa đủ 2 phút nên sẽ không được lưu. Bạn vẫn muốn kết thúc?";
+    document.getElementById("end-confirm").classList.remove("hidden");
+}
+
+document.getElementById("btn-end-practice").addEventListener("click", askToEnd);
+document.getElementById("btn-continue").addEventListener("click", () => {
+    document.getElementById("end-confirm").classList.add("hidden");
+});
+document.getElementById("btn-confirm-end").addEventListener("click", () => {
+    document.getElementById("end-confirm").classList.add("hidden");
+    if (isPracticing) togglePractice();
+});
+
+// Hết giờ trong lúc đang hỏi thì ẩn hộp hỏi
+new MutationObserver(() => {
+    if (!document.body.classList.contains("practicing")) document.getElementById("end-confirm").classList.add("hidden");
+}).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+// Nút Back trên điện thoại: hỏi lại, không thoát ngang
+window.addEventListener("popstate", () => {
+    if (isPracticing || skipClosingVoice) {
+        history.pushState({ focus: true }, "");
+        askToEnd();
+    } else {
+        closeFocus();
+    }
+});
+
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && isPracticing) keepScreenOn();
+});
+
+// ===== LỜI DẪN: đồng hồ và bảng ghi nhận chờ lời nói kết thúc =====
+let timerPaused = false;
+let transitionTimeout = null;
+let skipClosingVoice = null;
+
+// Phát lời dẫn, gọi done đúng 1 lần khi: đọc xong, bị ngắt, bị chặn hoặc quá thời gian chờ
+function playThen(voice, maxWait, done) {
+    let finished = false;
+    const finish = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(guard);
+        voice.removeEventListener("ended", finish);
+        voice.removeEventListener("pause", finish);
+        done();
+    };
+    const guard = setTimeout(finish, maxWait);
+    voice.addEventListener("ended", finish);
+    voice.addEventListener("pause", finish);
+    voice.currentTime = 0;
+    const playing = voice.play();
+    if (playing) playing.catch(finish);
+    return finish;
+}
+
+function finishWithVoice() {
+    // Lưu trước để không mất buổi tập nếu đóng trang giữa chừng
+    saveMeditationSession([]);
+    const history = JSON.parse(localStorage.getItem("zenPracticeHistory")) || [];
+    editingRecordId = history[history.length - 1].id;
+
+    updateTimerDisplay(0);
+    document.getElementById("breath-status").innerText = "Buổi thiền đã hoàn tất";
+    document.getElementById("audio-hint").classList.add("fade-out");
+    document.getElementById("pacing-bars-container").classList.add("fade-out");
+
+    const openModal = () => {
+        if (!skipClosingVoice) return;
+        skipClosingVoice = null;
+        voiceEnd.pause();
+        showCompletionModal(true);
+    };
+    let voiceTimer = null;
+    skipClosingVoice = () => { clearTimeout(voiceTimer); openModal(); };
+    voiceTimer = setTimeout(() => {
+        playThen(voiceEnd, 40000, openModal);
+    }, 2000);
+}

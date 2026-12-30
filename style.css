@@ -1656,3 +1656,166 @@ html.no-scroll, body.no-scroll {
     color: #8b9991;
     margin-top: 8px;
 }
+
+/* ===== Header ===== */
+.site-header { box-sizing: border-box; padding: 24px 16px 18px; text-align: center; }
+
+.site-header .brand {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 6px;
+}
+.site-header .brand-logo { width: 44px; height: 44px; }
+.site-header .brand-title {
+  margin: 0;
+  min-width: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  line-height: 1.2;
+  letter-spacing: 4px;
+  color: #2c4a3e;
+}
+.site-header .brand-tagline {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #48725e;
+}
+
+@media (max-width: 768px) {
+  .site-header { padding: 12px 12px 10px; }
+  .site-header .brand { column-gap: 10px; row-gap: 0; }
+  .site-header .brand-logo { grid-row: 1 / span 2; width: 40px; height: 40px; }
+  .site-header .brand-title { font-size: 1.5rem; letter-spacing: 2px; text-align: left; }
+  .site-header .brand-tagline { grid-column: 2; font-size: 0.8rem; letter-spacing: 0.5px; text-align: left; }
+  .site-header .tagline-extra { display: none; }
+}
+
+/* ===== Tab navigation: gạch chân ===== */
+nav.tab-container { gap: 8px; padding: 0 12px !important; }
+
+nav.tab-container .tab-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 10px 18px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #6f7a74;
+  -webkit-tap-highlight-color: transparent;
+}
+nav.tab-container .tab-button.active {
+  background: none;
+  box-shadow: none;
+  color: #2c4a3e !important;
+}
+nav.tab-container .tab-button.active::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 0;
+  height: 2px;
+  background: #2c4a3e;
+}
+nav.tab-container .tab-button:focus-visible { outline: 2px solid #48725e; outline-offset: -4px; }
+
+.tab-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Mobile: thanh tab ở đáy, vùng ngón cái */
+@media (max-width: 768px) {
+  nav.tab-container {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0;
+    right: 0;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding: 0 0 env(safe-area-inset-bottom, 0px) !important;
+    background-color: rgba(255, 255, 255, 0.94) !important;
+    border-top: 1px solid #eae3d5;
+    border-bottom: none !important;
+  }
+  nav.tab-container .tab-button {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 60px;
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+  nav.tab-container .tab-button.active::after { top: 0; bottom: auto; left: 28%; right: 28%; }
+  .tab-icon { width: 24px; height: 24px; }
+
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+
+  /* Ẩn thanh tab khi popup đang mở để không che nút Lưu */
+  body:has(.modal-overlay:not(.hidden)) nav.tab-container { display: none !important; }
+}
+
+/* Mobile: làm rõ tab đang chọn */
+@media (max-width: 768px) {
+  nav.tab-container .tab-button { font-weight: 500; color: #6f7a74; }
+
+  nav.tab-container .tab-button.active {
+    font-weight: 600;
+    color: #1b3d2f !important;
+  }
+  nav.tab-container .tab-button.active::after {
+    left: 20%;
+    right: 20%;
+    height: 4px;
+    border-radius: 0 0 4px 4px;
+  }
+
+  nav.tab-container .tab-icon {
+    box-sizing: border-box;
+    width: 56px;
+    height: 30px;
+    padding: 3px 16px;
+    border-radius: 999px;
+  }
+  nav.tab-container .tab-button.active .tab-icon {
+    background: #dcebdf;
+    stroke-width: 2;
+  }
+}
+
+/* Desktop: làm rõ tab đang chọn */
+@media (min-width: 769px) {
+  nav.tab-container .tab-button { font-weight: 500; }
+  nav.tab-container .tab-button:hover { background: #f1eee6; }
+
+  nav.tab-container .tab-button.active {
+    background: #dcebdf;
+    color: #1b3d2f !important;
+    font-weight: 600;
+  }
+  nav.tab-container .tab-button.active::after {
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+  nav.tab-container .tab-button.active .tab-icon { stroke-width: 2; }
+}

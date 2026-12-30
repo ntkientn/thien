@@ -240,6 +240,7 @@ function switchTab(tabIndex) {
     }
     // THÊM DÒNG NÀY: Ghi nhớ Tab hiện tại đang mở
     localStorage.setItem('activeTab', tabIndex);
+    window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 /* ==========================================================================

@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='lotusPink' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff8fae'/%3E%3Cstop offset='40%25' stop-color='%23f0537e'/%3E%3Cstop offset='100%25' stop-color='%23b01842'/%3E%3C/linearGradient%3E%3ClinearGradient id='lotusPinkDark' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23d83d66'/%3E%3Cstop offset='100%25' stop-color='%237a0c2a'/%3E%3C/linearGradient%3E%3ClinearGradient id='leafGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23488f6a'/%3E%3Cstop offset='100%25' stop-color='%231d4732'/%3E%3C/linearGradient%3E%3ClinearGradient id='goldCenter' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffe38a'/%3E%3Cstop offset='100%25' stop-color='%23cf982a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1.5' y='1.5' width='97' height='97' rx='22' fill='%23ffffff' stroke='%232c4a3e' stroke-width='3'/%3E%3Cpath d='M10 80 C20 62 80 62 90 80 C70 94 30 94 10 80 Z' fill='url(%23leafGrad)' stroke='%232c4a3e' stroke-width='1.5'/%3E%3Cpath d='M25 81 Q50 94 75 81' stroke='%231d4732' stroke-width='1.5' fill='none'/%3E%3Cpath d='M50 83 L50 95' stroke='%232c4a3e' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M50 78 C16 75 -2 55 2 34 C18 36 38 54 50 78 Z' fill='url(%23lotusPinkDark)'/%3E%3Cpath d='M50 78 C84 75 102 55 98 34 C82 36 62 54 50 78 Z' fill='url(%23lotusPinkDark)'/%3E%3Cpath d='M50 80 C22 68 11 36 21 16 C37 26 46 56 50 80 Z' fill='url(%23lotusPink)'/%3E%3Cpath d='M50 80 C78 68 89 36 79 16 C63 26 54 56 50 80 Z' fill='url(%23lotusPink)'/%3E%3Cpath d='M50 82 C30 54 30 18 50 4 C70 18 70 54 50 82 Z' fill='url(%23lotusPink)'/%3E%3Cpath d='M50 80 C36 62 34 38 50 32 C66 38 64 62 50 80 Z' fill='%23ff9ebb'/%3E%3Cpath d='M36 76 C42 80 58 80 64 76' stroke='%23ffe38a' stroke-width='2' fill='none'/%3E%3Cellipse cx='50' cy='44' rx='9' ry='6' fill='url(%23goldCenter)' stroke='%23b01842' stroke-width='0.8'/%3E%3Ccircle cx='46' cy='43.5' r='1.2' fill='%23801230'/%3E%3Ccircle cx='50' cy='42' r='1.2' fill='%23801230'/%3E%3Ccircle cx='54' cy='43.5' r='1.2' fill='%23801230'/%3E%3Ccircle cx='48' cy='46' r='1.2' fill='%23801230'/%3E%3Ccircle cx='52' cy='46' r='1.2' fill='%23801230'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Charm:wght@700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -76,7 +76,11 @@
                 <span class="quote-icon">“</span>
                 <p id="daily-quote" class="quote-text">Đang tải châm ngôn sống an nhiên...</p>
                 <div class="quote-divider"></div>
-                <button class="btn-secondary" onclick="loadRandomQuote()"><span class="zoom-emoji">🪄</span> Xem thêm </button>
+                <button class="btn-secondary" onclick="loadRandomQuote()">Xem thêm </button>
+            </div>
+
+            <div class="go-practice">
+                <button type="button" class="zen-link" onclick="goToPractice()">Vào thiền, tìm về tĩnh tại an nhiên</button>
             </div>
 
             <!-- Featured Article Section -->
@@ -89,6 +93,36 @@
                 <!-- Dynamically populated from JSON -->
             </article>
             
+            <!-- YOUTUBE RECOMMENDATIONS SECTION (SHARED VALUE) -->
+            <footer class="youtube-section">
+                <div class="section-title-wrapper">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; color: #2c4a3e;">▶ Video hữu ích cho thực tập Thiền</h3>
+                    <p style="color: #666; font-size: 13px;">Tuyển chọn những video hướng dẫn thiền định, điều hòa hơi thở, tâm an trí sáng.</p>
+                </div>
+                <div class="youtube-grid">
+                    <a href="https://www.youtube.com/watch?v=inpok4MKVLM" target="_blank" class="yt-link-card">
+                        <span class="yt-icon">▶</span>
+                        <div>
+                            <h4>Thiền Chánh Niệm Cho Người Mới Bắt Đầu</h4>
+                            <p>Hướng dẫn chi tiết từng tư thế ngồi và điều hướng suy nghĩ căn bản.</p>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=Kz7vK6_OndY" target="_blank" class="yt-link-card">
+                        <span class="yt-icon">▶</span>
+                        <div>
+                            <h4>Âm Nhạc Tần Số Chữa Lành Độc Đáo 432Hz</h4>
+                            <p>Nhạc sóng não thư giãn, giải tỏa stress tích tụ và giúp ngủ sâu giấc.</p>
+                        </div>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=F28MGLlpP90" target="_blank" class="yt-link-card">
+                        <span class="yt-icon">▶</span>
+                        <div>
+                            <h4>Bài Thiền Buông Thư Giải Tỏa Sự Giận Dữ</h4>
+                            <p>Phương pháp làm dịu hệ thần kinh khi gặp những cảm xúc bất an, tiêu cực.</p>
+                        </div>
+                    </a>
+                </div>
+            </footer>
         </section>
 
 
@@ -105,7 +139,7 @@
                     <h3 class="config-title">
                         Cấu Hình Bài Tập 
                         <div class="tooltip-wrapper">
-                            <span class="hint-icon">❓</span>
+                            <span class="hint-icon">?</span>
                             <div class="tooltip-content" style="width: 320px; padding: 18px;">
                                 <div style="font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 10px;">
                                     Cơ chế hoạt động:
@@ -142,7 +176,7 @@
                     <!-- === KHU VỰC 1: CÀI ĐẶT THIỀN TĨNH LẶNG (Mặc định hiển thị) === -->
                     <div id="settings-silent">
                         <div class="form-group">
-                            <label for="bg-music"><b>🎵 Âm thanh nền:</b></label>
+                            <label for="bg-music"><b>Âm thanh nền:</b></label>
                             <select id="bg-music">
                             <option value="bgmusic/Calima - Full Moon (freetouse.com).mp3" selected>Full Moon - Calima</option>
                             <option value="bgmusic/Tieng chuong chua.mp3">Tiếng chuông ngân mỗi 30 giây</option>
@@ -166,7 +200,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="breath-pace"><span class="zoom-emoji">↔</span> Khung Nhịp Thở (số giây):</label>
+                            <label for="breath-pace">Khung Nhịp Thở (số giây):</label>
                             <select id="breath-pace">
                                 <option value="4" selected>4 - 4 - 4 - 4 (Chuẩn - Giúp bình ổn)</option>
                                 <option value="5">5 - 5 - 5 - 5 (Thở sâu hơn - Tĩnh tâm)</option>
@@ -175,7 +209,7 @@
                         </div>
                         
                         <div class="form-group">
-                            <label for="practice-duration"><span class="zoom-emoji">⏱</span> Chọn Thời Lượng:</label>
+                            <label for="practice-duration">Chọn Thời Lượng:</label>
                             <select id="practice-duration">
                             <option value="180">3 Phút (Giảm căng thẳng cấp tốc)</option>
                             <option value="300" selected>5 Phút (Bình ổn tâm trí)</option>
@@ -187,7 +221,7 @@
                         </div>
 
                         <div class="form-group checklist-group">
-                            <label><b><span class="zoom-emoji">👇</span> Chuẩn bị trước khi thiền:</b></label>
+                            <label><b>Chuẩn bị trước khi thiền:</b></label>
                             <ul>
                                 <li>✓ Ngồi thẳng lưng, thả lỏng vai và cơ mặt.</li>
                                 <li>✓ Nhắm mắt lại và hướng sự chú ý vào đầu mũi.</li>
@@ -207,8 +241,8 @@
                             <!-- Hộp thông tin chi tiết bài thiền -->
                             <div id="guided-track-info" style="margin-top: 12px; padding: 12px; background: #f9fbf9; border-radius: 8px; border: 1px solid #eef2ef;">
                                 <div style="font-size: 16px; color: #2c4a3e; font-weight: 700;" id="guided-info-title">Tên bài thiền</div>
-                                <div style="font-size: 14px; color: #333; margin-top: 4px;" id="guided-info-author">🎙️ Hướng dẫn: --</div>
-                                <div style="font-size: 14px; color: #333; margin-top: 4px;" id="guided-info-duration">⏳ Thời lượng: -- phút</div>
+                                <div style="font-size: 14px; color: #333; margin-top: 4px;" id="guided-info-author">Hướng dẫn: --</div>
+                                <div style="font-size: 14px; color: #333; margin-top: 4px;" id="guided-info-duration">Thời lượng: -- phút</div>
                                 <div style="font-size: 14px; color: #444; margin-top: 8px; font-style: italic;" id="guided-info-desc">Mô tả bài thiền...</div>
                             </div>
                         </div>
@@ -218,7 +252,7 @@
 
                 <!-- Right Interaction Display (Optimized for both keeping open or closing eyes) -->
                 <div class="visualizer-card">
-                    <button style="letter-spacing:1px" id="btn-start-practice" class="btn-success" onclick="togglePractice()"><span class="zoom-emoji">🧘</span> Bắt Đầu Thiền</button>
+                    <button style="letter-spacing:1px" id="btn-start-practice" class="btn-success" onclick="togglePractice()">Bắt Đầu Thiền</button>
                     
                     <div id="phase-indicator" class="phase-badge hidden">Giai đoạn 1: Luyện Thở</div>
                     
@@ -238,7 +272,7 @@
                         <div class="breathing-state-text" id="circle-text-label">Hơi thở</div>
                     </div>
                     <p class="audio-hint-notice" id="audio-hint">
-                        ❗ <b>Lưu ý:</b> Nhớ lắng nghe âm thanh hướng dẫn nhịp thở ở 2 phút đầu. Giai đoạn sau, hãy buông xả để hơi thở diễn ra hoàn toàn tự nhiên.
+                        <b>Lưu ý:</b> Nhớ lắng nghe âm thanh hướng dẫn nhịp thở ở 2 phút đầu. Giai đoạn sau, hãy buông xả để hơi thở diễn ra hoàn toàn tự nhiên.
                     </p>
                 </div>
             </div>
@@ -248,10 +282,10 @@
                 <div style="padding: 24px 24px 0 24px;">
                     <div style="display: flex; background: #f0f2f1; border-radius: 10px; padding: 4px;">
                         <button id="tab-stats" class="segment-btn active" style="flex: 1; padding: 8px 0; border: none; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.1); color: #2c4a3e; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s ease;">
-                            📊 Thống kê
+                            Thống kê
                         </button>
                         <button id="tab-history" class="segment-btn" style="flex: 1; padding: 8px 0; border: none; border-radius: 8px; background: transparent; color: #888; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s ease;">
-                            🕒 Lịch sử
+                            Lịch sử
                         </button>
                     </div>
                 </div>
@@ -385,7 +419,7 @@
                         <div class="dash-card" style="grid-column: 1 / -1;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
                                 <div class="dash-card-header" style="margin-bottom: 0;">Thành quả từ thiền tập</div>
-                                <div style="font-size: 12px; color: #888; font-weight: 600; cursor: pointer;" onclick="openCategoryModal('benefit')">Xem tất cả ❯</div>
+                                <div style="font-size: 12px; color: #888; font-weight: 600; cursor: pointer;" onclick="openCategoryModal('benefit')">Xem tất cả ›</div>
                             </div>
                             
                             <!-- Row chứa các badge dạng cuộn ngang -->
@@ -406,12 +440,12 @@
                 <div style="display: flex; justify-content: center; gap: 50px; padding: 24px 0 10px 0; border-top: 1px dashed #eae3d5; margin-top: 10px;">
                     
                     <button id="btn-import-csv" style="background: transparent; border: none; color: #888; font-size: 13px; font-weight: 600; cursor: pointer; transition: color 0.2s;">
-                        📂 Nhập file CSV
+                        Nhập file CSV
                     </button>
                     <!-- Input ẩn để chọn file -->
                     <input type="file" id="file-import-csv" accept=".csv" style="display: none;">
                     <button id="btn-export-csv" style="background: transparent; border: none; color: #888; font-size: 13px; font-weight: 600; cursor: pointer; transition: color 0.2s;">
-                        🔻 Xuất file CSV
+                        Xuất file CSV
                     </button>
                 </div>
 
@@ -422,7 +456,7 @@
         <div id="completion-modal" class="modal-overlay hidden">
             <div class="modal-content edit-modal-content">
                 
-                <h3 class="modal-title">✨ Chúc mừng bạn!</h3>
+                <h3 class="modal-title">Chúc mừng bạn!</h3>
                 <p class="modal-desc">Bạn vừa dành tặng bản thân một khoảng lặng tuyệt vời. Hãy ghi nhận những chuyển biến tích cực lúc này (có thể chọn nhiều):</p>
                 
                 <div class="benefit-chips" id="benefit-chips">
@@ -548,7 +582,7 @@
                             <label class="radio-option"><input type="radio" name="q10" value="1"> Thường xuyên dành thời gian đi bộ, tưới cây, tận hưởng không khí thiên nhiên trong lành.</label>
                         </div>
 
-                        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px; font-size: 16px;">📊 Gửi Câu Trả Lời & Xem Kết Quả</button>
+                        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px; font-size: 16px;">Gửi Câu Trả Lời & Xem Kết Quả</button>
                     </form>
                 </div>
 
@@ -559,58 +593,27 @@
                         <div class="score-badge" id="score-number">0 / 40</div>
                         <p class="score-status" id="score-status-text">Trạng thái tâm trí</p>
                         <div class="advice-box" id="advice-text">Lời khuyên của chuyên gia sẽ hiển thị tại đây...</div>
-                        <button class="btn-secondary" style="width:100%; margin-top:10px;" onclick="resetSurveyForm()">🔄 Làm Lại Khảo Sát</button>
+                        <button class="btn-secondary" style="width:100%; margin-top:10px;" onclick="resetSurveyForm()">Làm Lại Khảo Sát</button>
                     </div>
 
                     <div class="history-card">
-                        <h3>📈 Lịch Sử Biến Chuyển Tâm Trí</h3>
+                        <h3>Lịch Sử Biến Chuyển Tâm Trí</h3>
                         <p class="history-intro">Kết quả các lần khảo sát trước được lưu tại đây để bạn theo dõi sự chuyển hóa:</p>
                         <ul id="history-list" class="history-list-items">
                             <li class="empty-history">Chưa có dữ liệu khảo sát trước đó. Hãy hoàn thành bài test đầu tiên!</li>
                         </ul>
-                        <button class="btn-danger-light" onclick="clearSurveyHistory()">🗑️ Xóa Lịch Sử</button>
+                        <button class="btn-danger-light" onclick="clearSurveyHistory()">Xóa Lịch Sử</button>
                     </div>
                 </div>
             </div>
         </section>
-
-        <!-- YOUTUBE RECOMMENDATIONS SECTION (SHARED VALUE) -->
-        <footer class="youtube-section">
-            <div class="section-title-wrapper">
-                <h3 style="font-family: 'Playfair Display', serif; font-size: 22px; color: #2c4a3e;">▶ Video hữu ích cho thực tập Thiền</h3>
-                <p style="color: #666; font-size: 13px;">Tuyển chọn những video hướng dẫn thiền định, điều hòa hơi thở, tâm an trí sáng.</p>
-            </div>
-            <div class="youtube-grid">
-                <a href="https://www.youtube.com/watch?v=inpok4MKVLM" target="_blank" class="yt-link-card">
-                    <span class="yt-icon">▶</span>
-                    <div>
-                        <h4>Thiền Chánh Niệm Cho Người Mới Bắt Đầu</h4>
-                        <p>Hướng dẫn chi tiết từng tư thế ngồi và điều hướng suy nghĩ căn bản.</p>
-                    </div>
-                </a>
-                <a href="https://www.youtube.com/watch?v=Kz7vK6_OndY" target="_blank" class="yt-link-card">
-                    <span class="yt-icon">▶</span>
-                    <div>
-                        <h4>Âm Nhạc Tần Số Chữa Lành Độc Đáo 432Hz</h4>
-                        <p>Nhạc sóng não thư giãn, giải tỏa stress tích tụ và giúp ngủ sâu giấc.</p>
-                    </div>
-                </a>
-                <a href="https://www.youtube.com/watch?v=F28MGLlpP90" target="_blank" class="yt-link-card">
-                    <span class="yt-icon">▶</span>
-                    <div>
-                        <h4>Bài Thiền Buông Thư Giải Tỏa Sự Giận Dữ</h4>
-                        <p>Phương pháp làm dịu hệ thần kinh khi gặp những cảm xúc bất an, tiêu cực.</p>
-                    </div>
-                </a>
-            </div>
-        </footer>
 
         <!-- MODAL TỦ TRƯNG BÀY HUY HIỆU (TROPHY ROOM) -->
         <div id="trophy-modal" class="modal-overlay hidden">
             <div class="modal-content trophy-modal-content">
                 
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                    <h3 class="modal-title" id="universal-modal-title" style="margin: 0;">🏅 Dấu ấn hành trình</h3>
+                    <h3 class="modal-title" id="universal-modal-title" style="margin: 0;">Dấu ấn hành trình</h3>
                     <button id="btn-close-trophy" style="background: none; border: none; font-size: 24px; color: #888; cursor: pointer;">&times;</button>
                 </div>
                 

@@ -74,7 +74,7 @@ function renderBenefitChipsUI() {
         htmlContent += `<div class="chip-group-container">`;
         
         category.items.forEach(item => {
-            htmlContent += `<button class="chip" data-value="${item.value}">${item.label}</button>`;
+            htmlContent += `<button class="chip" data-value="${item.value}">${item.value}</button>`;
         });
         
         htmlContent += `</div>`; // Đóng flexbox của nhóm
@@ -190,7 +190,7 @@ function loadRandomArticle() {
             <h3 class="article-title" style="margin-top: 8px; margin-bottom: 5px;">${article.title}</h3>
             
             <p class="article-source" style="font-size: 13px; color: #6a8276; font-style: italic; margin-bottom: 15px;">
-                ✍️ Nguồn: ${article.source}
+                Nguồn: ${article.source}
             </p>
 
             <p class="article-para summary-box" style="font-weight: 600; color: #2c4a3e; margin-bottom: 15px; border-left: 3px solid #2c4a3e; padding-left: 10px;">
@@ -202,7 +202,7 @@ function loadRandomArticle() {
             </div>
 
             <div class="text-center" style="margin-top: 30px;">
-                <button class="btn-primary" onclick="loadRandomArticle()"><span class="zoom-emoji">📖</span> Đọc bài viết khác</button>
+                <button class="btn-primary" onclick="loadRandomArticle()">Đọc bài viết khác</button>
             </div>
         </div>
     `;
@@ -359,8 +359,8 @@ function updateGuidedTrackInfo(index) {
     if (!track) return;
     
     document.getElementById("guided-info-title").innerText = track.title;
-    document.getElementById("guided-info-author").innerText = `🎙️ Hướng dẫn: ${track.author}`;
-    document.getElementById("guided-info-duration").innerText = `⏳ Thời lượng: ${track.durationMinutes} phút`;
+    document.getElementById("guided-info-author").innerText = `Hướng dẫn: ${track.author}`;
+    document.getElementById("guided-info-duration").innerText = `Thời lượng: ${track.durationMinutes} phút`;
     document.getElementById("guided-info-desc").innerText = track.desc;
 
     // Kích hoạt đổi số phút trên mặt đồng hồ lớn
@@ -434,7 +434,7 @@ function togglePractice() {
         voiceTransition.pause(); voiceTransition.currentTime = 0;
         voiceEnd.pause(); voiceEnd.currentTime = 0;
 
-        startBtn.innerText = "🧘 Bắt Đầu Thiền";
+        startBtn.innerText = "Bắt Đầu Thiền";
         startBtn.classList.remove("active-stop");
 
         resetBreathingVisuals();
@@ -475,7 +475,7 @@ function togglePractice() {
         elapsedTime = 0;
         sessionStartTime = new Date(); // THÊM DÒNG NÀY: Chốt giờ bắt đầu
 
-        startBtn.innerText = "🛑 Dừng lại";
+        startBtn.innerText = "Dừng lại";
         startBtn.classList.add("active-stop");
 
         // Khóa các nút chọn để không bị lỗi click nhầm lúc đang thiền
@@ -491,7 +491,7 @@ function togglePractice() {
             updateTimerDisplay(totalTimeRemaining);
 
             phaseBadge.classList.remove("hidden");
-            phaseBadge.innerText = `🎧 Đang phát: ${track.title}`;
+            phaseBadge.innerText = `Đang phát: ${track.title}`;
 
             document.getElementById("breath-status").innerHTML = "<br><b>Hãy nhắm mắt và thả lỏng...</b>";
             document.getElementById("circle-text-label").innerText = "Tâm An";
@@ -932,15 +932,15 @@ function generateHistoryHTML(historyArray) {
                     
                     <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;">
                         <strong style="color: #2c4a3e; font-size: 16px; letter-spacing: 0.3px;">
-                            📅 ${dateStr}
+                            ${dateStr}
                         </strong>
                         <span style="color: #888; font-size: 13px;">
-                            lúc ${timeStr} <span style="margin: 0 4px; color: #ddd;">•</span> ⏳ ${session.duration} Phút ${titleHtml}
+                            lúc ${timeStr} <span style="margin: 0 4px; color: #ddd;">•</span> ${session.duration} Phút ${titleHtml}
                         </span>
                     </div>
 
                     <button class="btn-edit-record" data-id="${session.id}" style="background: transparent; border: none; color: #aaa; font-size: 13px; cursor: pointer; white-space: nowrap;">
-                        <span style="text-decoration: underline;">✏️</span>
+                        <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Sửa"><path d="M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3"/></svg></span>
                     </button>
                 </div>
                 
@@ -1018,14 +1018,14 @@ document.getElementById('file-import-csv').addEventListener('change', (event) =>
         // Tách file thành từng dòng
         const lines = cleanText.split('\n').filter(line => line.trim() !== '');
         if (lines.length <= 1) {
-            alert("❌ Lỗi: File CSV trống hoặc không có dữ liệu.");
+            alert("Lỗi: File CSV trống hoặc không có dữ liệu.");
             return;
         }
 
         // BẢO MẬT: Kiểm tra Header xem có đúng chuẩn của app không (ngăn user nạp nhầm file CSV của app khác)
         const header = lines[0].toLowerCase();
         if (!header.includes("id") || !header.includes("iso_date")) {
-            alert("❌ Lỗi: Cấu trúc file CSV không hợp lệ hoặc bạn đã xóa mất các cột kỹ thuật (ID, ISO_Date).");
+            alert("Lỗi: Cấu trúc file CSV không hợp lệ hoặc bạn đã xóa mất các cột kỹ thuật (ID, ISO_Date).");
             return;
         }
 
@@ -1072,7 +1072,7 @@ document.getElementById('file-import-csv').addEventListener('change', (event) =>
         }
 
         if (hasError) {
-            alert("❌ Lỗi: Dữ liệu bên trong file đã bị hỏng hoặc bạn đã nhập sai định dạng số. Vui lòng kiểm tra lại file Excel.");
+            alert("Lỗi: Dữ liệu bên trong file đã bị hỏng hoặc bạn đã nhập sai định dạng số. Vui lòng kiểm tra lại file Excel.");
         } else if (importedHistory.length > 0) {
             // THUẬT TOÁN HỢP NHẤT (MERGE) DỮ LIỆU
             let currentHistory = JSON.parse(localStorage.getItem('zenPracticeHistory')) || [];
@@ -1091,14 +1091,14 @@ document.getElementById('file-import-csv').addEventListener('change', (event) =>
             });
 
             if (newRecordsCount === 0) {
-                alert("✨ Không có dữ liệu mới nào được thêm. Toàn bộ lịch sử trong file CSV đã tồn tại trên máy của bạn.");
+                alert("Không có dữ liệu mới nào được thêm. Toàn bộ lịch sử trong file CSV đã tồn tại trên máy của bạn.");
             } else {
                 // Sắp xếp lại toàn bộ lịch sử theo đúng dòng thời gian (Từ cũ nhất đến mới nhất)
                 currentHistory.sort((a, b) => a.id - b.id);
                 
                 // Lưu ngược lại vào hệ thống
                 localStorage.setItem('zenPracticeHistory', JSON.stringify(currentHistory));
-                alert(`✨ Khôi phục thành công! Đã bổ sung ${newRecordsCount} bản ghi thiền tập mới. Ứng dụng sẽ tự động tải lại.`);
+                alert(`Khôi phục thành công! Đã bổ sung ${newRecordsCount} bản ghi thiền tập mới. Ứng dụng sẽ tự động tải lại.`);
                 window.location.reload();
             }
         }
@@ -1139,7 +1139,7 @@ function openEditModal(recordId) {
     const modal = document.getElementById('completion-modal');
     
     // Đổi tiêu đề để user biết đang ở chế độ Edit
-    modal.querySelector('.modal-title').innerText = "✏️ Cập nhật ghi nhận";
+    modal.querySelector('.modal-title').innerText = "Cập nhật ghi nhận";
     modal.querySelector('.modal-desc').innerText = `Lần tập: ${record.displayDate || record.date} (${record.duration} phút)\nBạn muốn bổ sung thêm điều gì?`;
 
     // 2. Xóa các lựa chọn cũ trên Modal
@@ -1863,7 +1863,7 @@ window.openCategoryModal = function(type, targetName = null) {
     // 1. MỞ DẤU ẤN THỜI GIAN
     // -----------------------------------------------------
     if (type === 'time') {
-        modalTitle.innerHTML = '⏳ Dấu ấn Thời gian';
+        modalTitle.innerHTML = 'Dấu ấn Thời gian';
         let totalMinutes = 0;
         history.forEach(r => totalMinutes += (parseInt(r.duration) || 0));
         const totalHours = totalMinutes / 60;
@@ -1895,7 +1895,7 @@ window.openCategoryModal = function(type, targetName = null) {
     // 2. MỞ DẤU ẤN KIÊN ĐỊNH (STREAK)
     // -----------------------------------------------------
     else if (type === 'streak') {
-        modalTitle.innerHTML = '🛡️ Dấu ấn Kiên định';
+        modalTitle.innerHTML = 'Dấu ấn Kiên định';
         
         let weekStarts = new Set();
         history.forEach(r => {
@@ -1942,7 +1942,7 @@ window.openCategoryModal = function(type, targetName = null) {
     // 3. MỞ THÀNH QUẢ (BENEFITS)
     // -----------------------------------------------------
     else if (type === 'benefit') {
-        modalTitle.innerHTML = '🌿 Thành quả Thiền tập';
+        modalTitle.innerHTML = 'Thành quả Thiền tập';
         
         let benefitCounts = {};
         history.forEach(r => {
@@ -2025,10 +2025,10 @@ window.viewDynamicDetail = function(element) {
     
     if (isUnlocked) {
         detailName.style.color = "#2c4a3e";
-        detailDesc.innerHTML = `✅ <b>Thành tựu của bạn:</b><br> ${desc}`;
+        detailDesc.innerHTML = `<b>Thành tựu của bạn:</b><br> ${desc}`;
     } else {
         detailName.style.color = "#888";
-        detailDesc.innerHTML = `🔒 <b>Chưa mở khóa:</b><br> ${desc}`;
+        detailDesc.innerHTML = `<b>Chưa mở khóa:</b><br> ${desc}`;
     }
 }
 
@@ -2043,3 +2043,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
+
+function goToPractice() {
+    switchTab(2);
+    document.querySelector('#tab2 .practice-dashboard')
+        .scrollIntoView({ behavior: 'smooth', block: 'start' });
+}

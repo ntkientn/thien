@@ -6,7 +6,7 @@
 }
 
 html, body {
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100vw;
 }
 
@@ -1818,4 +1818,54 @@ nav.tab-container .tab-button:focus-visible { outline: 2px solid #48725e; outlin
     height: 4px;
   }
   nav.tab-container .tab-button.active .tab-icon { stroke-width: 2; }
+}
+
+/* Trang đầu: nút vào thiền tập */
+.go-practice { text-align: center; margin: -16px 0 40px; }
+#tab2 .practice-dashboard { scroll-margin-top: 80px; }
+#tab1 .youtube-section { margin-bottom: 0; }
+/* Lời mời vào thiền */
+.zen-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 6px 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #2c4a3e;
+  transition: color 0.3s ease;
+}
+.zen-link::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  animation: zenNudge 2.4s ease-in-out infinite;
+}
+@keyframes zenNudge { 50% { translate: 5px 0; } }
+.zen-link:hover { color: #48725e; }
+.zen-link:focus-visible { outline: 2px solid #48725e; border-radius: 8px; }
+
+@media (max-width: 480px) {
+  .zen-link { font-size: 1.15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zen-link::after { animation: none; }
+}
+
+@media (min-width: 769px) {
+  #featured-article-container { scroll-margin-top: 70px; }
 }

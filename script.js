@@ -223,6 +223,7 @@ function loadRandomArticle() {
 
 // Tab switcher handler
 function switchTab(tabIndex) {
+    stopSoundPreview();
     const buttons = document.querySelectorAll(".tab-button");
     buttons.forEach((btn, idx) => {
         if(idx + 1 === tabIndex) btn.classList.add("active");
@@ -425,6 +426,7 @@ function togglePractice() {
         clearInterval(breatheInterval);
         clearInterval(totalTimerInterval);
         isPracticing = false;
+        document.body.classList.remove("practicing");
 
         // --- BƯỚC 4: TÍNH TOÁN THỜI GIAN THỰC TẾ ---
         actualCompletedMinutes = Math.floor(elapsedTime / 60);
@@ -473,6 +475,11 @@ function togglePractice() {
         // ==========================================
         isPracticing = true;
         elapsedTime = 0;
+        stopSoundPreview();
+        document.body.classList.add("practicing");
+        if (window.matchMedia("(max-width: 768px)").matches) {
+            document.querySelector(".visualizer-card").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
         sessionStartTime = new Date(); // THÊM DÒNG NÀY: Chốt giờ bắt đầu
 
         startBtn.innerText = "Dừng lại";
@@ -493,12 +500,12 @@ function togglePractice() {
             phaseBadge.classList.remove("hidden");
             phaseBadge.innerText = `Đang phát: ${track.title}`;
 
-            document.getElementById("breath-status").innerHTML = "<br><b>Hãy nhắm mắt và thả lỏng...</b>";
+            document.getElementById("breath-status").innerHTML = "<b>Hãy nhắm mắt và thả lỏng...</b>";
             document.getElementById("circle-text-label").innerText = "Tâm An";
 
             // Chuyển hình tròn sang trạng thái mờ dịu
             const node = document.getElementById("breath-node");
-            node.className = "breathing-circle zen-static";
+            node.className = "breathing-circle is-ambient";
 
             // Ẩn thanh nhịp thở và câu nhắc nhở
             pacingBars.classList.add("fade-out");
@@ -543,7 +550,7 @@ function togglePractice() {
                 bgPlayer.play().catch(err => console.log("Audio play blocked:", err));
             }
 
-            document.getElementById("breath-status").innerHTML = "<br><b>Đang lắng nghe hướng dẫn...</b>";
+            document.getElementById("breath-status").innerHTML = "<b>Đang lắng nghe hướng dẫn...</b>";
 
             playPhaseSound(432, 2.5, 'sine');
             setTimeout(() => {
@@ -634,84 +641,32 @@ function updateTimerDisplay(seconds) {
 }
 
 function resetBreathingVisuals() {
-    const node = document.getElementById("breath-node");
-    node.style.transition = "none";
-    node.className = "breathing-circle rest-static state-small";
-    
-    document.getElementById("breath-status").innerText = "Sẵn Sàng";
+    document.getElementById("breath-node").className = "breathing-circle";
+    document.getElementById("breath-status").innerText = "Sẵn sàng";
     document.querySelectorAll(".pace-phase").forEach(p => p.classList.remove("active-phase"));
 }
 
+const BREATH_PHASES = [
+    { text: "Hít vào", cls: "is-in",   tone: 784, bar: "phase-hit" },
+    { text: "Giữ",     cls: "is-hold", tone: 659, bar: "phase-giu1" },
+    { text: "Thở ra",  cls: "is-out",  tone: 523, bar: "phase-tho" },
+    { text: "Nghỉ",    cls: "is-rest", tone: 440, bar: "phase-giu2" }
+];
+
 function executeFixedBreathingStep(pace) {
-    const node = document.getElementById("breath-node");
-    const statusText = document.getElementById("breath-status");
-    
-    const phases = [
-        document.getElementById("phase-hit"),
-        document.getElementById("phase-giu1"),
-        document.getElementById("phase-tho"),
-        document.getElementById("phase-giu2")
-    ];
+    const phase = BREATH_PHASES[Math.floor(cycleTicks / pace)];
 
-    phases.forEach(p => p.classList.remove("active-phase"));
+    // Đầu mỗi nhịp: phát âm báo, đổi trạng thái vòng tròn và chấm nhịp
+    if (cycleTicks % pace === 0) {
+        const node = document.getElementById("breath-node");
+        node.style.setProperty("--pace", `${pace}s`);
+        node.className = `breathing-circle ${phase.cls}`;
+        document.querySelectorAll(".pace-phase").forEach(p => p.classList.toggle("active-phase", p.id === phase.bar));
+        document.getElementById("breath-status").innerText = "";
+        playPhaseSound(phase.tone, 0.2);
+    }
 
-    // PHA 1: HÍT VÀO
-    if (cycleTicks === 0) {
-        phases[0].classList.add("active-phase");
-        statusText.innerText = `Hít Vào (${pace}s)...`;
-        playPhaseSound(784, 0.2); // Tăng từ 392Hz lên 784Hz (Nốt G5) 
-        node.style.transition = "none";
-        node.className = "breathing-circle inhale-active state-small";
-        
-        void node.offsetWidth; 
-        
-        node.style.transition = `width ${pace}s linear, height ${pace}s linear, background-color ${pace}s linear`;
-        node.className = "breathing-circle inhale-active state-large";
-    } 
-    else if (cycleTicks > 0 && cycleTicks < pace) {
-        phases[0].classList.add("active-phase");
-    }
-    // PHA 2: GIỮ HƠI
-    else if (cycleTicks === pace) {
-        phases[1].classList.add("active-phase");
-        statusText.innerText = `Giữ Hơi Thở (${pace}s)`;
-        playPhaseSound(659, 0.2); // Tăng từ 330Hz lên 659Hz (Nốt E5) - Nghe rất rõ và thanh thoát
-
-        node.style.transition = "none";
-        node.className = "breathing-circle hold-static state-large"; 
-    } 
-    else if (cycleTicks > pace && cycleTicks < pace * 2) {
-        phases[1].classList.add("active-phase");
-    }
-    // PHA 3: THỞ RA
-    else if (cycleTicks === pace * 2) {
-        phases[2].classList.add("active-phase");
-        statusText.innerText = `Thở Ra Từ Từ (${pace}s)...`;
-        playPhaseSound(523, 0.2); // Tăng từ 261Hz lên 523Hz (Nốt C5)
-
-        node.style.transition = "none";
-        node.className = "breathing-circle exhale-active state-large";
-        
-        void node.offsetWidth; 
-        
-        node.style.transition = `width ${pace}s linear, height ${pace}s linear, background-color ${pace}s linear`;
-        node.className = "breathing-circle exhale-active state-small";
-    } 
-    else if (cycleTicks > pace * 2 && cycleTicks < pace * 3) {
-        phases[2].classList.add("active-phase");
-    }
-    // PHA 4: NGHỈ TĨNH LẶNG
-    else if (cycleTicks === pace * 3) {
-        phases[3].classList.add("active-phase");
-        statusText.innerText = `Nghỉ Tĩnh Lặng (${pace}s)`;
-        playPhaseSound(440, 0.2); // FIX: Tăng từ 220Hz lên 440Hz (Nốt A4 chuẩn)
-
-        node.style.transition = "none";
-        node.className = "breathing-circle rest-static state-small"; 
-    }
-    else if (cycleTicks > pace * 3 && cycleTicks < pace * 4) {
-        phases[3].classList.add("active-phase");
-    }
+    document.getElementById("circle-text-label").innerText = `${phase.text} ${pace - (cycleTicks % pace)}`;
 }
 
 // --- HỆ THỐNG MODAL ĐÁNH GIÁ SAU THIỀN ---
@@ -2049,3 +2004,36 @@ function goToPractice() {
     document.querySelector('#tab2 .practice-dashboard')
         .scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+
+// ===== NGHE THỬ ÂM THANH NỀN (10 giây, nhỏ dần ở cuối) =====
+const previewPlayer = new Audio();
+let previewTimers = [];
+
+function stopSoundPreview() {
+    previewTimers.forEach(clearTimeout);
+    previewTimers = [];
+    previewPlayer.pause();
+    const btn = document.getElementById("btn-preview-sound");
+    if (btn) btn.setAttribute("aria-pressed", "false");
+}
+
+function toggleSoundPreview() {
+    const btn = document.getElementById("btn-preview-sound");
+    if (btn.getAttribute("aria-pressed") === "true") return stopSoundPreview();
+    if (isPracticing) return;
+
+    previewPlayer.src = document.getElementById("bg-music").value;
+    previewPlayer.volume = 0.8;
+    btn.setAttribute("aria-pressed", "true");
+    previewPlayer.play().catch(() => stopSoundPreview());
+
+    // iPhone không cho chỉnh volume bằng code, khi đó nhạc chỉ dừng lại
+    for (let step = 1; step <= 8; step++) {
+        previewTimers.push(setTimeout(() => { previewPlayer.volume = 0.8 * (1 - step / 8); }, 8000 + step * 230));
+    }
+    previewTimers.push(setTimeout(stopSoundPreview, 10000));
+}
+
+previewPlayer.addEventListener("ended", stopSoundPreview);
+document.getElementById("bg-music").addEventListener("change", stopSoundPreview);
+document.getElementById("mode-guided").addEventListener("click", stopSoundPreview);

@@ -130,14 +130,14 @@
         <section id="tab2" class="tab-content">
             <div class="section-title-wrapper" style="letter-spacing:0.5px">
                 <h2 class="section-title">Không Gian <br>Thiền Định & Hơi Thở</h2>
-                <p class="section-subtitle">Hãy dành trọn không gian này để trở về với chính mình.<br> Lựa chọn <b>Thiền Tĩnh Lặng</b> để tự điều hòa hơi thở giữa sự tĩnh tại nguyên sơ, hoặc <b>Thiền Theo Chỉ Dẫn</b> để bước vào hành trình tỉnh thức với bài thiền có lời dẫn.</p>
+                <p class="section-subtitle">Dành vài phút trở về với hơi thở: tự tập trong tĩnh lặng, hoặc theo lời dẫn.</p>
             </div>
 
             <div class="practice-dashboard">
                 <!-- Left Control Panel -->
                 <div class="control-card">
                     <h3 class="config-title">
-                        Cấu Hình Bài Tập 
+                        Chuẩn bị buổi thiền 
                         <div class="tooltip-wrapper">
                             <span class="hint-icon">?</span>
                             <div class="tooltip-content" style="width: 320px; padding: 18px;">
@@ -177,6 +177,7 @@
                     <div id="settings-silent">
                         <div class="form-group">
                             <label for="bg-music"><b>Âm thanh nền:</b></label>
+                            <div class="sound-row">
                             <select id="bg-music">
                             <option value="bgmusic/Calima - Full Moon (freetouse.com).mp3" selected>Full Moon - Calima</option>
                             <option value="bgmusic/Tieng chuong chua.mp3">Tiếng chuông ngân mỗi 30 giây</option>
@@ -197,6 +198,11 @@
                             <option value="bgmusic/Pufino - Harmony (freetouse.com).mp3">Harmony - Pufino</option>
                             <option value="bgmusic/Pufino - Rainy (freetouse.com).mp3">Rainny - Pufino</option>
                             </select>
+                            <button type="button" id="btn-preview-sound" class="preview-btn" aria-label="Nghe thử" aria-pressed="false" onclick="toggleSoundPreview()">
+                                <svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                <svg class="ic-stop" viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></svg>
+                            </button>
+                            </div>
                         </div>
 
                         <div class="form-group">
@@ -221,7 +227,7 @@
                         </div>
 
                         <div class="form-group checklist-group">
-                            <label><b>Chuẩn bị trước khi thiền:</b></label>
+                            <label><b>Trước khi ngồi xuống:</b></label>
                             <ul>
                                 <li>✓ Ngồi thẳng lưng, thả lỏng vai và cơ mặt.</li>
                                 <li>✓ Nhắm mắt lại và hướng sự chú ý vào đầu mũi.</li>
@@ -252,28 +258,23 @@
 
                 <!-- Right Interaction Display (Optimized for both keeping open or closing eyes) -->
                 <div class="visualizer-card">
-                    <button style="letter-spacing:1px" id="btn-start-practice" class="btn-success" onclick="togglePractice()">Bắt Đầu Thiền</button>
-                    
                     <div id="phase-indicator" class="phase-badge hidden">Giai đoạn 1: Luyện Thở</div>
-                    
+                    <div class="breathing-circle-wrapper">
+                        <div class="breathing-circle" id="breath-node"></div>
+                        <div class="breathing-state-text" id="circle-text-label">Hơi thở</div>
+                    </div>
+                    <div id="breath-status" class="breathing-state-text">Sẵn Sàng</div>
                     <div class="timer-display" id="timer-text">05:00</div>
-                    
                     <div class="pacing-bars" id="pacing-bars-container">
                         <div class="pace-phase" id="phase-hit">Hít vào... </div>
                         <div class="pace-phase" id="phase-giu1">Giữ hơi thở </div>
                         <div class="pace-phase" id="phase-tho">Thở ra... </div>
                         <div class="pace-phase" id="phase-giu2">Nghỉ </div>
                     </div>
-                    
-                    <div id="breath-status" class="breathing-state-text"><br>Sẵn Sàng</div>
-
-                    <div class="breathing-circle-wrapper">
-                        <div class="breathing-circle" id="breath-node"></div>
-                        <div class="breathing-state-text" id="circle-text-label">Hơi thở</div>
-                    </div>
                     <p class="audio-hint-notice" id="audio-hint">
                         <b>Lưu ý:</b> Nhớ lắng nghe âm thanh hướng dẫn nhịp thở ở 2 phút đầu. Giai đoạn sau, hãy buông xả để hơi thở diễn ra hoàn toàn tự nhiên.
                     </p>
+                    <button style="letter-spacing:1px" id="btn-start-practice" class="btn-success" onclick="togglePractice()">Bắt Đầu Thiền</button>
                 </div>
             </div>
             

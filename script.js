@@ -285,6 +285,7 @@ function switchTab(tabIndex) {
     if (tabIndex !== 2 && isPracticing) {
         togglePractice();
     }
+    if (tabIndex === 3) renderRecap();
     // THÊM DÒNG NÀY: Ghi nhớ Tab hiện tại đang mở
     localStorage.setItem('activeTab', tabIndex);
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -2325,4 +2326,84 @@ function finishWithVoice() {
     voiceTimer = setTimeout(() => {
         playThen(voiceEnd, 40000, openModal);
     }, 2000);
+}
+
+/* ==========================================================================
+   TAB 3: RECAP HÀNH TRÌNH CỦA RIÊNG BẠN
+   ========================================================================== */
+function renderRecap() {
+    const card = document.getElementById('recap-card');
+    if (!card) return;
+    const history = JSON.parse(localStorage.getItem('zenPracticeHistory')) || [];
+
+    if (!history.length) {
+        card.innerHTML = `
+            <h2 class="recap-title">Hành trình của riêng bạn</h2>
+            <p>Trang đầu tiên vẫn còn để trống. Chỉ cần vài phút ngồi yên, câu chuyện của bạn sẽ bắt đầu.</p>
+            <button type="button" class="zen-link" onclick="goToPractice()">Bắt đầu buổi thiền đầu tiên</button>`;
+        return;
+    }
+
+    let firstTime = Infinity, totalMinutes = 0;
+    const hourCounts = new Array(24).fill(0);
+    const benefitCounts = {};
+    history.forEach(record => {
+        const date = new Date(record.isoDate || record.id);
+        firstTime = Math.min(firstTime, date.getTime());
+        hourCounts[date.getHours()]++;
+        totalMinutes += parseInt(record.duration) || 0;
+        (record.benefits || []).forEach(b => {
+            // Chỉ đếm lợi ích trong danh mục (bỏ ghi chú lưu tự động)
+            if (BENEFIT_COLOR_MAP[b]) benefitCounts[b] = (benefitCounts[b] || 0) + 1;
+        });
+    });
+
+    const first = new Date(firstTime);
+    const firstText = `${first.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} ngày ${first.getDate()}/${first.getMonth() + 1}/${first.getFullYear()}`;
+
+    const hours = Math.floor(totalMinutes / 60);
+    const mins = totalMinutes % 60;
+    const totalText = hours ? `${hours} giờ${mins ? ` ${mins} phút` : ''}` : `${mins} phút`;
+
+    const topHours = hourCounts
+        .map((count, hour) => ({ hour, count }))
+        .filter(item => item.count > 0)
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 3)
+        .map(item => `<strong>${item.hour} giờ</strong>`);
+    const hoursText = topHours.length > 1
+        ? `${topHours.slice(0, -1).join(', ')} và ${topHours[topHours.length - 1]}`
+        : topHours[0];
+
+    // Mạch tuần dài nhất: lấy đúng số Dashboard đã tính
+    const longestStreak = document.getElementById('dash-longest-streak').textContent;
+
+    // Viên đá thành quả giống ô Thống kê, xếp từ nhiều đến ít
+    const pebbles = Object.entries(benefitCounts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([name, count]) => {
+            const look = benefitLook(count);
+            return `<button type="button" class="recap-pebble" title="${name}" aria-label="${name}: ${count} lần" onclick="openCategoryModal('benefit', '${name}')">
+                <span class="recap-pebble-art ${look.cls}" style="opacity: ${look.opacity}">${generateBenefitSVG(BENEFIT_COLOR_MAP[name], name)}</span>
+                <span class="recap-pebble-count">${count}/100</span>
+            </button>`;
+        })
+        .join('');
+
+    card.innerHTML = `
+        <h2 class="recap-title">Hành trình của riêng bạn</h2>
+        <p class="recap-opening"><strong>${firstText}</strong>, đó là khoảnh khắc bạn bắt đầu ngồi xuống và lắng nghe hơi thở của chính mình.</p>
+        <p>Từ lúc đó, bạn đã <strong>${history.length} lần</strong> thiền tập: tổng cộng <strong>${totalText}</strong> tĩnh lặng, trung bình <strong>${Math.round(totalMinutes / history.length)} phút</strong> mỗi lần.</p>
+        <p>Mạch tuần dài nhất của bạn là <strong>${longestStreak} tuần</strong>. Mỗi tuần đến là lại thêm một nhịp cho mạch dài ấy.</p>
+        <p>Bạn thường dành cho mình khoảng lặng yêu thích vào lúc ${hoursText}.</p>
+        ${pebbles
+            ? `<p>Hãy nhìn xem những viên đá thành quả của bạn đang dần sáng lên qua từng giờ thiền tập:</p><div class="recap-pebbles">${pebbles}</div>`
+            : '<p>Những viên đá thành quả đang chờ được thắp sáng. Sau buổi thiền tới, hãy ghi lại điều bạn cảm nhận được.</p>'}
+        <div class="recap-closing">
+            <p>Cảm ơn bạn đã đặt những bước chân tỉnh thức nơi này, để nuôi dưỡng an nhiên, tĩnh tại và sự sáng suốt trong từng nhịp thở.</p>
+            <svg class="recap-feather" viewBox="0 0 64 64" aria-hidden="true">
+                <path class="vane" d="M57 6C40 7 24 16 19 33c-2 6-1 11-3 17l9-4c9-1 17-6 21-13l-8 1c8-3 13-8 15-15l-7 2c6-4 10-9 11-15z"/>
+                <path class="spine" d="M7 59C16 45 29 29 50 13"/>
+            </svg>
+        </div>`;
 }

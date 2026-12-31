@@ -1701,3 +1701,78 @@ body.practicing .visualizer-card .pacing-bars { margin-bottom: 20px; }
 
 /* Lịch: cho phép cuộn dọc, quẹt ngang dành cho chuyển tháng */
 #calendar-wrapper { touch-action: pan-y; }
+
+/* ===== TAB 3: RECAP ===== */
+.recap-card {
+    box-sizing: border-box;
+    margin: 0 0 40px;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #eae3d5;
+    border-radius: 16px;
+    color: #333d38;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+.recap-card p { margin: 0 0 14px; }
+.recap-card strong {
+    color: #c9661a;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.5em;
+    font-weight: 800;
+    line-height: 1.2;
+}
+.recap-card .recap-opening strong { font-size: 1.25em; }
+.recap-title,
+.recap-card .recap-opening,
+.recap-card .recap-closing { font-family: 'Playfair Display', serif; color: #2c4a3e; }
+.recap-title { margin: 0 0 16px; font-size: 26px; }
+.recap-card .recap-opening { font-size: 20px; line-height: 1.6; }
+.recap-card .recap-closing {
+    margin: 22px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid #eae3d5;
+    font-style: italic;
+}
+.recap-pebbles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    padding-top: 6px;
+}
+.recap-pebble {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 64px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+.recap-pebble-art { width: 56px; height: 56px; }
+.recap-pebble-count {
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #eae3d5;
+    color: #2c4a3e;
+    font: 700 11px/1.5 'Plus Jakarta Sans', sans-serif;
+}
+.recap-feather { width: 56px; height: 56px; }
+.recap-feather .vane { fill: #48725e; }
+.recap-feather .spine {
+    fill: none;
+    stroke: #2c4a3e;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+@media (max-width: 768px) {
+    .recap-card { padding: 24px 18px; margin-bottom: 28px; }
+    .recap-card .recap-opening { font-size: 18px; }
+}

@@ -1535,8 +1535,7 @@ function renderDashboard() {
                 
                 // Đậm dần theo số lần, đủ 100 lần thì sáng viền
                 const look = benefitLook(count);
-                const emoji = item.label.split(' ')[0]; 
-                const svgPebble = generateBenefitSVG(item.groupClass, emoji);
+                const svgPebble = generateBenefitSVG(item.groupClass, item.value);
                 
                 achievedBenefitsHtml += `
                     <div style="display: flex; flex-direction: column; align-items: center; width: 64px; flex-shrink: 0; cursor: pointer;" 
@@ -1902,39 +1901,38 @@ function benefitLook(count) {
     };
 }
 
-function generateBenefitSVG(groupClass, emoji) {
-    let colorStart, colorEnd;
-    
-    // Luôn luôn vẽ màu Gốc (Màu xám khóa sẽ do CSS .trophy-locked đảm nhận)
-    if (groupClass === "emotional") {
-        colorStart = "#f6d365"; colorEnd = "#fda085"; 
-    } else if (groupClass === "physical") {
-        colorStart = "#84fab0"; colorEnd = "#8fd3f4"; 
-    } else { 
-        colorStart = "#667eea"; colorEnd = "#764ba2"; 
-    }
+// Hình vẽ 12 badge thành quả (khung 100x100). scale: độ thu vào trong viền mảnh
+const BENEFIT_ART = {
+    'Nhẹ nhõm & Buông xả': { scale: 0.82, svg: '<path d="M42 46C38 30 50 20 70 18C72 36 62 50 42 46Z" fill="#fffdf4" /><path d="M36 52L66 22" fill="none" stroke="#f0b25a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 30q6 8 2 16M42 46l-6 6M15 64q12-5 24 0t24 0t23 0M22 75q11-4 22 0t22 0t12 0" fill="none" stroke="#fffdf4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' },
+    'Tâm trí sáng tỏ': { scale: 0.82, svg: '<circle cx="50" cy="47" r="28" fill="#fffdf4" opacity=".3"/><path d="M56 22A26 26 0 1 0 74 60A21 21 0 0 1 56 22ZM70 28q1 6 7 7q-6 1-7 7q-1-6-7-7q6-1 7-7Z" fill="#fffdf4" />' },
+    'Tươi mới & Tỉnh thức': { scale: 0.82, svg: '<path d="M50 18C58 34 67 42 67 54A17 17 0 0 1 33 54C33 42 42 34 50 18ZM20 70Q48 94 82 66Q52 72 20 70ZM74 26q1 6 7 7q-6 1-7 7q-1-6-7-7q6-1 7-7Z" fill="#fffdf4" /><path d="M40 52q0 10 9 13" fill="none" stroke="#f0ad5c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' },
+    'Tái tạo năng lượng': { scale: 0.82, svg: '<path d="M50 16C54 32 74 40 70 60C68 72 60 78 50 78C36 78 28 66 32 52C34 46 38 44 39 38C45 44 45 48 45 52C54 42 46 30 50 16Z" fill="#fffdf4" /><path d="M50 74C42 72 41 62 50 50C54 60 62 68 50 74Z" fill="#f0ad5c"/>' },
+    'Nhịp tim hơi thở bình ổn': { scale: 0.82, svg: '<circle cx="37" cy="29" r="12" fill="#fffdf4"/><path d="M18 82Q20 46 38 45Q56 46 59 63L68 76Q71 82 65 82Q60 82 55 74L52 68L54 82Z" fill="#fffdf4" /><path d="M27 66q14-6 18-14q6-3 5 4q-6 9-19 15" fill="none" stroke="#5cbca8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 34h11q6 0 5-6t-8-3M55 42h23q7-1 6-7t-9-4M59 50h13q7 1 5 7t-8 3" fill="none" stroke="#fffdf4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' },
+    'Cơ thể thư thái': { scale: 0.82, svg: '<circle cx="50" cy="36" r="8.5" fill="#fffdf4"/><path d="M40 84Q45 66 41 52Q27 40 30 24Q34 18 36 25Q36 39 46 46Q50 48 54 46Q64 39 64 25Q66 18 70 24Q73 40 59 52Q55 66 60 84ZM22 66Q12 56 17 46Q28 52 22 66ZM78 66Q88 56 83 46Q72 52 78 66ZM24 76Q28 66 38 68Q34 78 24 76ZM76 76Q72 66 62 68Q66 78 76 76Z" fill="#fffdf4" /><circle cx="22" cy="34" r="3" fill="#ffe9a0"/><circle cx="78" cy="34" r="3" fill="#ffe9a0"/><circle cx="50" cy="19" r="2.6" fill="#ffe9a0"/>' },
+    'Giảm cơn đau mỏi': { scale: 0.82, svg: '<g transform="translate(31 49) rotate(-32) scale(.66) translate(-50 -50)"><path d="M50 14C57 22 55 29 54 34C61 28 70 26 76 28C73 37 66 42 57 45C66 46 76 50 80 59C69 62 60 59 53 53L50 84L47 53C40 59 31 62 20 59C24 50 34 46 43 45C34 42 27 37 24 28C30 26 39 28 46 34C45 29 43 22 50 14Z" fill="#fffdf4" /><path d="M50 22V78M50 45L68 33M50 45L32 33M50 52L70 57M50 52L30 57" fill="none" stroke="#3f9a78" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(69 49) rotate(32) scale(.66) translate(-50 -50)"><path d="M50 14C57 22 55 29 54 34C61 28 70 26 76 28C73 37 66 42 57 45C66 46 76 50 80 59C69 62 60 59 53 53L50 84L47 53C40 59 31 62 20 59C24 50 34 46 43 45C34 42 27 37 24 28C30 26 39 28 46 34C45 29 43 22 50 14Z" fill="#fffdf4" /><path d="M50 22V78M50 45L68 33M50 45L32 33M50 52L70 57M50 52L30 57" fill="none" stroke="#3f9a78" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="50" cy="48" r="5.5" fill="#fffdf4"/><path d="M44 80L45 62L35 51Q34 46 39 47L47 55Q50 56 53 55L61 47Q66 46 65 51L55 62L56 80L52 80L50 68L48 80Z" fill="#fffdf4" stroke="#3f9a78" stroke-width="1.4"/>' },
+    'Phục hồi thể lực': { scale: 0.86, svg: '<circle cx="50" cy="39" r="6.5" fill="#fffdf4"/><path d="M30 86Q42 82 43 72Q46 62 43 54Q40 48 30 45Q22 43 18 37Q26 41 34 40Q29 34 28 26Q34 36 42 40Q37 30 39 20Q42 32 46 45Q50 49 54 45Q58 32 61 20Q63 30 58 40Q66 36 72 26Q71 34 66 40Q74 41 82 37Q78 43 70 45Q60 48 57 54Q54 62 57 72Q58 82 70 86Q60 85 54 88L50 72L46 88Q40 85 30 86Z" fill="#fffdf4" /><path d="M0 0Q4-6 9 0Q4 6 0 0Z" fill="#fffdf4" transform="translate(39 19) rotate(-95)"/><path d="M0 0Q4-6 9 0Q4 6 0 0Z" fill="#fffdf4" transform="translate(28 25) rotate(-125)"/><path d="M0 0Q4-6 9 0Q4 6 0 0Z" fill="#fffdf4" transform="translate(19 37) rotate(-150)"/><path d="M0 0Q4-6 9 0Q4 6 0 0Z" fill="#fffdf4" transform="translate(50 26) rotate(-90)"/><path d="M0 0Q4-6 9 0Q4 6 0 0Z" fill="#fffdf4" transform="translate(61 19) rotate(-85)"/><path d="M0 0Q4-6 9 0Q4 6 0 0Z" fill="#fffdf4" transform="translate(72 25) rotate(-55)"/><path d="M0 0Q4-6 9 0Q4 6 0 0Z" fill="#fffdf4" transform="translate(81 37) rotate(-30)"/><path d="M0 0Q4-6 9 0Q4 6 0 0Z" fill="#fffdf4" transform="translate(20 50) rotate(170)"/><path d="M0 0Q4-6 9 0Q4 6 0 0Z" fill="#fffdf4" transform="translate(79 50) rotate(10)"/><path d="M0 0Q4-6 9 0Q4 6 0 0Z" fill="#fffdf4" transform="translate(29 58) rotate(150)"/><path d="M0 0Q4-6 9 0Q4 6 0 0Z" fill="#fffdf4" transform="translate(70 58) rotate(30)"/><path d="M0 0Q4-6 9 0Q4 6 0 0Z" fill="#fffdf4" transform="translate(48 17) rotate(-100)"/><path d="M45 82Q55 68 48 58Q45 52 50 48" fill="none" stroke="#52b69c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' },
+    'Tập trung tư duy sâu': { scale: 0.82, svg: '<circle cx="50" cy="45" r="30" fill="none" stroke="#fffdf4" stroke-width="3"/><circle cx="50" cy="45" r="23" fill="none" stroke="#fffdf4" stroke-width="3"/><circle cx="50" cy="45" r="16" fill="none" stroke="#fffdf4" stroke-width="3"/><path d="M50 32C57 32 60 37 59 44Q58 52 54 55L55 60Q72 62 74 72L76 82Q50 89 24 80L26 72Q28 62 45 60L46 55Q42 52 41 44C40 37 43 32 50 32Z" fill="#fffdf4" stroke="#7065c6" stroke-width="2"/>' },
+    'Định tâm vững chãi': { scale: 1, svg: '<path d="M0 100L29 34L39 50L50 13L63 48L73 32L100 100Z" fill="#fffdf4" /><path d="M50 20L46 38L51 50M29 42L24 60M73 40L76 58" fill="none" stroke="#7065c6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><g fill="#e2dbfa" stroke="#6b5cbc" stroke-width="1.4"><path d="M17 73C15 68 21 65 25 67C26 60 36 59 38 66C43 63 48 68 45 72C40 76 21 76 17 73Z"/><path d="M55 77C53 72 59 69 63 71C64 64 74 63 76 70C81 67 86 72 83 76C78 80 59 80 55 77Z"/></g>' },
+    'Khơi sáng trực giác': { scale: 0.82, svg: '<path d="M50 44V16M42 46L28 24M58 46L72 24M36 52L18 42M64 52L82 42" fill="none" stroke="#fffdf4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 56a12 12 0 0 1 24 0Z" fill="#fffdf4" /><path d="M16 70C12 58 28 54 32 62C36 52 50 58 44 66M84 70C88 58 72 54 68 62C64 52 50 58 56 66M16 70q18 8 34 2q16 6 34-2" fill="none" stroke="#fffdf4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' },
+    'Chánh niệm, trọn vẹn hiện tại': { scale: 0.82, svg: '<ellipse cx="50" cy="52" rx="34" ry="36" fill="#fffdf4" opacity=".3"/><g fill="#fff" fill-opacity=".3" stroke="#fff" stroke-opacity=".75" stroke-width=".8"><path d="M50 80C24 84 12 70 9 52C30 48 46 62 50 80ZM50 80C76 84 88 70 91 52C70 48 54 62 50 80Z"/><path d="M50 80C28 70 20 50 22 32C42 40 52 60 50 80ZM50 80C72 70 80 50 78 32C58 40 48 60 50 80Z"/><path d="M50 80C34 60 34 34 50 16C66 34 66 60 50 80Z"/></g><circle cx="50" cy="38" r="6.5" fill="#fffdf4"/><path d="M50 45C43 45 41 51 39 62L33 72C25 73 25 81 34 80Q42 79 50 76Q58 79 66 80C75 81 75 73 67 72L61 62C59 51 57 45 50 45Z" fill="#fffdf4" />' },
+};
+let benefitSvgSeq = 0; // id riêng cho từng badge, tránh trùng gradient
 
-    // Hình dáng Pebble (Đá cuội) đã được vuốt lại để bất đối xứng, tự nhiên và dẹt hơn
-    const pebblePath = "M 50 8 C 75 10 95 30 90 65 C 85 90 40 95 15 75 C -5 50 15 10 50 8 Z";
-
-    return `
-    <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+function generateBenefitSVG(groupClass, name) {
+    const colors = { emotional: ['#f2c352', '#ee9a68'], physical: ['#5fc48a', '#5aaed0'], core: ['#667eea', '#764ba2'] };
+    const [from, to] = colors[groupClass] || colors.core;
+    const art = BENEFIT_ART[name] || { scale: 1, svg: '' };
+    const id = 'bf' + (++benefitSvgSeq);
+    const pebble = 'M50 8C75 10 95 30 90 65C85 90 40 95 15 75C-5 50 15 10 50 8Z';
+    const inner = 'translate(4.5 4.5) scale(.91)';
+    return `<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
         <defs>
-            <linearGradient id="grad-${groupClass}" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="${colorStart}" />
-                <stop offset="100%" stop-color="${colorEnd}" />
-            </linearGradient>
-            <filter id="shadow-pebble" x="-10%" y="-10%" width="120%" height="120%">
-                <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity="0.2"/>
-            </filter>
+            <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient>
+            <clipPath id="${id}c"><path d="${pebble}" transform="${inner}"/></clipPath>
         </defs>
-        <path d="${pebblePath}" fill="url(#grad-${groupClass})" filter="url(#shadow-pebble)"/>
-        
-        <!-- Tăng độ đậm của vầng sáng trắng lên 60% để cách ly màu tốt hơn -->
-        <circle cx="50" cy="53" r="22" fill="rgba(255,255,255,0.6)" />
-        
-        <!-- Thêm style text-shadow (bóng đổ viền đen mờ) để Emoji nổi bật 3D khỏi nền -->
-        <text x="50" y="56" font-size="32" text-anchor="middle" dominant-baseline="middle" style="text-shadow: 0px 3px 6px rgba(0,0,0,0.3);">${emoji}</text>
+        <path d="${pebble}" fill="url(#${id})"/>
+        <g clip-path="url(#${id}c)"><g transform="translate(50 50) scale(${art.scale}) translate(-50 -50)">${art.svg}</g></g>
+        <path d="${pebble}" transform="${inner}" fill="none" stroke="#fff" stroke-width="1.2" opacity=".85"/>
     </svg>`;
 }
 
@@ -2069,8 +2067,7 @@ window.openCategoryModal = function(type, targetName = null) {
                 const isUnlocked = count >= 100;
                 const look = count > 0 ? benefitLook(count) : { cls: 'trophy-locked', opacity: 1 };
                 
-                const emoji = item.label.split(' ')[0];
-                const svgIcon = generateBenefitSVG(item.groupClass, emoji);
+                const svgIcon = generateBenefitSVG(item.groupClass, item.value);
                 
                 // Cập nhật text hiển thị tiến độ
                 const desc = `Tiến độ: ${count}/100 lần.<br>Bạn đã tìm thấy sự ${item.value.toLowerCase()} thông qua các buổi thiền định.`;
@@ -2079,6 +2076,7 @@ window.openCategoryModal = function(type, targetName = null) {
                     <div class="trophy-badge-item ${look.cls}" style="width: 64px; height: 64px; opacity: ${look.opacity};"
                          data-name="${item.value}"
                          data-desc="${desc}"
+                         data-started="${count > 0}"
                          data-unlocked="${isUnlocked}"
                          onclick="viewDynamicDetail(this)">
                         ${svgIcon}
@@ -2138,7 +2136,8 @@ window.viewDynamicDetail = function(element) {
         detailDesc.innerHTML = `<b>Thành tựu của bạn:</b><br> ${desc}`;
     } else {
         detailName.style.color = "#888";
-        detailDesc.innerHTML = `<b>Chưa mở khóa:</b><br> ${desc}`;
+        const status = element.getAttribute('data-started') === 'true' ? 'Đang dần khai mở' : 'Chưa mở khóa';
+        detailDesc.innerHTML = `<b>${status}:</b><br> ${desc}`;
     }
 }
 

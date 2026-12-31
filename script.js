@@ -426,6 +426,7 @@ function togglePractice() {
         clearInterval(breatheInterval);
         clearInterval(totalTimerInterval);
         clearTimeout(transitionTimeout);
+        elapsedTime = computeElapsed();
         timerPaused = false;
         isPracticing = false;
         document.body.classList.remove("practicing");
@@ -477,6 +478,7 @@ function togglePractice() {
         // ==========================================
         isPracticing = true;
         elapsedTime = 0;
+        clockStart = 0;
         stopSoundPreview();
         document.body.classList.add("practicing");
         sessionStartTime = new Date(); // THÊM DÒNG NÀY: Chốt giờ bắt đầu
@@ -519,17 +521,13 @@ function togglePractice() {
             }
 
             // Chạy đồng hồ đếm ngược trực tiếp
-            totalTimerInterval = setInterval(() => {
-                totalTimeRemaining--;
-                elapsedTime++; // Biến này sẽ dùng cho Bước 4 (chốt thời gian thực tế)
-                updateTimerDisplay(totalTimeRemaining);
-
+            startClock(track.durationMinutes * 60, () => {
                 if (totalTimeRemaining <= 0) {
                     togglePractice();
                     playPhaseSound(528, 2.5, 'sine'); // Báo chuông kết thúc nhẹ nhàng
                     showCompletionModal(); // Lưu ngay khi hết giờ
                 }
-            }, 1000);
+            });
 
         } else {
             // --- NGÃ RẼ 2: THIỀN TĨNH LẶNG (SILENT - CODE CŨ CỦA ANH) ---
@@ -583,25 +581,21 @@ function startBreathingEngine(chosenPace, totalCycleSeconds) {
         executeFixedBreathingStep(chosenPace);
     }, 1000);
 
-    totalTimerInterval = setInterval(() => {
-        if (timerPaused) return; // Đang phát lời dẫn thì không đếm
-        totalTimeRemaining--;
-        elapsedTime++; // Tính thời gian trôi qua cho 2 phút thở hộp
-        updateTimerDisplay(totalTimeRemaining);
-
+    let transitioned = false;
+    startClock(totalTimeRemaining, () => {
         // Chuyển giao sang pha Thiền định
-        if (elapsedTime === BREATHING_DURATION && totalTimeRemaining > 0) {
+        if (!transitioned && elapsedTime >= BREATHING_DURATION && totalTimeRemaining > 0) {
+            transitioned = true;
             transitionToMeditation();
         }
 
         // KẾT THÚC BÀI TẬP
         if (totalTimeRemaining <= 0) {
             togglePractice();
-            
-            playPhaseSound(528, 2.5, 'sine'); 
+            playPhaseSound(528, 2.5, 'sine');
             finishWithVoice();
         }
-    }, 1000);
+    });
 }
 
 // HÀM: Xử lý khoảnh khắc chuyển giao và bắt đầu Giai đoạn 2
@@ -611,9 +605,9 @@ function transitionToMeditation() {
     
     // 2. Phát MỘT tiếng chuông duy nhất và chờ 2 giây để phát giọng nói
     playPhaseSound(432, 2.5, 'sine');
-    timerPaused = true;
+    pauseClock();
     transitionTimeout = setTimeout(() => {
-        playThen(voiceTransition, 100000, () => { timerPaused = false; });
+        playThen(voiceTransition, 100000, resumeClock);
     }, 2000);
     
     // 3. Cập nhật UI sang Giai đoạn Chuyển giao -> Thiền định
@@ -725,40 +719,65 @@ document.getElementById('btn-skip-modal').addEventListener('click', () => {
     setTimeout(() => { window.location.reload(); }, 300);
 });
 
-// ==========================================
-// AUTO-SAVE: LƯU NGẦM KHI USER TẮT TRANG ĐỘT NGỘT
-// ==========================================
-window.addEventListener('beforeunload', (event) => {
-    if (isPracticing && elapsedTime >= 120) {
-        let practiceHistory = JSON.parse(localStorage.getItem('zenPracticeHistory')) || [];
-        
-        let autoCompletedMinutes = Math.floor(elapsedTime / 60);
-        let finalDuration = (autoCompletedMinutes >= 2) ? autoCompletedMinutes : 2;
-        
-        // --- LẤY TÊN BÀI THIỀN ---
-        let currentTrackTitle = "Thiền Tĩnh Lặng";
-        const modeGuidedBtn = document.getElementById('mode-guided');
-        if (modeGuidedBtn && modeGuidedBtn.classList.contains('active')) {
-            const trackSelect = document.getElementById("guided-track-select");
-            if (siteData && siteData.guided_meditations && trackSelect) {
-                const track = siteData.guided_meditations[trackSelect.value];
-                if (track) currentTrackTitle = track.title;
-            }
-        }
-        
-        const now = sessionStartTime || new Date(); 
-        const record = {
-            id: now.getTime(), 
-            isoDate: now.toISOString(), 
-            displayDate: `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')} - ${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`,
-            duration: finalDuration,
-            trackTitle: currentTrackTitle, // THÊM DÒNG NÀY: Lưu tên bài
-            benefits: ["Kết thúc sớm (hệ thống lưu tự động)"] 
-        };
-        
-        practiceHistory.push(record);
-        localStorage.setItem('zenPracticeHistory', JSON.stringify(practiceHistory));
+// ===== ĐỒNG HỒ: tính theo giờ thực, không lệch khi khóa màn hình =====
+let clockStart = 0, clockTotal = 0, pausedMs = 0, pausedAt = 0;
+let clockTick = null, lastDraftMinute = 0;
+
+function computeElapsed() {
+    if (!clockStart) return 0;
+    const now = timerPaused ? pausedAt : Date.now();
+    return Math.min(clockTotal, Math.floor((now - clockStart - pausedMs) / 1000));
+}
+
+function syncClock() {
+    if (!isPracticing || !clockStart || timerPaused) return;
+    elapsedTime = computeElapsed();
+    totalTimeRemaining = clockTotal - elapsedTime;
+    updateTimerDisplay(totalTimeRemaining);
+
+    const minute = Math.floor(elapsedTime / 60);
+    if (minute >= 2 && minute !== lastDraftMinute && totalTimeRemaining > 0) {
+        lastDraftMinute = minute;
+        saveDraft();
     }
+    clockTick();
+}
+
+function startClock(total, onTick) {
+    clockStart = Date.now();
+    clockTotal = total;
+    pausedMs = 0;
+    lastDraftMinute = 0;
+    clockTick = onTick;
+    totalTimerInterval = setInterval(syncClock, 500);
+}
+
+function pauseClock() {
+    pausedAt = Date.now();
+    timerPaused = true;
+}
+
+function resumeClock() {
+    if (!timerPaused) return;
+    pausedMs += Math.min(Date.now() - pausedAt, 60000); // Lời dẫn không quá 60 giây
+    timerPaused = false;
+}
+
+// ===== AUTO-SAVE: lưu nháp mỗi phút và khi rời trang (cùng 1 id, không trùng) =====
+function saveDraft() {
+    if (!isPracticing || !sessionStartTime) return;
+    const seconds = computeElapsed();
+    if (seconds < 120) return;
+    actualCompletedMinutes = Math.floor(seconds / 60);
+    editingRecordId = null;
+    saveMeditationSession(["Kết thúc sớm (hệ thống lưu tự động)"]);
+}
+
+window.addEventListener('pagehide', saveDraft);
+window.addEventListener('beforeunload', saveDraft);
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') saveDraft();
+    else syncClock();
 });
 
 // Hàm lưu trữ data vào Local Storage
@@ -796,7 +815,10 @@ function saveMeditationSession(benefits) {
             trackTitle: currentTrackTitle, // THÊM DÒNG NÀY: Lưu tên bài
             benefits: benefits
         };
-        practiceHistory.push(record);
+        // Đã có bản nháp cùng id thì ghi đè
+        const draftIndex = practiceHistory.findIndex(r => r.id === record.id);
+        if (draftIndex !== -1) practiceHistory[draftIndex] = record;
+        else practiceHistory.push(record);
     }
     
     localStorage.setItem('zenPracticeHistory', JSON.stringify(practiceHistory));
@@ -1414,10 +1436,8 @@ function renderDashboard() {
             if (count > 0) { // Chỉ show những cái đã từng đạt ít nhất 1 lần
                 achievedCount++;
                 
-                // LOGIC MỚI: Chỉ mở khóa (hết xám) khi đạt 100 lần
-                const isUnlocked = count >= 100; 
-                const lockedClass = isUnlocked ? '' : 'trophy-locked';
-                
+                // Đậm dần theo số lần, đủ 100 lần thì sáng viền
+                const look = benefitLook(count);
                 const emoji = item.label.split(' ')[0]; 
                 const svgPebble = generateBenefitSVG(item.groupClass, emoji);
                 
@@ -1425,7 +1445,7 @@ function renderDashboard() {
                     <div style="display: flex; flex-direction: column; align-items: center; width: 64px; flex-shrink: 0; cursor: pointer;" 
                     onclick="openCategoryModal('benefit', '${item.value}')" 
                     title="${item.value}">
-                        <div class="${lockedClass}" style="width: 56px; height: 56px; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+                        <div class="${look.cls}" style="width: 56px; height: 56px; opacity: ${look.opacity}; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
                             ${svgPebble}
                         </div>
                         <div style="font-size: 11px; font-weight: 700; color: #2c4a3e; margin-top: 4px; background: #eae3d5; padding: 2px 8px; border-radius: 10px; white-space: nowrap;">
@@ -1439,6 +1459,7 @@ function renderDashboard() {
 
     // 3. Render ra UI
     const benefitRow = document.getElementById('benefit-badges-row');
+    benefitRow.style.paddingTop = '8px'; // Chừa chỗ cho viền sáng
     if (achievedCount > 0) {
         benefitRow.innerHTML = achievedBenefitsHtml;
     } else {
@@ -1462,6 +1483,16 @@ function initMonthlyCalendar(history) {
     
     // Vẽ lịch tháng hiện tại ở lần tải đầu tiên
     renderMiniCalendar(currentMonth, currentYear, history);
+
+    // Nút < > : lùi hoặc tiến một tháng
+    const shiftMonth = (step) => {
+        const [y, m] = filter.value.split('-').map(Number);
+        const d = new Date(y, m - 1 + step, 1);
+        filter.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        renderMiniCalendar(d.getMonth(), d.getFullYear(), history);
+    };
+    document.getElementById('cal-prev').onclick = () => shiftMonth(-1);
+    document.getElementById('cal-next').onclick = () => shiftMonth(1);
 
     // Lắng nghe sự kiện khi người dùng tự do chọn tháng/năm bất kỳ
     filter.addEventListener('change', (e) => {
@@ -1549,6 +1580,9 @@ function renderMiniCalendar(month, year, history) {
 
     html += `</div></div>`;
     wrapper.innerHTML = html;
+
+    // Không cho sang tháng tương lai
+    document.getElementById('cal-next').disabled = year * 12 + month >= currentYear * 12 + currentMonth;
 }
 
 // === LOGIC CHUYỂN TAB (THỐNG KÊ <-> LỊCH SỬ) ===
@@ -1745,6 +1779,14 @@ function generateStreakSVG(weeks) {
 // ==========================================
 // HÀM VẼ SVG: VIÊN ĐÁ CUỘI (BENEFIT PEBBLE)
 // ==========================================
+// Độ đậm của badge thành quả: 20% (mới đạt) tăng đều đến 100% (đủ 100 lần)
+function benefitLook(count) {
+    return {
+        opacity: 0.2 + 0.8 * Math.min(count, 100) / 100,
+        cls: count >= 100 ? 'benefit-full' : ''
+    };
+}
+
 function generateBenefitSVG(groupClass, emoji) {
     let colorStart, colorEnd;
     
@@ -1909,9 +1951,8 @@ window.openCategoryModal = function(type, targetName = null) {
             category.items.forEach(item => {
                 const count = benefitCounts[item.value] || 0;
                 
-                // LOGIC MỚI: Chỉ mở khóa khi đạt 100 lần
                 const isUnlocked = count >= 100;
-                const lockedClass = isUnlocked ? '' : 'trophy-locked'; 
+                const look = count > 0 ? benefitLook(count) : { cls: 'trophy-locked', opacity: 1 };
                 
                 const emoji = item.label.split(' ')[0];
                 const svgIcon = generateBenefitSVG(item.groupClass, emoji);
@@ -1920,7 +1961,7 @@ window.openCategoryModal = function(type, targetName = null) {
                 const desc = `Tiến độ: ${count}/100 lần.<br>Bạn đã tìm thấy sự ${item.value.toLowerCase()} thông qua các buổi thiền định.`;
                 
                 html += `
-                    <div class="trophy-badge-item ${lockedClass}" style="width: 64px; height: 64px;"
+                    <div class="trophy-badge-item ${look.cls}" style="width: 64px; height: 64px; opacity: ${look.opacity};"
                          data-name="${item.value}"
                          data-desc="${desc}"
                          data-unlocked="${isUnlocked}"

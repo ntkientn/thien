@@ -1058,8 +1058,8 @@ h1, h2, h3, .quote-text {
 }
 
 .dash-card-header {
-    font-size: 12px;
-    color: #888;
+    font-size: 15px;
+    color: #4a544f;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     font-weight: 700;
@@ -1111,7 +1111,7 @@ h1, h2, h3, .quote-text {
 .cal-day-name {
     font-size: 11px;
     font-weight: 700;
-    color: #b5b5b5;
+    color: #6f7a74;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -1127,7 +1127,7 @@ h1, h2, h3, .quote-text {
     justify-content: center;
     font-size: 13px;
     font-weight: 600;
-    color: #e0e0e0; /* Nền mờ nhạt cho ngày không tập */
+    color: #4a544f; /* Ngày chưa tập: rõ, dễ đọc */
     border-radius: 50%;
     margin: 0 auto;
     width: 32px; 
@@ -1653,3 +1653,23 @@ body.practicing .visualizer-card .pacing-bars { margin-bottom: 20px; }
     #tab2 #guided-info-title { margin-top: 16px; }
     #tab2 #guided-info-desc { grid-column: 2; grid-row: 2 / 7; margin-top: 0 !important; padding: 16px; background: #f9fbf9; border: 1px solid #eae3d5; border-radius: 8px; line-height: 1.7; }
 }
+
+/* Nút chuyển tháng hai bên lịch */
+.cal-nav { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 500px; margin: 10px auto 0; }
+#calendar-wrapper { flex: 1; min-width: 0; }
+.cal-nav-btn { flex: none; width: 32px; height: 44px; border: 1px solid #eae3d5; border-radius: 8px; background: #fff; color: #2c4a3e; font-size: 22px; line-height: 1; cursor: pointer; }
+.cal-nav-btn:hover { background: #f7f5f0; }
+.cal-nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+/* Badge thành quả đủ 100 lần: viền sáng */
+.benefit-full { filter: drop-shadow(0 0 3px #f6d365) drop-shadow(0 0 7px #e9b949); }
+.calendar-header, .calendar-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-slot, .cal-day-name { min-width: 0; }
+.cal-nav, .cal-nav .calendar-container { min-width: 0; }
+@media (max-width: 480px) {
+  .cal-nav { gap: 3px; }
+  .cal-nav-btn { width: 26px; }
+  .calendar-grid { gap: 6px 2px; }
+  .cal-nav .cal-day-name { font-size: 10px; letter-spacing: 0; }
+}
+@media (max-width: 480px) { .cal-nav .cal-slot { width: min(100%, 30px); height: auto; justify-self: center; } }

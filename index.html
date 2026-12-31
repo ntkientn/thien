@@ -218,12 +218,14 @@
                         <div class="form-group">
                             <label for="practice-duration">Chọn Thời Lượng:</label>
                             <select id="practice-duration">
-                            <option value="180">3 phút (Giảm căng thẳng nhanh)</option>
+                            <option value="180">3 phút (Điều hòa nhịp thở)</option>
                             <option value="300" selected>5 phút (Bình ổn tâm trí)</option>
-                            <option value="600">10 phút (Thư thái thân tâm)</option>
-                            <option value="900">15 phút (Tập trung sâu)</option>
-                            <option value="1200">20 phút (Nuôi dưỡng năng lượng)</option>
-                            <option value="1800">30 phút (Thiền định sâu)</option>
+                            <option value="600">10 phút (Thân tâm lắng dịu)</option>
+                            <option value="900">15 phút (Tâm an trí sáng)</option>
+                            <option value="1200">20 phút (Tươi mới, tỉnh thức)</option>
+                            <option value="1800">30 phút (Quán chiếu sâu lắng)</option>
+                            <option value="2700">45 phút (Định tĩnh, sáng trong)</option>
+                            <option value="3600">60 phút (Tĩnh lặng, thấu suốt)</option>
                             </select>
                         </div>
 
@@ -233,6 +235,7 @@
                                 <li>✓ Ngồi thẳng lưng, thả lỏng vai và cơ mặt.</li>
                                 <li>✓ Nhắm mắt lại và hướng sự chú ý vào đầu mũi.</li>
                                 <li>✓ Lắng nghe tín hiệu hướng dẫn nhịp thở phát theo khung 4,5, hoặc 6 giây.</li>
+                                    <li>✓ Ngứa, mỏi hay muốn ho là điều tự nhiên. Cứ nhẹ nhàng đáp lại, rồi trở về tĩnh tại.</li>
                             </ul>
                         </div>
                     </div>
@@ -304,7 +307,7 @@
                                         <div class="progress-track">
                                             <div class="progress-fill" id="dash-progress-fill" style="width: 0%;"></div>
                                         </div>
-                                        <div style="display: flex; justify-content: space-between; font-size: 11px; color: #888; margin-top: 6px; font-weight: 600;">
+                                        <div style="display: flex; justify-content: space-between; font-size: 12px; color: #6f7a74; margin-top: 6px; font-weight: 600;">
                                             <span id="dash-prog-start">0h</span>
                                             <span>Mốc tiếp theo <span id="dash-prog-end">1h</span></span>
                                         </div>
@@ -324,7 +327,7 @@
                                     <div style="font-size: 36px; font-weight: 800; color: #e67e22; line-height: 1;">
                                         <span id="dash-current-streak">0</span><span style="font-size: 18px;">w</span>
                                     </div>
-                                    <div style="font-size: 11px; color: #888; text-transform: uppercase; margin-top: 6px; font-weight: 700;">Hiện tại</div>
+                                    <div style="font-size: 12px; color: #6f7a74; text-transform: uppercase; margin-top: 6px; font-weight: 700;">Hiện tại</div>
                                 </div>
                                 
                                 <!-- Phần 2: Mạch dài nhất + Badge (50% - Canh trái) -->
@@ -333,7 +336,7 @@
                                         <div style="font-size: 20px; font-weight: 700; color: #2c4a3e; line-height: 1;">
                                             <span id="dash-longest-streak">0</span><span style="font-size: 14px;">w</span>
                                         </div>
-                                        <div style="font-size: 10px; color: #888; text-transform: uppercase; margin-top: 4px; font-weight: 700;">Dài nhất</div>
+                                        <div style="font-size: 12px; color: #6f7a74; text-transform: uppercase; margin-top: 4px; font-weight: 700;">Dài nhất</div>
                                     </div>
                                     
                                     <div id="dash-streak-badge" style="cursor: pointer; width: 52px; height: 52px; transition: transform 0.2s; flex-shrink: 0;" title="Xem Dấu ấn Kiên định">
@@ -346,31 +349,35 @@
 
                         <!-- Ô 3: Lịch Tích Lũy Tháng (Giữ nguyên gốc) -->
                         <div class="dash-card" style="grid-column: 1 / -1; min-height: 180px;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 15px;">
                                 <div class="dash-card-header" style="margin-bottom: 0; text-transform: none;">
-                                    <span id="dash-month-label" style="text-transform: uppercase;">THÁNG NÀY</span>: <span style="color:#2c4a3e; font-size: 16px; font-weight: 800;" id="dash-month-days">0</span> ngày thiền tập
+                                    <span id="dash-month-label" style="text-transform: uppercase;">THÁNG NÀY</span>: <span style="color:#2c4a3e; font-size: 19px; font-weight: 800;" id="dash-month-days">0</span> ngày thiền tập
                                 </div>
                                 <input type="month" id="dash-month-filter" style="border: none; background: #f0f2f1; padding: 6px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #2c4a3e; outline: none; cursor: pointer;">
                             </div>
                             
-                            <div id="calendar-wrapper" style="margin-top: 10px;">
+                            <div class="cal-nav">
+                            <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Tháng trước">&lsaquo;</button>
+                            <div id="calendar-wrapper">
                                 <!-- Lịch sẽ được vẽ bằng Javascript -->
+                            </div>
+                            <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Tháng sau">&rsaquo;</button>
                             </div>
 
                             <div id="month-summary-stats" style="display: flex; justify-content: space-around; margin-top: 25px; padding-top: 15px; border-top: 1px dashed #eae3d5;">
                                 <div style="text-align: center;">
                                     <div style="font-size: 20px; font-weight: 700; color: #2c4a3e;" id="summary-month-mins">0</div>
-                                    <div style="font-size: 11px; color: #888; text-transform: uppercase; font-weight: 600;">Phút</div>
+                                    <div style="font-size: 12px; color: #6f7a74; text-transform: uppercase; font-weight: 600;">Phút</div>
                                 </div>
                                 <div style="width: 1px; background: #eaeaea;"></div>
                                 <div style="text-align: center;">
                                     <div style="font-size: 20px; font-weight: 700; color: #2c4a3e;" id="summary-month-sessions">0</div>
-                                    <div style="font-size: 11px; color: #888; text-transform: uppercase; font-weight: 600;">Lần tập</div>
+                                    <div style="font-size: 12px; color: #6f7a74; text-transform: uppercase; font-weight: 600;">Lần tập</div>
                                 </div>
                                 <div style="width: 1px; background: #eaeaea;"></div>
                                 <div style="text-align: center;">
                                     <div style="font-size: 20px; font-weight: 700; color: #2c4a3e;" id="summary-month-avg">0</div>
-                                    <div style="font-size: 11px; color: #888; text-transform: uppercase; font-weight: 600;">Phút/Lần</div>
+                                    <div style="font-size: 12px; color: #6f7a74; text-transform: uppercase; font-weight: 600;">Phút/Lần</div>
                                 </div>
                             </div>
                         </div>
@@ -382,7 +389,7 @@
                             </div>
                             
                             <div style="display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;">
-                                <div style="font-size: 11px; color: #888; text-transform: uppercase; font-weight: 600; margin-bottom: 4px;">3 khung giờ yêu thích</div>
+                                <div style="font-size: 12px; color: #6f7a74; text-transform: uppercase; font-weight: 600; margin-bottom: 4px;">3 khung giờ yêu thích</div>
                                 <div id="dash-top-hours" class="top-hours-display">--:--</div>
                             </div>
                             

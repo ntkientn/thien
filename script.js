@@ -1247,14 +1247,14 @@ function generateBadgeSVG(milestone) {
         textLabel = "SEED"; textSize = "14"; textY = "34.5"; // Chữ nằm chính giữa
         bgShape = `<path d="M32 20 C 40 30 42 42 32 48 C 22 42 24 30 32 20 Z" fill="#ffffff" opacity="0.4"/>`;
         
-    } else if (milestone <= 5) {
-        // CẤP 1 (1h, 2h, 5h): 1 SAO TO (Nổi bật)
+    } else if (milestone <= 7) {
+        // CẤP 1 (1h, 3h, 7h): 1 SAO TO (Nổi bật)
         colorStart = "#a8e6cf"; colorEnd = "#3b7b54";
         textLabel = milestone + "h"; textSize = "18"; textY = "38"; // Chữ hạ thấp xuống để nhường chỗ cho sao
         bgShape = `<g transform="translate(32, 16) scale(1.3)"><path d="${starPath}" fill="#ffffff" opacity="0.8"/></g>`;
         
-    } else if (milestone <= 50) {
-        // CẤP 2 (10h, 20h, 50h): 2 SAO CÂN XỨNG
+    } else if (milestone <= 70) {
+        // CẤP 2 (10h, 30h, 70h): 2 SAO CÂN XỨNG
         colorStart = "#89e4f0"; colorEnd = "#29afb9";
         textLabel = milestone + "h"; textSize = "18"; textY = "38";
         bgShape = `
@@ -1263,8 +1263,8 @@ function generateBadgeSVG(milestone) {
                 <g transform="translate(42, 16) scale(1.1)"><path d="${starPath}"/></g>
             </g>`;
             
-    } else if (milestone <= 500) {
-        // CẤP 3 (100h, 200h, 500h): 3 SAO (Đội hình vương miện)
+    } else if (milestone <= 400) {
+        // CẤP 3 (100h, 200h, 400h): 3 SAO (Đội hình vương miện)
         colorStart = "#f6d365"; colorEnd = "#fda085";
         textLabel = milestone + "h"; textSize = "18"; textY = "38";
         bgShape = `
@@ -1275,7 +1275,7 @@ function generateBadgeSVG(milestone) {
             </g>`;
             
     } else {
-        // CẤP 4 (1000h+): KHAI SÁNG TÂM TRÍ (Họa tiết Vũ trụ siêu cấp)
+        // CẤP 4 (600h+): KHAI SÁNG TÂM TRÍ (Họa tiết Vũ trụ siêu cấp)
         colorStart = "#8041e6"; colorEnd = "#379eb2";
         textLabel = milestone + "h"; textSize = "14"; textY = "34.5"; // Chữ về lại chính giữa
         bgShape = `
@@ -1339,7 +1339,7 @@ function renderDashboard() {
     // BOX 1: TỔNG GIỜ & HUY HIỆU (ENGLISH SVG)
     // =====================================
     const totalHours = totalMinutes / 60;
-    const MILESTONES = [0, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
+    const MILESTONES = [0, 1, 3, 7, 10, 30, 70, 100, 200, 400, 600, 800, 1000];
     
     let currentMilestone = 0;
     let nextMilestone = 1;
@@ -1810,30 +1810,39 @@ function clearSurveyHistory() {
 const BADGE_CATALOG = [
     { id: 0, group: "1. Giai đoạn Khởi Nguyên", name: "Hạt Giống Tỉnh Thức", desc: "Đã gieo cho mình hạt giống Thiền Định." },
     { id: 1, group: "2. Giai đoạn Tăng Trưởng (1 sao)", name: "1 giờ", desc: "Hoàn thành 1 giờ thiền định đầu tiên." },
-    { id: 2, group: "2. Giai đoạn Tăng Trưởng (1 sao)", name: "2 giờ", desc: "Tích lũy đủ 2 giờ thiền định." },
-    { id: 5, group: "2. Giai đoạn Tăng Trưởng (1 sao)", name: "5 giờ", desc: "Tích lũy đủ 5 giờ thiền định." },
+    { id: 3, group: "2. Giai đoạn Tăng Trưởng (1 sao)", name: "3 giờ", desc: "Tích lũy đủ 3 giờ thiền định." },
+    { id: 7, group: "2. Giai đoạn Tăng Trưởng (1 sao)", name: "7 giờ", desc: "Tích lũy đủ 7 giờ thiền định." },
     { id: 10, group: "3. Giai đoạn Tĩnh Tại (2 sao)", name: "10 giờ", desc: "Tích lũy đủ 10 giờ thiền định." },
-    { id: 20, group: "3. Giai đoạn Tĩnh Tại (2 sao)", name: "20 giờ", desc: "Tích lũy đủ 20 giờ thiền định." },
-    { id: 50, group: "3. Giai đoạn Tĩnh Tại (2 sao)", name: "50 giờ", desc: "Tích lũy đủ 50 giờ thiền định." },
+    { id: 30, group: "3. Giai đoạn Tĩnh Tại (2 sao)", name: "30 giờ", desc: "Tích lũy đủ 30 giờ thiền định." },
+    { id: 70, group: "3. Giai đoạn Tĩnh Tại (2 sao)", name: "70 giờ", desc: "Tích lũy đủ 70 giờ thiền định." },
     { id: 100, group: "4. Giai đoạn Khai Sáng (3 sao)", name: "100 giờ", desc: "Tích lũy đủ 100 giờ thiền định." },
     { id: 200, group: "4. Giai đoạn Khai Sáng (3 sao)", name: "200 giờ", desc: "Tích lũy đủ 200 giờ thiền định." },
-    { id: 500, group: "4. Giai đoạn Khai Sáng (3 sao)", name: "500 giờ", desc: "Tích lũy đủ 500 giờ thiền định." },
-    { id: 1000, group: "5. Giai đoạn Đại Tỉnh Thức", name: "Tuệ Giác", desc: "Tích lũy đủ 1000 giờ thiền định. Trí tuệ bắt đầu bừng sáng, thấu suốt thực tại." },
-    { id: 2000, group: "5. Giai đoạn Đại Tỉnh Thức", name: "Nhất Thể", desc: "Tích lũy đủ 2000 giờ thiền định. Kết nối sâu sắc, hòa điệu với vạn vật." },
-    { id: 5000, group: "5. Giai đoạn Đại Tỉnh Thức", name: "Đại Viên Mãn", desc: "Tích lũy đủ 5000 giờ thiền định. Chạm đến trạng thái Thiền Định tuyệt đối, nhận thức sâu sắc thế giới quan." }
+    { id: 400, group: "4. Giai đoạn Khai Sáng (3 sao)", name: "400 giờ", desc: "Tích lũy đủ 400 giờ thiền định." },
+    { id: 600, group: "5. Giai đoạn Đại Tỉnh Thức", name: "Tuệ Giác", desc: "Tích lũy đủ 600 giờ thiền định. Trí tuệ bắt đầu bừng sáng, thấu suốt thực tại." },
+    { id: 800, group: "5. Giai đoạn Đại Tỉnh Thức", name: "Nhất Thể", desc: "Tích lũy đủ 800 giờ thiền định. Kết nối sâu sắc, hòa điệu với vạn vật." },
+    { id: 1000, group: "5. Giai đoạn Đại Tỉnh Thức", name: "Đại Viên Mãn", desc: "Tích lũy đủ 1000 giờ thiền định. Chạm đến trạng thái Thiền Định tuyệt đối, nhận thức sâu sắc thế giới quan." }
 ];
 // ==========================================
 // HỆ THỐNG DẤU ẤN KIÊN ĐỊNH (WEEK STREAK)
 // ==========================================
 
 const STREAK_CATALOG = [
+    { id: 2, group: "1. Nền Tảng Kiên Định", name: "Bước Đầu Tiên", desc: "Duy trì thực hành 2 tuần liên tiếp." },
+    { id: 5, group: "1. Nền Tảng Kiên Định", name: "Giữ Nhịp An Yên", desc: "Duy trì thực hành 5 tuần liên tiếp." },
     { id: 10, group: "1. Nền Tảng Kiên Định", name: "Dòng Chảy Tĩnh Lặng", desc: "Duy trì thực hành 10 tuần liên tiếp." },
     { id: 20, group: "1. Nền Tảng Kiên Định", name: "Suối Nguồn An Vui", desc: "Duy trì thực hành 20 tuần liên tiếp." },
-    { id: 50, group: "1. Nền Tảng Kiên Định", name: "Tâm Kiên Định", desc: "Giữ vững nhịp độ tu tập suốt 50 tuần (gần 1 năm)." },
-    { id: 100, group: "2. Chặng Đường Tỉnh Thức", name: "Bước Chân Tỉnh Thức", desc: "100 tuần không rời bỏ chánh niệm." },
-    { id: 200, group: "2. Chặng Đường Tỉnh Thức", name: "Tâm Tĩnh Trí Sáng", desc: "Duy trì thực hành 200 tuần liên tiếp." },
-    { id: 500, group: "2. Chặng Đường Tỉnh Thức", name: "Đạo Tâm Bất Thoái", desc: "Duy trì thực hành 500 tuần liên tiếp." },
-    { id: 1000, group: "3. Nhất Tâm Bất Loạn", name: "Kim Cương Tâm", desc: "1000 tuần tinh tấn, thiền định đã hòa làm một với hơi thở." }
+    { id: 30, group: "2. Nếp Sống Chánh Niệm", name: "Gốc Rễ Vững Bền", desc: "Duy trì thực hành 30 tuần liên tiếp." },
+    { id: 40, group: "2. Nếp Sống Chánh Niệm", name: "Hơi Thở Thành Nếp", desc: "Duy trì thực hành 40 tuần liên tiếp." },
+    { id: 50, group: "2. Nếp Sống Chánh Niệm", name: "Tâm Kiên Định", desc: "Duy trì thực hành 50 tuần liên tiếp." },
+    { id: 60, group: "2. Nếp Sống Chánh Niệm", name: "Bền Bỉ An Nhiên", desc: "Duy trì thực hành 60 tuần liên tiếp." },
+    { id: 70, group: "3. Chặng Đường Tỉnh Thức", name: "Lắng Sâu", desc: "Duy trì thực hành 70 tuần liên tiếp." },
+    { id: 80, group: "3. Chặng Đường Tỉnh Thức", name: "Tự Tại Giữa Đời", desc: "Duy trì thực hành 80 tuần liên tiếp." },
+    { id: 90, group: "3. Chặng Đường Tỉnh Thức", name: "Trí Tuệ Nảy Mầm", desc: "Duy trì thực hành 90 tuần liên tiếp." },
+    { id: 100, group: "3. Chặng Đường Tỉnh Thức", name: "Bước Chân Tỉnh Thức", desc: "Duy trì thực hành 100 tuần liên tiếp." },
+    { id: 150, group: "4. Nhất Tâm Bất Loạn", name: "Định Lực Vững Vàng", desc: "Duy trì thực hành 150 tuần liên tiếp." },
+    { id: 200, group: "4. Nhất Tâm Bất Loạn", name: "Tâm Tĩnh Trí Sáng", desc: "Duy trì thực hành 200 tuần liên tiếp." },
+    { id: 250, group: "4. Nhất Tâm Bất Loạn", name: "Đạo Tâm Bất Thoái", desc: "Duy trì thực hành 250 tuần liên tiếp." },
+    { id: 300, group: "4. Nhất Tâm Bất Loạn", name: "Kim Cương Tâm", desc: "Duy trì thực hành 300 tuần liên tiếp." }
 ];
 
 function generateStreakSVG(weeks) {
@@ -1841,7 +1850,7 @@ function generateStreakSVG(weeks) {
     let textColor = "#ffffff"; // Mặc định chữ màu trắng
 
     // Phân nhóm 3 dải màu theo đúng yêu cầu
-    if (weeks <= 50) {
+    if (weeks <= 20) {
         // Nhóm 1: Màu Đồng / Đất Nung (Earth Bronze)
         gradientId = `streak-earth-${weeks}`;
         fillConfig = `<linearGradient id="${gradientId}" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1849,7 +1858,7 @@ function generateStreakSVG(weeks) {
                         <stop offset="100%" stop-color="#8c5a35" />
                       </linearGradient>`;
         dropShadow = '';
-    } else if (weeks <= 500) {
+    } else if (weeks <= 100) {
         // Nhóm 2: Xanh Lục Bảo sâu (Deep Emerald)
         gradientId = `streak-emerald-${weeks}`;
         fillConfig = `<linearGradient id="${gradientId}" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1858,18 +1867,18 @@ function generateStreakSVG(weeks) {
                       </linearGradient>`;
         dropShadow = '';
     } else {
-        // Nhóm 3 (1000w): Kim Cương Tỏa Sáng (Glowing Diamond)
+        // Nhóm 3 (150w+): Kim Cương Tỏa Sáng (Glowing Diamond)
         gradientId = `streak-diamond-${weeks}`;
         fillConfig = `<linearGradient id="${gradientId}" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#ffffff" />
                         <stop offset="40%" stop-color="#cceef7" />
                         <stop offset="100%" stop-color="#89d2e9" />
                       </linearGradient>
-                      <filter id="glow-diamond" x="-30%" y="-30%" width="160%" height="160%">
+                      <filter id="glow-diamond-${weeks}" x="-30%" y="-30%" width="160%" height="160%">
                         <feGaussianBlur stdDeviation="4" result="blur" />
                         <feComposite in="SourceGraphic" in2="blur" operator="over" />
                       </filter>`;
-        dropShadow = 'filter="url(#glow-diamond)"';
+        dropShadow = 'filter="url(#glow-diamond-${weeks})"';
         textColor = "#124a52"; // Chữ màu xanh thẫm để nổi bật trên nền kim cương sáng
     }
 

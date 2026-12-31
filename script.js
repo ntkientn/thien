@@ -745,25 +745,41 @@ document.getElementById('benefit-chips').addEventListener('click', (e) => {
     }
 });
 
+// Cập nhật tại chỗ sau khi lưu / bỏ qua / nhập CSV (thay cho reload trang)
+const completionTitle = document.querySelector('#completion-modal .modal-title').innerHTML;
+const completionDesc = document.querySelector('#completion-modal .modal-desc').innerHTML;
+
+function refreshAfterChange() {
+    editingRecordId = null;
+    selectedBenefits = [];
+    closeFocus();
+    document.getElementById('completion-modal').classList.add('hidden');
+    document.querySelector('#completion-modal .modal-title').innerHTML = completionTitle;
+    document.querySelector('#completion-modal .modal-desc').innerHTML = completionDesc;
+    document.body.classList.remove('no-scroll'); document.documentElement.classList.remove('no-scroll');
+    if (!isPracticing) resetPracticeScreen();
+    renderPracticeHistory();
+    renderDashboard();
+}
+
+// Trả màn hình thiền về trạng thái ban đầu cho buổi kế tiếp
+function resetPracticeScreen() {
+    resetBreathingVisuals();
+    document.getElementById('audio-hint').classList.remove('fade-out');
+    document.getElementById('pacing-bars-container').classList.remove('fade-out');
+    const guided = document.getElementById('mode-guided').classList.contains('active');
+    const track = guided && siteData && siteData.guided_meditations[document.getElementById('guided-track-select').value];
+    updateTimerDisplay(track ? track.durationMinutes * 60 : parseInt(document.getElementById('practice-duration').value));
+}
+
 // Xử lý nút LƯU
 document.getElementById('btn-save-modal').addEventListener('click', () => {
     saveMeditationSession(selectedBenefits);
-    closeFocus();
-    document.getElementById('completion-modal').classList.add('hidden');
-    
-    // Đợi modal mờ đi một chút (0.3 giây) để không bị giật cục, rồi refresh trang
-    setTimeout(() => { window.location.reload(); }, 300); 
+    refreshAfterChange();
 });
 
-// Xử lý nút BỎ QUA 
-document.getElementById('btn-skip-modal').addEventListener('click', () => {
-    editingRecordId = null;
-    closeFocus();
-    document.getElementById('completion-modal').classList.add('hidden');
-    
-    // Tương tự, đợi 0.3s rồi refresh
-    setTimeout(() => { window.location.reload(); }, 300);
-});
+// Xử lý nút BỎ QUA
+document.getElementById('btn-skip-modal').addEventListener('click', refreshAfterChange);
 
 // ===== ĐỒNG HỒ: tính theo giờ thực, không lệch khi khóa màn hình =====
 let clockStart = 0, clockTotal = 0, pausedMs = 0, pausedAt = 0;
@@ -987,6 +1003,46 @@ document.getElementById('btn-close-history-modal').addEventListener('click', () 
 // HỆ THỐNG XUẤT / NHẬP DỮ LIỆU BẰNG CSV
 // ==========================================
 
+// Bọc ngoặc kép, nhân đôi dấu " bên trong (chuẩn CSV)
+function csvText(value) {
+    return `"${String(value || '').replace(/"/g, '""')}"`;
+}
+
+// Đọc CSV: hiểu ô có ngoặc kép, dấu "" và xuống dòng
+function parseCsv(text, delimiter) {
+    const rows = [];
+    let row = [], cell = '', quoted = false;
+    for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (quoted) {
+            if (c !== '"') cell += c;
+            else if (text[i + 1] === '"') { cell += '"'; i++; }
+            else quoted = false;
+        } else if (c === '"' && cell === '') quoted = true;
+        else if (c === delimiter) { row.push(cell); cell = ''; }
+        else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+        else if (c !== '\r') cell += c;
+    }
+    row.push(cell);
+    rows.push(row);
+    return rows.filter(r => r.some(v => v.trim() !== ''));
+}
+
+// Excel có thể lưu bằng dấu ; hoặc gói cả dòng vào 1 cột: xử lý cả hai
+function readCsvRows(text) {
+    const clean = text.replace(/^\uFEFF/, '');
+    const firstLine = clean.split('\n')[0];
+    const delimiter = firstLine.split(';').length > firstLine.split(',').length ? ';' : ',';
+    return parseCsv(clean, delimiter).map(r =>
+        r[0].includes(',') && r.slice(1).every(v => v === '') ? parseCsv(r[0], ',')[0] : r
+    ).map(r => r.map(v => v.trim()));
+}
+
+// ID 13 chữ số có thể bị Excel đổi thành 1.75E+12: khôi phục chính xác từ ISO_Date
+function recoverId(rawId, isoDate) {
+    return /^\d{13}$/.test(rawId) ? Number(rawId) : Date.parse(isoDate);
+}
+
 // 1. XUẤT DỮ LIỆU (EXPORT CSV) - Đã được chuẩn hóa để an toàn khi Import
 document.getElementById('btn-export-csv').addEventListener('click', () => {
     const history = JSON.parse(localStorage.getItem('zenPracticeHistory')) || [];
@@ -1003,10 +1059,10 @@ document.getElementById('btn-export-csv').addEventListener('click', () => {
     history.forEach(row => {
         const id = row.id || "";
         const isoDate = row.isoDate || "";
-        const display = `"${row.displayDate || ""}"`; // Bọc ngoặc kép để Excel không tự sửa format ngày
+        const display = csvText(row.displayDate); // Bọc ngoặc kép để Excel không tự sửa format ngày
         const duration = row.duration || 0;
-        const track = `"${row.trackTitle || ""}"`;
-        const benefits = `"${(row.benefits || []).join(' | ')}"`; // Các mảng nối với nhau bằng dấu gạch đứng
+        const track = csvText(row.trackTitle);
+        const benefits = csvText((row.benefits || []).join(' | ')); // Các mảng nối với nhau bằng dấu gạch đứng
         
         csvContent += `${id},${isoDate},${display},${duration},${track},${benefits}\n`;
     });
@@ -1035,20 +1091,18 @@ document.getElementById('file-import-csv').addEventListener('change', (event) =>
     const reader = new FileReader();
     reader.onload = function(e) {
         const text = e.target.result;
-        // Bỏ ký tự BOM nếu có ở đầu file
-        const cleanText = text.replace(/^\uFEFF/, '');
-        
-        // Tách file thành từng dòng
-        const lines = cleanText.split('\n').filter(line => line.trim() !== '');
-        if (lines.length <= 1) {
+        const rows = readCsvRows(text);
+        if (rows.length <= 1) {
             alert("Lỗi: File CSV trống hoặc không có dữ liệu.");
+            event.target.value = '';
             return;
         }
 
-        // BẢO MẬT: Kiểm tra Header xem có đúng chuẩn của app không (ngăn user nạp nhầm file CSV của app khác)
-        const header = lines[0].toLowerCase();
-        if (!header.includes("id") || !header.includes("iso_date")) {
-            alert("Lỗi: Cấu trúc file CSV không hợp lệ hoặc bạn đã xóa mất các cột kỹ thuật (ID, ISO_Date).");
+        // Kiểm tra header; chữ Việt bị hỏng nghĩa là file đã lưu sai bảng mã
+        const header = rows[0].join(',').toLowerCase().normalize('NFC');
+        if (!header.includes("id") || !header.includes("iso_date") || !header.includes("thời lượng")) {
+            alert('Lỗi: File CSV không đúng cấu trúc hoặc sai bảng mã. Trong Excel, hãy lưu dạng "CSV UTF-8".');
+            event.target.value = '';
             return;
         }
 
@@ -1056,18 +1110,14 @@ document.getElementById('file-import-csv').addEventListener('change', (event) =>
         let hasError = false;
 
         // Quét từng dòng dữ liệu (bỏ qua dòng tiêu đề [0])
-        for (let i = 1; i < lines.length; i++) {
-            const row = lines[i];
-            
-            // THUẬT TOÁN ĐỌC CSV THÔNG MINH: Tách bằng dấu phẩy, nhưng BỎ QUA dấu phẩy nằm trong cặp ngoặc kép
-            const regex = /,(?=(?:(?:[^"]*"){2})*[^"]*$)/;
-            const cols = row.split(regex).map(col => col.replace(/^"|"$/g, '').trim());
+        for (let i = 1; i < rows.length; i++) {
+            const cols = rows[i];
 
             if (cols.length < 6) continue; // Bỏ qua nếu dòng rỗng hoặc thiếu dữ liệu
 
             try {
                 // Tái tạo lại Object
-                const id = parseInt(cols[0], 10);
+                const id = recoverId(cols[0], cols[1]);
                 const duration = parseInt(cols[3], 10);
                 
                 let benefits = [];
@@ -1082,7 +1132,7 @@ document.getElementById('file-import-csv').addEventListener('change', (event) =>
 
                 importedHistory.push({
                     id: id,
-                    isoDate: cols[1],
+                    isoDate: isNaN(Date.parse(cols[1])) ? new Date(id).toISOString() : cols[1],
                     displayDate: cols[2],
                     duration: duration,
                     trackTitle: cols[4],
@@ -1109,6 +1159,7 @@ document.getElementById('file-import-csv').addEventListener('change', (event) =>
                 // Nếu ID này chưa từng tồn tại trên máy, thì mới thêm vào
                 if (!existingIds.has(newRecord.id)) {
                     currentHistory.push(newRecord);
+                    existingIds.add(newRecord.id);
                     newRecordsCount++;
                 }
             });
@@ -1121,8 +1172,8 @@ document.getElementById('file-import-csv').addEventListener('change', (event) =>
                 
                 // Lưu ngược lại vào hệ thống
                 localStorage.setItem('zenPracticeHistory', JSON.stringify(currentHistory));
-                alert(`Khôi phục thành công! Đã bổ sung ${newRecordsCount} bản ghi thiền tập mới. Ứng dụng sẽ tự động tải lại.`);
-                window.location.reload();
+                alert(`Khôi phục thành công! Đã bổ sung ${newRecordsCount} bản ghi thiền tập mới. `);
+                refreshAfterChange();
             }
         }
         
@@ -1559,7 +1610,7 @@ function initMonthlyCalendar(history) {
     };
 
     // Lắng nghe sự kiện khi người dùng tự do chọn tháng/năm bất kỳ
-    filter.addEventListener('change', (e) => {
+    filter.onchange = (e) => {
         if (!e.target.value) return; // Đề phòng user nhấn nút Clear xóa trắng dữ liệu
         
         // Dữ liệu trả về luôn có dạng "YYYY-MM" (VD: "2026-07")
@@ -1567,7 +1618,7 @@ function initMonthlyCalendar(history) {
         
         // Truyền vào hàm render (trừ m đi 1 vì Date Object đếm tháng từ 0 - 11)
         renderMiniCalendar(m - 1, y, history);
-    });
+    };
 }
 
 function renderMiniCalendar(month, year, history) {

@@ -84,14 +84,15 @@
             </div>
 
             <!-- Featured Article Section -->
-            <div class="section-title-wrapper">
-                <h2 class="section-title">Bài Đọc Về Thiền</h2>
-                <p class="section-subtitle">Góc nhìn khoa học và tâm lý giúp bạn định hình tư duy tích cực, buông bỏ muộn phiền.</p>
-            </div>
-
-            <article class="featured-article animate-fade" id="featured-article-container">
+            <div class="article-frame">
+                <div class="article-frame-head">
+                    <h2 class="section-title">Bài Đọc Về Thiền</h2>
+                    <button type="button" class="library-btn" onclick="openArticleLibrary()">☰ Thư viện Thiền Tập</button>
+                </div>
+                <article class="featured-article animate-fade" id="featured-article-container">
                 <!-- Dynamically populated from JSON -->
             </article>
+            </div>
             
             <!-- YOUTUBE RECOMMENDATIONS SECTION (SHARED VALUE) -->
             <footer class="youtube-section">
@@ -470,6 +471,18 @@
                     <button type="button" id="btn-continue">Tiếp tục thiền</button>
                     <button type="button" id="btn-confirm-end">Kết thúc</button>
                 </div>
+            </div>
+        </div>
+
+        <!-- MODAL THƯ VIỆN THIỀN TẬP -->
+        <div id="library-modal" class="modal-overlay hidden" onclick="if (event.target === this) closeArticleLibrary()">
+            <div class="modal-content library-content" role="dialog" aria-modal="true" aria-labelledby="library-title">
+                <div class="library-head">
+                    <h3 class="modal-title" id="library-title">Thư viện Thiền Tập</h3>
+                    <button type="button" class="library-close" onclick="closeArticleLibrary()" aria-label="Đóng">&times;</button>
+                </div>
+                <input type="search" id="library-search" placeholder="Tìm theo tiêu đề..." aria-label="Tìm bài viết theo tiêu đề" oninput="renderArticleLibrary()">
+                <div id="library-list"></div>
             </div>
         </div>
 

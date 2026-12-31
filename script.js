@@ -160,11 +160,13 @@ function loadRandomQuote() {
 }
 
 let isFirstLoad = true;
-// Select a random article
-function loadRandomArticle() {
+let currentArticleIndex = -1;
+// Select a random article (hoặc đúng bài được chọn từ Thư viện)
+function loadRandomArticle(pickedIndex) {
     if (!siteData || !siteData.articles.length) return;
-    const randomIndex = Math.floor(Math.random() * siteData.articles.length);
+    const randomIndex = Number.isInteger(pickedIndex) ? pickedIndex : Math.floor(Math.random() * siteData.articles.length);
     const article = siteData.articles[randomIndex];
+    currentArticleIndex = randomIndex;
     
     const container = document.getElementById("featured-article-container");
     container.classList.remove("animate-fade");
@@ -189,9 +191,9 @@ function loadRandomArticle() {
             <span class="article-tag">${article.category}</span>
             <h3 class="article-title" style="margin-top: 8px; margin-bottom: 5px;">${article.title}</h3>
             
-            <p class="article-source" style="font-size: 13px; color: #6a8276; font-style: italic; margin-bottom: 15px;">
+            ${article.source ? `<p class="article-source" style="font-size: 13px; color: #6a8276; font-style: italic; margin-bottom: 15px;">
                 Nguồn: ${article.source}
-            </p>
+            </p>` : ''}
 
             <p class="article-para summary-box" style="font-weight: 600; color: #2c4a3e; margin-bottom: 15px; border-left: 3px solid #2c4a3e; padding-left: 10px;">
                 ${article.summary}
@@ -212,7 +214,7 @@ function loadRandomArticle() {
     if (!isFirstLoad) {
         // Tùy vào anh đang dùng window.scrollTo hay scrollIntoView, 
         // cứ đưa đoạn code cuộn màn hình cũ vào bên trong ngoặc nhọn này.
-        container.scrollIntoView({ 
+        container.closest('.article-frame').scrollIntoView({ 
             behavior: 'smooth', 
             block: 'start'      
         });
@@ -220,6 +222,50 @@ function loadRandomArticle() {
     // Đánh dấu là đã tải xong lần đầu
     isFirstLoad = false;
 }
+
+// === THƯ VIỆN THIỀN TẬP: DANH MỤC BÀI VIẾT ===
+// Bỏ dấu tiếng Việt để gõ "thien" vẫn tìm ra "Thiền"
+function plainText(text) {
+    return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+}
+
+function renderArticleLibrary() {
+    if (!siteData) return;
+    const keyword = plainText(document.getElementById('library-search').value.trim());
+    const list = document.getElementById('library-list');
+    list.innerHTML = '';
+
+    siteData.articles.forEach((article, index) => {
+        if (!plainText(article.title).includes(keyword)) return;
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'library-item' + (index === currentArticleIndex ? ' reading' : '');
+        item.innerHTML = `<span class="library-item-title">${article.title}</span>
+            <span class="library-item-meta">${article.category}${index === currentArticleIndex ? ' (đang đọc)' : ''}</span>`;
+        item.onclick = () => {
+            closeArticleLibrary();
+            loadRandomArticle(index);
+        };
+        list.appendChild(item);
+    });
+
+    if (!list.children.length) list.innerHTML = '<p class="library-empty">Không có bài nào khớp. Thử từ khóa ngắn hơn.</p>';
+}
+
+function openArticleLibrary() {
+    document.getElementById('library-search').value = '';
+    renderArticleLibrary();
+    document.getElementById('library-modal').classList.remove('hidden');
+    document.getElementById('library-list').scrollTop = 0;
+}
+
+function closeArticleLibrary() {
+    document.getElementById('library-modal').classList.add('hidden');
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeArticleLibrary();
+});
 
 // Tab switcher handler
 function switchTab(tabIndex) {
@@ -1493,6 +1539,24 @@ function initMonthlyCalendar(history) {
     };
     document.getElementById('cal-prev').onclick = () => shiftMonth(-1);
     document.getElementById('cal-next').onclick = () => shiftMonth(1);
+
+    // Quẹt ngang trên lịch: trái = tháng sau, phải = tháng trước
+    // (bấm hộ nút ‹ › nên tự động không vượt quá tháng hiện tại)
+    const swipeArea = document.getElementById('calendar-wrapper');
+    let startX = null, startY = null;
+    swipeArea.ontouchstart = (e) => {
+        const single = e.touches.length === 1;
+        startX = single ? e.touches[0].clientX : null;
+        startY = single ? e.touches[0].clientY : null;
+    };
+    swipeArea.ontouchend = (e) => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        startX = null;
+        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        document.getElementById(dx < 0 ? 'cal-next' : 'cal-prev').click();
+    };
 
     // Lắng nghe sự kiện khi người dùng tự do chọn tháng/năm bất kỳ
     filter.addEventListener('change', (e) => {

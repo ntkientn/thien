@@ -1673,3 +1673,31 @@ body.practicing .visualizer-card .pacing-bars { margin-bottom: 20px; }
   .cal-nav .cal-day-name { font-size: 10px; letter-spacing: 0; }
 }
 @media (max-width: 480px) { .cal-nav .cal-slot { width: min(100%, 30px); height: auto; justify-self: center; } }
+
+/* === KHUNG BÀI ĐỌC + THƯ VIỆN THIỀN TẬP === */
+.article-frame { background: #fff; border: 1px solid #eae3d5; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.02); scroll-margin-top: 70px; }
+.article-frame .featured-article { border: none; border-radius: 0; box-shadow: none; margin: 0; }
+.article-frame-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 24px; border-bottom: 1px solid #eae3d5; }
+.article-frame-head .section-title { margin: 0; min-width: 0; font-size: 22px; }
+.library-btn { flex: none; padding: 8px 16px; border: 1px solid #2c4a3e; border-radius: 20px; background: #fff; color: #2c4a3e; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; }
+.library-btn:hover { background: #2c4a3e; color: #fff; }
+@media (max-width: 480px) {
+  .article-frame-head { padding: 12px 10px; gap: 6px; }
+  .article-frame-head .section-title { font-size: 17px; }
+  .library-btn { padding: 7px 10px; font-size: 12px; }
+}
+.modal-content.library-content { box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; width: 92%; max-width: 560px; max-height: 85vh; text-align: left; }
+.library-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.library-head .modal-title { margin: 0; font-family: 'Playfair Display', serif; }
+.library-close { border: none; background: none; font-size: 26px; color: #8c7662; cursor: pointer; }
+#library-search { box-sizing: border-box; width: 100%; padding: 10px 14px; border: 1px solid #eae3d5; border-radius: 10px; background: #fff; font-family: inherit; font-size: 16px; color: #333d38; }
+#library-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.library-item { display: block; width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 11px 14px; border: 1px solid #eae3d5; border-radius: 10px; background: #fff; text-align: left; font-family: inherit; cursor: pointer; }
+.library-item:hover { border-color: #48725e; }
+.library-item.reading { border-color: #2c4a3e; border-left-width: 4px; }
+.library-item-title { display: block; color: #2c4a3e; font-size: 14px; font-weight: 600; line-height: 1.45; }
+.library-item-meta { display: block; margin-top: 3px; color: #8c7662; font-size: 12px; }
+.library-empty { padding: 20px 0; text-align: center; color: #8c7662; font-size: 13.5px; }
+
+/* Lịch: cho phép cuộn dọc, quẹt ngang dành cho chuyển tháng */
+#calendar-wrapper { touch-action: pan-y; }

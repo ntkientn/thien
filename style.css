@@ -1717,15 +1717,16 @@ body.practicing .visualizer-card .pacing-bars { margin-bottom: 20px; }
     text-align: center;
     overflow-wrap: break-word;
 }
-.recap-card p { margin: 0 0 14px; }
+.recap-card p { margin: 0 0 14px; text-wrap: balance; }
 .recap-card strong {
     color: #c9661a;
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 1.5em;
+    white-space: nowrap;
     font-weight: 800;
     line-height: 1.2;
 }
-.recap-card .recap-opening strong { font-size: 1.25em; }
+.recap-card .recap-opening strong { display: block; margin-bottom: 4px; font-size: 1.4em; }
 .recap-title,
 .recap-card .recap-opening,
 .recap-card .recap-closing { font-family: 'Playfair Display', serif; color: #2c4a3e; }
@@ -1775,4 +1776,10 @@ body.practicing .visualizer-card .pacing-bars { margin-bottom: 20px; }
 @media (max-width: 768px) {
     .recap-card { padding: 24px 18px; margin-bottom: 28px; }
     .recap-card .recap-opening { font-size: 18px; }
+    /* Mobile: mỗi ý một dòng, tránh ngắt giữa cụm từ */
+    .recap-card .ln { display: block; }
+    .recap-title { font-size: 22px; }
+    .recap-card .recap-opening strong { font-size: 1.25em; }
+    /* Tối đa 4 viên đá mỗi hàng: đủ 12 viên thành 3 hàng đều */
+    .recap-pebbles { gap: 12px 8px; max-width: 280px; margin: 0 auto; }
 }

@@ -2392,15 +2392,15 @@ function renderRecap() {
 
     card.innerHTML = `
         <h2 class="recap-title">Hành trình của riêng bạn</h2>
-        <p class="recap-opening"><strong>${firstText}</strong>, đó là khoảnh khắc bạn bắt đầu ngồi xuống và lắng nghe hơi thở của chính mình.</p>
-        <p>Từ lúc đó, bạn đã <strong>${history.length} lần</strong> thiền tập: tổng cộng <strong>${totalText}</strong> tĩnh lặng, trung bình <strong>${Math.round(totalMinutes / history.length)} phút</strong> mỗi lần.</p>
-        <p>Mạch tuần dài nhất của bạn là <strong>${longestStreak} tuần</strong>. Mỗi tuần đến là lại thêm một nhịp cho mạch dài ấy.</p>
-        <p>Bạn thường dành cho mình khoảng lặng yêu thích vào lúc ${hoursText}.</p>
+        <p class="recap-opening"><strong>${firstText}</strong> <span class="ln">đó là khoảnh khắc bạn bắt đầu</span> <span class="ln">ngồi xuống và lắng nghe</span> <span class="ln">hơi thở của chính mình.</span></p>
+        <p><span class="ln">Từ lúc đó, bạn đã <strong>${history.length} lần</strong> thiền tập:</span> <span class="ln">tổng cộng <strong>${totalText}</strong> tĩnh lặng,</span> <span class="ln">trung bình <strong>${Math.round(totalMinutes / history.length)} phút</strong> mỗi lần.</span></p>
+        <p><span class="ln">Mạch tuần dài nhất của bạn là</span> <span class="ln"><strong>${longestStreak} tuần</strong>.</span> <span class="ln">Mỗi tuần đến là lại thêm một nhịp</span> <span class="ln">cho mạch dài ấy.</span></p>
+        <p><span class="ln">Bạn thường dành cho mình</span> <span class="ln">khoảng lặng yêu thích vào lúc</span> <span class="ln">${hoursText}.</span></p>
         ${pebbles
-            ? `<p>Hãy nhìn xem những viên đá thành quả của bạn đang dần sáng lên qua từng giờ thiền tập:</p><div class="recap-pebbles">${pebbles}</div>`
+            ? `<p><span class="ln">Hãy nhìn xem những viên đá</span> <span class="ln">thành quả của bạn đang dần sáng lên</span> <span class="ln">qua từng giờ thiền tập:</span></p><div class="recap-pebbles">${pebbles}</div>`
             : '<p>Những viên đá thành quả đang chờ được thắp sáng. Sau buổi thiền tới, hãy ghi lại điều bạn cảm nhận được.</p>'}
         <div class="recap-closing">
-            <p>Cảm ơn bạn đã đặt những bước chân tỉnh thức nơi này, để nuôi dưỡng an nhiên, tĩnh tại và sự sáng suốt trong từng nhịp thở.</p>
+            <p><span class="ln">Cảm ơn bạn đã đặt những bước chân</span> <span class="ln">tỉnh thức nơi này, để nuôi dưỡng</span> <span class="ln">an nhiên, tĩnh tại và sự sáng suốt</span> <span class="ln">trong từng nhịp thở.</span></p>
             <svg class="recap-feather" viewBox="0 0 64 64" aria-hidden="true">
                 <path class="vane" d="M57 6C40 7 24 16 19 33c-2 6-1 11-3 17l9-4c9-1 17-6 21-13l-8 1c8-3 13-8 15-15l-7 2c6-4 10-9 11-15z"/>
                 <path class="spine" d="M7 59C16 45 29 29 50 13"/>

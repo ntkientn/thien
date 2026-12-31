@@ -1190,7 +1190,6 @@ function generateBadgeSVG(milestone) {
 
 function renderDashboard() {
     const history = JSON.parse(localStorage.getItem('zenPracticeHistory')) || [];
-    if (history.length === 0) return;
 
     let totalMinutes = 0;
     let currentMonthDays = new Set();

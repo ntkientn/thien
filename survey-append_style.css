@@ -1,9 +1,0 @@
-/* Survey v2 */
-.survey-guide { margin: 0 0 16px; color: #4a544f; }
-.survey-head em { padding: 6px 14px; border: 1px solid #48725e; border-radius: 999px; }
-.survey-last { margin-top: 6px; font-weight: 700; }
-.survey-question.missing { border-left: 3px solid #e67e22; padding-left: 10px; }
-.survey-warning { color: #a35c4c; font-weight: 700; }
-.survey-modal { box-sizing: border-box; max-width: 420px; width: calc(100% - 32px); text-align: center; }
-.survey-modal button { box-sizing: border-box; width: 100%; margin-top: 10px; }
-.survey-danger { padding: 10px; background: none; border: 1px solid #a35c4c; border-radius: 8px; color: #a35c4c; font: inherit; cursor: pointer; }

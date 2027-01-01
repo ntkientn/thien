@@ -479,10 +479,10 @@
             <div class="modal-content library-content" role="dialog" aria-modal="true" aria-labelledby="library-title">
                 <div class="library-head">
                     <h3 class="modal-title" id="library-title">Thư viện Thiền Tập</h3>
-                    <button type="button" class="library-close" onclick="closeArticleLibrary()" aria-label="Đóng">&times;</button>
                 </div>
                 <input type="search" id="library-search" placeholder="Tìm theo tiêu đề..." aria-label="Tìm bài viết theo tiêu đề" oninput="renderArticleLibrary()">
                 <div id="library-list"></div>
+                <button type="button" class="zen-btn zen-outline zen-close" onclick="closeArticleLibrary()">Đóng</button>
             </div>
         </div>
 
@@ -503,15 +503,15 @@
             </div>
         </div>
 
-        <div id="all-history-modal" class="modal-overlay hidden">
+        <div id="all-history-modal" onclick="if (event.target === this) document.getElementById('btn-close-history-modal').click()" class="modal-overlay hidden">
             <div class="modal-content all-history-modal-content" style="display: flex; flex-direction: column;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
                     <h3 class="modal-title" style="margin: 0;">Toàn Bộ Lịch Sử</h3>
-                    <button id="btn-close-history-modal" style="background: none; border: none; font-size: 24px; color: #888; cursor: pointer;">&times;</button>
                 </div>
                 
                 <div id="all-history-list" style="overflow-y: auto; flex: 1; margin-bottom: 20px; padding-right: 5px; text-align: left; display: grid; gap: 12px; align-content: start;">
                     </div>
+                <button type="button" class="zen-btn zen-outline zen-close" id="btn-close-history-modal">Đóng</button>
             </div>
         </div>
 
@@ -521,106 +521,14 @@
             <div class="recap-card" id="recap-card" aria-live="polite"></div>
 
             <div class="section-title-wrapper">
-                <h2 class="section-title">Đánh Giá Tình Trạng Tâm Trí</h2>
-                <p class="section-subtitle">Bộ câu hỏi trắc nghiệm chánh niệm giúp bạn thấu hiểu bản thân, theo dõi sự thay đổi năng lượng tâm trí theo thời gian thực tập Thiền.</p>
+                <h2 class="section-title">Soi Lại Mặt Hồ Tâm Trí</h2>
+                <p class="section-subtitle">Mặt hồ có lặng mới soi rõ trời xanh. Chọn một khoảng lặng đang gọi bạn hôm nay, thở thật chậm và thành thật lắng nghe. Không có đúng sai, chỉ có nhận biết.</p>
             </div>
 
             <div class="survey-layout">
                 <!-- Survey Form -->
                 <div class="survey-card" id="survey-form-block">
-                    <form id="mindfulness-form" onsubmit="processSurvey(event)">
-                        <!-- Q1 -->
-                        <div class="survey-question">
-                            <p class="q-title">1. Khi gặp tình huống bất ngờ trái ý (kẹt xe, trễ hẹn, đồng nghiệp tranh cãi), bạn thường phản ứng như thế nào?</p>
-                            <label class="radio-option"><input type="radio" name="q1" value="4" required> Lập tức nổi giận, tranh cãi hoặc bực bội kéo dài suốt buổi.</label>
-                            <label class="radio-option"><input type="radio" name="q1" value="3"> Khó chịu, càu nhàu trong lòng nhưng cố kìm nén vào trong.</label>
-                            <label class="radio-option"><input type="radio" name="q1" value="2"> Thoáng thoáng bực mình rồi nhanh chóng quên đi sau vài phút.</label>
-                            <label class="radio-option"><input type="radio" name="q1" value="1"> Thản nhiên đón nhận, hiểu rằng đó là một phần của cuộc sống.</label>
-                        </div>
-
-                        <!-- Q2 -->
-                        <div class="survey-question">
-                            <p class="q-title">2. Bạn có thường xuyên nhận biết được hơi thở của chính mình trong ngày không?</p>
-                            <label class="radio-option"><input type="radio" name="q2" value="4" required> Không bao giờ chú ý, chỉ thở một cách vô thức.</label>
-                            <label class="radio-option"><input type="radio" name="q2" value="3"> Thỉnh thoảng nhớ ra khi cảm thấy mệt mỏi, thiếu oxy hoặc kiệt sức.</label>
-                            <label class="radio-option"><input type="radio" name="q2" value="2"> Thường xuyên nhận biết được khi ngồi yên tĩnh hoặc thư giãn.</label>
-                            <label class="radio-option"><input type="radio" name="q2" value="1"> Luôn luôn kết nối tốt với hơi thở, biết rõ mình đang thở nông hay sâu.</label>
-                        </div>
-
-                        <!-- Q3 -->
-                        <div class="survey-question">
-                            <p class="q-title">3. Khả năng tập trung vào một công việc đơn lẻ của bạn hiện tại như thế nào?</p>
-                            <label class="radio-option"><input type="radio" name="q3" value="4" required> Rất kém, liên tục bị xao nhãng bởi điện thoại, tin nhắn hoặc suy nghĩ miên man.</label>
-                            <label class="radio-option"><input type="radio" name="q3" value="3"> Ở mức trung bình, thỉnh thoảng mất tập trung và mất thời gian quay lại guồng.</label>
-                            <label class="radio-option"><input type="radio" name="q3" value="2"> Khá tốt, có thể làm việc tập trung liên tục khoảng 30-45 phút.</label>
-                            <label class="radio-option"><input type="radio" name="q3" value="1"> Xuất sắc, dễ dàng đưa tâm trí vào trạng thái dòng chảy sâu (Flow state).</label>
-                        </div>
-
-                        <!-- Q4 -->
-                        <div class="survey-question">
-                            <p class="q-title">4. Giấc ngủ của bạn trong thời gian gần đây có trọn vẹn không?</p>
-                            <label class="radio-option"><input type="radio" name="q4" value="4" required> Khó ngủ, trằn trọc suy nghĩ về công việc hoặc lo âu về tương lai.</label>
-                            <label class="radio-option"><input type="radio" name="q4" value="3"> Ngủ chập chờn, dễ giật mình tỉnh giấc và cảm thấy mệt mỏi vào sáng hôm sau.</label>
-                            <label class="radio-option"><input type="radio" name="q4" value="2"> Ngủ khá ổn, thỉnh thoảng mới có đêm khó ngủ, thiếu ngủ do áp lực lớn.</label>
-                            <label class="radio-option"><input type="radio" name="q4" value="1"> Ngủ sâu giấc, dễ đi vào giấc ngủ và tỉnh dậy tràn đầy năng lượng.</label>
-                        </div>
-
-                        <!-- Q5 -->
-                        <div class="survey-question">
-                            <p class="q-title">5. Khi làm việc hoặc giao tiếp, bạn có bị các suy nghĩ về quá khứ hoặc lo lắng tương lai chi phối?</p>
-                            <label class="radio-option"><input type="radio" name="q5" value="4" required> Thường xuyên dằn vặt chuyện cũ hoặc lo nghĩ thái quá về những việc chưa xảy ra.</label>
-                            <label class="radio-option"><input type="radio" name="q5" value="3"> Có diễn ra khá nhiều khiến tâm trí hay rơi vào trạng thái bận rộn, căng thẳng.</label>
-                            <label class="radio-option"><input type="radio" name="q5" value="2"> Thỉnh thoảng xuất hiện suy nghĩ vẩn vơ nhưng kiểm soát được.</label>
-                            <label class="radio-option"><input type="radio" name="q5" value="1"> Hoàn toàn sống trong khoảnh khắc hiện tại, tâm trí tỉnh thức trọn vẹn.</label>
-                        </div>
-
-                        <!-- Q6 -->
-                        <div class="survey-question">
-                            <p class="q-title">6. Mức độ hiểu biết hoặc trải nghiệm thực hành thiền định của bạn đang ở bậc nào?</p>
-                            <label class="radio-option"><input type="radio" name="q6" value="4" required> Hoàn toàn chưa biết gì và chưa bao giờ thử thiền.</label>
-                            <label class="radio-option"><input type="radio" name="q6" value="3"> Có tìm hiểu qua sách báo nhưng chưa biết cách thực hành chuẩn chỉnh.</label>
-                            <label class="radio-option"><input type="radio" name="q6" value="2"> Đã tìm hiểu, tập thử vài lần nhưng chưa thể duy trì đều đặn hàng ngày.</label>
-                            <label class="radio-option"><input type="radio" name="q6" value="1"> Đang thực hành thiền đều đặn và hiểu rõ lợi ích cốt lõi.</label>
-                        </div>
-
-                        <!-- Q7 -->
-                        <div class="survey-question">
-                            <p class="q-title">7. Khi cơ thể mỏi mệt hoặc đau nhức (đau vai gáy, nhức đầu), bạn đối xử với nó thế nào?</p>
-                            <label class="radio-option"><input type="radio" name="q7" value="4" required> Bực bội, khó chịu và lạm dụng ngay thuốc giảm đau nhanh.</label>
-                            <label class="radio-option"><input type="radio" name="q7" value="3"> Phớt lờ, cố gắng chịu đựng gồng gượng tiếp tục làm việc quên mình.</label>
-                            <label class="radio-option"><input type="radio" name="q7" value="2"> Nhận biết được và dành chút thời gian nghỉ ngơi xoa bóp nhẹ.</label>
-                            <label class="radio-option"><input type="radio" name="q7" value="1"> Lắng nghe sâu cơ thể, thực hiện bài thở buông thư để xoa dịu vùng đau.</label>
-                        </div>
-
-                        <!-- Q8 -->
-                        <div class="survey-question">
-                            <p class="q-title">8. Bạn có khả năng tha thứ và buông bỏ lỗi lầm của người khác nhanh không?</p>
-                            <label class="radio-option"><input type="radio" name="q8" value="4" required> Rất khó buông bỏ, giữ lòng thù hận hoặc ấm ức rất lâu trong lòng.</label>
-                            <label class="radio-option"><input type="radio" name="q8" value="3"> Mất nhiều tuần hoặc nhiều tháng dằn vặt suy nghĩ mới nguôi ngoai.</label>
-                            <label class="radio-option"><input type="radio" name="q8" value="2"> Chỉ giận lúc đó, sau một vài ngày là bình thường hóa mối quan hệ.</label>
-                            <label class="radio-option"><input type="radio" name="q8" value="1"> Thấu cảm sâu sắc, buông bỏ nhanh chóng để giữ bình yên cho chính mình.</label>
-                        </div>
-
-                        <!-- Q9 -->
-                        <div class="survey-question">
-                            <p class="q-title">9. Tần suất bạn cảm thấy trống rỗng, mất phương hướng hoặc chán nản vô cớ là bao nhiêu?</p>
-                            <label class="radio-option"><input type="radio" name="q9" value="4" required> Hầu như ngày nào cũng cảm thấy tiêu cực, uể oải vô định.</label>
-                            <label class="radio-option"><input type="radio" name="q9" value="3"> Vài lần trong tuần, đặc biệt là khi áp lực công việc tăng cao dồn dập.</label>
-                            <label class="radio-option"><input type="radio" name="q9" value="2"> Ít khi xảy ra, chỉ khi có biến cố gì xảy ra trong cuộc sống cá nhân.</label>
-                            <label class="radio-option"><input type="radio" name="q9" value="1"> Rất hiếm, luôn nhanh chóng quay lại tìm thấy niềm vui và ý nghĩa trong từng hành động nhỏ.</label>
-                        </div>
-
-                        <!-- Q10 -->
-                        <div class="survey-question">
-                            <p class="q-title">10. Bạn có dành thời gian kết nối với thiên nhiên (cây cối, đi dạo, nhìn trời mây) không?</p>
-                            <label class="radio-option"><input type="radio" name="q10" value="4" required> Rất hiếm khi, cả ngày chỉ ở trong phòng kín ôm máy tính và điện thoại.</label>
-                            <label class="radio-option"><input type="radio" name="q10" value="3"> Rất ít, thỉnh thoảng cuối tuần mới đi ra ngoài chơi, cà phê ngoài trời.</label>
-                            <label class="radio-option"><input type="radio" name="q10" value="2"> Hay ra ngoài trời vài lần mỗi tuần, có chăm sóc cây cảnh trong nhà hoặc ngắm cảnh ban công.</label>
-                            <label class="radio-option"><input type="radio" name="q10" value="1"> Thường xuyên dành thời gian đi bộ, tưới cây, tận hưởng không khí thiên nhiên trong lành.</label>
-                        </div>
-
-                        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px; font-size: 16px;">Gửi Câu Trả Lời & Xem Kết Quả</button>
-                    </form>
+                    <div id="survey-root"></div>
                 </div>
 
                 <!-- Result & History Sidebar Area -->
@@ -630,12 +538,13 @@
                         <div class="score-badge" id="score-number">0 / 40</div>
                         <p class="score-status" id="score-status-text">Trạng thái tâm trí</p>
                         <div class="advice-box" id="advice-text">Lời khuyên của chuyên gia sẽ hiển thị tại đây...</div>
-                        <button class="btn-secondary" style="width:100%; margin-top:10px;" onclick="resetSurveyForm()">Làm Lại Khảo Sát</button>
+                        <button class="btn-secondary" style="width:100%; margin-top:10px;" onclick="closeSurveyResult()">Chọn Bài Khác</button>
                     </div>
 
                     <div class="history-card">
                         <h3>Lịch Sử Biến Chuyển Tâm Trí</h3>
                         <p class="history-intro">Kết quả các lần khảo sát trước được lưu tại đây để bạn theo dõi sự chuyển hóa:</p>
+                        <select id="history-filter" aria-label="Lọc theo bài" onchange="renderSurveyHistory()"></select>
                         <ul id="history-list" class="history-list-items">
                             <li class="empty-history">Chưa có dữ liệu khảo sát trước đó. Hãy hoàn thành bài test đầu tiên!</li>
                         </ul>
@@ -646,12 +555,11 @@
         </section>
 
         <!-- MODAL TỦ TRƯNG BÀY HUY HIỆU (TROPHY ROOM) -->
-        <div id="trophy-modal" class="modal-overlay hidden">
+        <div id="trophy-modal" onclick="if (event.target === this) document.getElementById('btn-close-trophy').click()" class="modal-overlay hidden">
             <div class="modal-content trophy-modal-content">
                 
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                     <h3 class="modal-title" id="universal-modal-title" style="margin: 0;">Dấu ấn hành trình</h3>
-                    <button id="btn-close-trophy" style="background: none; border: none; font-size: 24px; color: #888; cursor: pointer;">&times;</button>
                 </div>
                 
                 <!-- Bảng hiển thị chi tiết khi bấm vào Huy hiệu -->
@@ -670,6 +578,7 @@
                     <!-- Javascript sẽ tự động đổ danh sách vào đây -->
                 </div>
 
+                <button type="button" class="zen-btn zen-outline zen-close" id="btn-close-trophy">Đóng</button>
             </div>
         </div>
 
@@ -688,5 +597,6 @@
     <audio id="audio-bg-player" loop></audio>
 
     <script src="script.js"></script>
+    <script src="survey.js"></script>
 </body>
 </html>

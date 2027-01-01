@@ -1,0 +1,547 @@
+{
+ "levels": [
+  {
+   "min": 10,
+   "name": "Tâm Cần Vỗ Về",
+   "comment": "Đây là lúc bạn cần được nâng niu. Hãy đi thật chậm và dịu dàng với chính mình."
+  },
+  {
+   "min": 18,
+   "name": "Tâm Đang Lắng Dịu",
+   "comment": "Bạn đang tìm lại nhịp của mình. Mỗi lần dừng lại nhận biết, tâm lại lắng thêm một chút."
+  },
+  {
+   "min": 26,
+   "name": "Tâm Đã An Yên",
+   "comment": "Nền tảng trong bạn đã vững. Sự đều đặn sẽ giúp niềm an yên sâu thêm."
+  },
+  {
+   "min": 33,
+   "name": "Tâm An Trí Sáng",
+   "comment": "Bạn đang có mặt trọn vẹn với đời sống. Hãy gìn giữ, để sự an lành lan sang người bên cạnh."
+  }
+ ],
+ "support": "Nếu lòng nặng kéo dài, một người bạn tin cậy hay chuyên gia tâm lý có thể đồng hành cùng bạn.",
+ "surveys": [
+  {
+   "id": "mat-ho",
+   "title": "Mặt Hồ Tâm",
+   "group": "Tổng quan",
+   "intro": "Một cái nhìn toàn cảnh về tâm bạn dạo này.",
+   "questions": [
+    {
+     "q": "Khi mọi chuyện không như ý, lòng bạn thường phản ứng ra sao?",
+     "options": [
+      "Sóng nổi lên ngay, giận và bực còn ở lại lâu",
+      "Bề ngoài im lặng, bên trong vẫn cuộn sóng",
+      "Gợn một chút rồi tan",
+      "Đón nhận nhẹ nhàng, như nó vốn là"
+     ]
+    },
+    {
+     "q": "Giữa một ngày bận rộn, bạn có nhớ đến hơi thở của mình?",
+     "options": [
+      "Hầu như tôi thở mà không hay biết",
+      "Chỉ nhớ đến khi đã thấm mệt",
+      "Thường nhận ra khi ngồi yên hay thư giãn",
+      "Tôi hay trở về với hơi thở, biết nó đang nông hay sâu"
+     ]
+    },
+    {
+     "q": "Khi làm một việc, tâm bạn có ở lại trọn vẹn với việc ấy?",
+     "options": [
+      "Tâm nhảy liên tục giữa tin nhắn và suy nghĩ",
+      "Thỉnh thoảng lạc đi và khó quay lại",
+      "Có thể ở yên với một việc chừng nửa giờ",
+      "Dễ dàng hòa mình trọn vẹn vào việc đang làm"
+     ]
+    },
+    {
+     "q": "Đêm về, giấc ngủ có cho bạn được nghỉ ngơi thật sự?",
+     "options": [
+      "Trằn trọc mãi, đầu óc chưa chịu nghỉ",
+      "Giấc ngủ chập chờn, sáng dậy còn mệt",
+      "Phần lớn ngủ ổn, đôi đêm khó ngủ",
+      "Ngủ sâu, thức dậy nhẹ nhõm"
+     ]
+    },
+    {
+     "q": "Tâm bạn có hay trôi về chuyện đã qua, hoặc chạy trước đến điều chưa tới?",
+     "options": [
+      "Gần như lúc nào cũng vậy",
+      "Khá thường, khiến đầu óc bận rộn",
+      "Thỉnh thoảng, và tôi kéo mình về được",
+      "Phần lớn thời gian tôi ở đây, lúc này"
+     ]
+    },
+    {
+     "q": "Bạn và thiền tập đã quen nhau đến đâu?",
+     "options": [
+      "Chúng tôi chưa từng gặp nhau",
+      "Mới nghe, mới đọc, chưa thực sự ngồi xuống",
+      "Đã tập vài lần, chưa thành nếp",
+      "Đã là một phần quen thuộc trong ngày"
+     ]
+    },
+    {
+     "q": "Khi thân mỏi mệt, đau nhức, bạn chăm sóc nó thế nào?",
+     "options": [
+      "Bực bội và chỉ mong nó hết thật nhanh",
+      "Gắng gượng làm tiếp, để sau hãy tính",
+      "Dừng lại nghỉ và xoa dịu một chút",
+      "Lắng nghe thân, thở và buông thư cho chỗ đau"
+     ]
+    },
+    {
+     "q": "Khi ai đó làm bạn tổn thương, bao lâu thì lòng bạn nhẹ lại?",
+     "options": [
+      "Rất lâu, chuyện cũ vẫn còn nhói",
+      "Vài tuần, vài tháng mới nguôi",
+      "Vài ngày là dịu lại",
+      "Tôi sớm buông xuống để giữ bình yên cho mình"
+     ]
+    },
+    {
+     "q": "Bạn có hay thấy lòng trống trải, chênh vênh?",
+     "options": [
+      "Gần như ngày nào cũng vậy",
+      "Vài lần trong tuần",
+      "Ít khi, thường là lúc có biến cố",
+      "Rất hiếm, tôi thường thấy ý nghĩa trong điều nhỏ bé"
+     ]
+    },
+    {
+     "q": "Bạn có dành cho mình những phút giây bên cây cỏ, mây trời?",
+     "options": [
+      "Rất hiếm, ngày trôi qua trong phòng kín",
+      "Thỉnh thoảng vào cuối tuần",
+      "Vài lần mỗi tuần",
+      "Gần như mỗi ngày"
+     ]
+    }
+   ],
+   "advice": [
+    "Bạn đã gánh nhiều rồi. Hôm nay, hãy để một bài Thiền Theo Chỉ Dẫn dìu bạn đi.",
+    "Có vài điều đang khuấy động bạn. Ngồi xuống, trở về với hơi thở 4-4-4-4.",
+    "Tâm bạn đã biết đường về. Thử 5–10 phút Thiền Tĩnh Lặng mỗi ngày.",
+    "Tâm bạn đang an. Hãy ngồi lâu thêm một chút với sự tĩnh lặng bạn đã vun bồi."
+   ]
+  },
+  {
+   "id": "than-tho",
+   "title": "Thân và Hơi Thở",
+   "group": "Thân & Nghỉ ngơi",
+   "intro": "Thân vẫn luôn thì thầm, ta chỉ cần lắng nghe.",
+   "questions": [
+    {
+     "q": "Buổi sáng thức dậy, cơ thể bạn thường cảm thấy thế nào?",
+     "options": [
+      "Nặng nề, chưa muốn bắt đầu",
+      "Còn uể oải khá lâu",
+      "Ổn, sau một lúc thì tỉnh táo",
+      "Nhẹ nhàng, sẵn sàng đón ngày mới"
+     ]
+    },
+    {
+     "q": "Ngay lúc này, vai, hàm và trán bạn ra sao?",
+     "options": [
+      "Căng cứng và mỏi",
+      "Khá căng, giờ để ý mới thấy",
+      "Chỉ hơi căng",
+      "Mềm và thư thái"
+     ]
+    },
+    {
+     "q": "Hơi thở thường ngày của bạn như thế nào?",
+     "options": [
+      "Ngắn, gấp, hay như bị nghẹn lại",
+      "Thường nông ở ngực",
+      "Khá đều, đôi khi sâu",
+      "Chậm, sâu, xuống tận bụng"
+     ]
+    },
+    {
+     "q": "Khi ăn, bạn có thực sự thưởng thức bữa ăn?",
+     "options": [
+      "Ăn vội, chẳng nhớ mình đã ăn gì",
+      "Thường vừa ăn vừa xem điện thoại",
+      "Đôi khi ăn chậm và cảm nhận hương vị",
+      "Thường ăn thong thả, biết lúc nào đủ"
+     ]
+    },
+    {
+     "q": "Bạn lắng nghe nhu cầu uống nước, nghỉ ngơi của thân ra sao?",
+     "options": [
+      "Mải việc, quên hẳn",
+      "Chỉ nhớ khi đã quá mệt",
+      "Thường nhớ, đôi lúc bỏ qua",
+      "Đáp lại kịp thời và đều đặn"
+     ]
+    },
+    {
+     "q": "Trong ngày, bạn vận động cơ thể thế nào?",
+     "options": [
+      "Gần như ngồi yên cả ngày",
+      "Thỉnh thoảng đi lại vài bước",
+      "Vận động vài lần mỗi tuần",
+      "Vận động mỗi ngày và thấy vui"
+     ]
+    },
+    {
+     "q": "Giờ đi ngủ của bạn ra sao?",
+     "options": [
+      "Rất thất thường và thường rất khuya",
+      "Hay thức khuya hơn dự định",
+      "Khá đều, đôi hôm lệch nhịp",
+      "Đều đặn, thân được nghỉ đủ"
+     ]
+    },
+    {
+     "q": "Một giờ trước khi ngủ, bạn thường làm gì?",
+     "options": [
+      "Vẫn làm việc hoặc lo nghĩ",
+      "Lướt điện thoại đến khi ngủ quên",
+      "Cố gắng thư giãn, đôi lúc vẫn cầm máy",
+      "Buông máy, thả lỏng, đón giấc ngủ"
+     ]
+    },
+    {
+     "q": "Khi căng thẳng, bạn có nhận ra tín hiệu trên thân?",
+     "options": [
+      "Không nhận ra cho đến khi kiệt sức",
+      "Nhận ra khá muộn",
+      "Thường nhận ra và nghỉ một chút",
+      "Nhận ra sớm và dùng hơi thở để dịu lại"
+     ]
+    },
+    {
+     "q": "Bạn đang đối đãi với thân thể mình thế nào?",
+     "options": [
+      "Như cỗ máy phải chạy liên tục",
+      "Chỉ quan tâm khi nó lên tiếng",
+      "Có chăm sóc, chưa đều",
+      "Với lòng biết ơn và nâng niu"
+     ]
+    }
+   ],
+   "advice": [
+    "Thân đã cố gắng rất nhiều. Tối nay, cho mình một bài buông thư và một giấc ngủ sớm.",
+    "Thân đang nhắc khẽ bạn chậm lại. Thử 5 phút thở hộp trước khi ngủ.",
+    "Bạn đã biết lắng nghe thân. Giữ đều giờ ngủ và những lần dừng lại để thở.",
+    "Thân và tâm đang đi cùng nhịp. Tiếp tục nâng niu nhau như thế."
+   ]
+  },
+  {
+   "id": "buong-tha",
+   "title": "Buông và Thứ Tha",
+   "group": "Cảm xúc",
+   "intro": "Điều ta buông xuống được, lòng nhẹ đi bấy nhiêu.",
+   "questions": [
+    {
+     "q": "Khi một cảm xúc mạnh ập đến, bạn thường làm gì?",
+     "options": [
+      "Bị nó cuốn đi",
+      "Đè nén để không ai thấy",
+      "Tạm lánh đi cho nguôi",
+      "Gọi tên nó và thở cùng nó"
+     ]
+    },
+    {
+     "q": "Khi lỡ mắc lỗi, bạn nói gì với chính mình?",
+     "options": [
+      "Trách mình rất lâu",
+      "Tự trách một hồi rồi cố quên",
+      "Tiếc, rồi tìm cách sửa",
+      "Bao dung với mình và học từ đó"
+     ]
+    },
+    {
+     "q": "Những chuyện không vui đã cũ còn ở lại trong bạn ra sao?",
+     "options": [
+      "Vẫn quay về thường xuyên",
+      "Nhắc đến là lòng lại dậy sóng",
+      "Còn chút gợn, không giữ chân tôi lâu",
+      "Đã nhẹ như mây trôi"
+     ]
+    },
+    {
+     "q": "Khi người thân nói điều trái ý, bạn lắng nghe thế nào?",
+     "options": [
+      "Ngắt lời và phản bác ngay",
+      "Im lặng nhưng trong lòng đã đóng cửa",
+      "Cố nghe hết rồi mới đáp",
+      "Nghe bằng sự tò mò và thấu hiểu"
+     ]
+    },
+    {
+     "q": "Bạn có hay so sánh mình với người khác?",
+     "options": [
+      "Rất thường, và thấy mình thua kém",
+      "Khá thường, lòng hay chộn rộn",
+      "Đôi khi, rồi tự quay về",
+      "Hiếm khi, tôi đi theo nhịp của mình"
+     ]
+    },
+    {
+     "q": "Khi việc nằm ngoài tầm tay, lòng bạn thế nào?",
+     "options": [
+      "Cố kiểm soát đến kiệt sức",
+      "Lo mãi dù biết không đổi được",
+      "Dần dần chấp nhận",
+      "Làm phần mình, phần còn lại để tự nhiên"
+     ]
+    },
+    {
+     "q": "Bạn chia sẻ nỗi lòng của mình ra sao?",
+     "options": [
+      "Giữ hết một mình",
+      "Chỉ nói khi đã quá đầy",
+      "Đôi khi tâm sự với người tin cậy",
+      "Cởi mở đúng lúc, đúng người"
+     ]
+    },
+    {
+     "q": "Với người từng làm bạn buồn, giờ đây bạn cảm thấy gì?",
+     "options": [
+      "Vẫn còn giận nhiều",
+      "Muốn tránh mặt, tránh nhắc",
+      "Đã bớt nặng lòng",
+      "Có thể thầm chúc họ bình an"
+     ]
+    },
+    {
+     "q": "Khi cần từ chối, bạn có giữ được ranh giới cho mình?",
+     "options": [
+      "Hầu như không, rồi thấy ấm ức",
+      "Khó mở lời, thường nhận thêm",
+      "Nói được, còn chút áy náy",
+      "Từ chối nhẹ nhàng và rõ ràng"
+     ]
+    },
+    {
+     "q": "Cuối ngày, lòng bạn thường mang theo điều gì?",
+     "options": [
+      "Nhiều điều nặng trĩu chưa gỡ",
+      "Vài chuyện còn vướng bận",
+      "Phần lớn đã lắng xuống",
+      "Một khoảng nhẹ nhõm, bình yên"
+     ]
+    }
+   ],
+   "advice": [
+    "Mang nhiều như vậy hẳn không dễ. Hãy ôm lấy mình trước, mỗi ngày buông một chút.",
+    "Có điều gì đó đang chờ được buông. Thử một bài thiền buông thư và cho mình thời gian.",
+    "Lòng bạn đang rộng dần. Khi một cơn gợn đến, hãy gọi tên nó và thở.",
+    "Lòng bạn đang thoáng. Sự bao dung ấy là món quà cho cả bạn và người quanh bạn."
+   ]
+  },
+  {
+   "id": "tinh-thuc",
+   "title": "Tỉnh Thức Giữa Bộn Bề",
+   "group": "Công việc",
+   "intro": "Giữa việc và việc, vẫn có chỗ cho một hơi thở.",
+   "questions": [
+    {
+     "q": "Việc đầu tiên bạn làm khi thức dậy là gì?",
+     "options": [
+      "Cầm ngay điện thoại và bị cuốn đi",
+      "Xem tin nhắn, công việc khi còn trên giường",
+      "Vươn vai một chút rồi mới xem máy",
+      "Dành vài phút yên tĩnh cho mình"
+     ]
+    },
+    {
+     "q": "Bạn bắt đầu ngày làm việc thế nào?",
+     "options": [
+      "Lao vào việc gấp, chưa kịp thở",
+      "Bị tin nhắn dẫn dắt",
+      "Có danh sách việc, đôi khi lệch hướng",
+      "Chọn rõ điều quan trọng rồi mới bắt đầu"
+     ]
+    },
+    {
+     "q": "Điện thoại và thông báo ảnh hưởng đến sự chú tâm của bạn ra sao?",
+     "options": [
+      "Có tiếng là xem ngay",
+      "Xem rất thường, kể cả không có gì",
+      "Đôi lúc tắt thông báo để tập trung",
+      "Tôi chủ động chọn lúc nào xem"
+     ]
+    },
+    {
+     "q": "Khi nhiều việc dồn đến cùng lúc, bạn cảm thấy thế nào?",
+     "options": [
+      "Rối và choáng ngợp",
+      "Căng, cố làm mọi thứ một lượt",
+      "Hơi áp lực, dần sắp xếp được",
+      "Bình tĩnh làm từng việc một"
+     ]
+    },
+    {
+     "q": "Bạn có những khoảng nghỉ ngắn trong ngày không?",
+     "options": [
+      "Gần như không",
+      "Chỉ nghỉ khi đã đuối",
+      "Có nghỉ, nhưng thường kèm lướt mạng",
+      "Nghỉ đều, đứng dậy, thở và nhìn xa"
+     ]
+    },
+    {
+     "q": "Khi nghe đồng nghiệp hay người đối diện nói, tâm bạn ở đâu?",
+     "options": [
+      "Đang ở chuyện khác",
+      "Đang soạn sẵn câu trả lời",
+      "Phần lớn lắng nghe, đôi lúc trôi đi",
+      "Có mặt trọn vẹn với họ"
+     ]
+    },
+    {
+     "q": "Trước một email hay lời nói gây khó chịu, bạn thường?",
+     "options": [
+      "Đáp trả ngay khi còn nóng",
+      "Đáp sớm, sau đó thấy tiếc",
+      "Chờ một lúc rồi mới đáp",
+      "Thở vài hơi, đáp với sự sáng rõ"
+     ]
+    },
+    {
+     "q": "Tan làm, công việc có theo bạn về nhà?",
+     "options": [
+      "Theo đến tận giấc ngủ",
+      "Thường nghĩ suốt buổi tối",
+      "Đôi khi, rồi tôi đặt xuống được",
+      "Tôi khép ngày làm việc lại rõ ràng"
+     ]
+    },
+    {
+     "q": "Bạn cảm nhận ý nghĩa trong việc mình làm ra sao?",
+     "options": [
+      "Chỉ thấy làm cho xong",
+      "Ít khi thấy hứng thú",
+      "Nhiều lúc thấy đáng làm",
+      "Thường thấy ý nghĩa, kể cả việc nhỏ"
+     ]
+    },
+    {
+     "q": "Nhịp sống hiện tại của bạn giống điều nào nhất?",
+     "options": [
+      "Dòng thác cuốn đi",
+      "Con sông chảy xiết",
+      "Dòng suối lúc nhanh lúc chậm",
+      "Mặt nước êm, tôi chủ động nhịp mình"
+     ]
+    }
+   ],
+   "advice": [
+    "Bạn đang xoay xở giữa rất nhiều thứ. Một khoảng lặng 3 phút hôm nay đã là khởi đầu đẹp.",
+    "Nhịp sống hơi nhanh. Trước việc kế tiếp, mời bạn thở ba hơi thật chậm.",
+    "Bạn đã biết dừng đúng lúc. Thử chọn một việc mỗi ngày để làm trọn trong chú tâm.",
+    "Bạn đang làm việc với một tâm sáng. Giữ lấy những khoảng dừng quý giá ấy."
+   ]
+  },
+  {
+   "id": "biet-on",
+   "title": "Hạt Mầm Biết Ơn",
+   "group": "Biết ơn & Kết nối",
+   "intro": "Điều ta trân quý sẽ lớn dần lên.",
+   "questions": [
+    {
+     "q": "Bạn có nhận ra những điều nhỏ đẹp trong ngày?",
+     "options": [
+      "Ngày trôi qua, tôi ít để ý",
+      "Thỉnh thoảng mới nhận ra",
+      "Thường nhận ra vài điều",
+      "Gần như ngày nào cũng mỉm cười vì chúng"
+     ]
+    },
+    {
+     "q": "Bạn nói lời cảm ơn thế nào?",
+     "options": [
+      "Hiếm khi nói",
+      "Nói theo phép lịch sự",
+      "Thường nói thật lòng",
+      "Nói rõ tôi biết ơn vì điều gì"
+     ]
+    },
+    {
+     "q": "Nghĩ về những gì đang có, lòng bạn thế nào?",
+     "options": [
+      "Thấy thiếu nhiều hơn đủ",
+      "Hay mong thêm mới yên",
+      "Phần lớn thấy ổn",
+      "Thấy đủ đầy và trân quý"
+     ]
+    },
+    {
+     "q": "Bạn dành sự hiện diện cho người thân ra sao?",
+     "options": [
+      "Ít khi, tôi quá bận",
+      "Ở cạnh nhưng mắt còn trên màn hình",
+      "Có những lúc thật sự bên nhau",
+      "Thường xuyên, và tôi nâng niu điều đó"
+     ]
+    },
+    {
+     "q": "Bạn có cảm thấy được kết nối với mọi người quanh mình?",
+     "options": [
+      "Thường thấy lẻ loi",
+      "Đôi lúc thấy xa cách",
+      "Phần lớn thấy gắn bó",
+      "Thấy mình thuộc về và được yêu thương"
+     ]
+    },
+    {
+     "q": "Lần gần nhất bạn giúp ai một việc nhỏ là khi nào?",
+     "options": [
+      "Tôi không nhớ",
+      "Khoảng một tháng trước",
+      "Trong tuần này",
+      "Hôm nay hoặc hôm qua"
+     ]
+    },
+    {
+     "q": "Khi gặp khó khăn, bạn có thấy được bài học trong đó?",
+     "options": [
+      "Rất khó thấy",
+      "Chỉ thấy sau thật lâu",
+      "Thường thấy khi lòng đã lắng",
+      "Đón nhận và biết ơn cả bài học"
+     ]
+    },
+    {
+     "q": "Khi người khác có niềm vui, bạn cảm thấy?",
+     "options": [
+      "Chạnh lòng nhiều",
+      "Vui ít, nghĩ về mình nhiều",
+      "Vui cho họ",
+      "Vui như niềm vui của chính mình"
+     ]
+    },
+    {
+     "q": "Bạn có trân trọng chính những nỗ lực của mình?",
+     "options": [
+      "Gần như không bao giờ",
+      "Chỉ khi đạt kết quả lớn",
+      "Đôi khi tự khen mình",
+      "Biết ơn mình vì từng bước nhỏ"
+     ]
+    },
+    {
+     "q": "Trước thiên nhiên và sự sống, lòng bạn thế nào?",
+     "options": [
+      "Ít khi để tâm",
+      "Thấy đẹp rồi lướt qua",
+      "Hay dừng lại ngắm nhìn",
+      "Biết ơn từng hơi thở, từng tia nắng"
+     ]
+    }
+   ],
+   "advice": [
+    "Có những ngày khó thấy điều đẹp, và điều đó không sao. Bạn vẫn đang ở đây, bắt đầu từ một hơi thở.",
+    "Hạt mầm đang nảy. Tối nay, thử ghi lại ba điều bạn biết ơn.",
+    "Bạn đã thấy nhiều điều đáng quý. Hãy nói lời cảm ơn với một người trong hôm nay.",
+    "Khu vườn lòng bạn đang xanh. Hãy chia bóng mát ấy cho người quanh mình."
+   ]
+  }
+ ]
+}

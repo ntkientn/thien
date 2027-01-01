@@ -1783,3 +1783,34 @@ body.practicing .visualizer-card .pacing-bars { margin-bottom: 20px; }
     /* Tối đa 4 viên đá mỗi hàng: đủ 12 viên thành 3 hàng đều */
     .recap-pebbles { gap: 12px 8px; max-width: 280px; margin: 0 auto; }
 }
+
+/* Survey list */
+.survey-item { border: 1px solid #eae3d5; border-radius: 12px; margin-bottom: 12px; }
+.survey-item.locked .survey-head { opacity: .5; }
+.survey-head { box-sizing: border-box; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 16px; background: none; border: 0; text-align: left; font: inherit; color: #2c4a3e; cursor: pointer; }
+.survey-head span { flex: 1 1 180px; min-width: 0; }
+.survey-head small { display: block; color: #4a544f; }
+.survey-head em { font-size: 13px; font-style: normal; color: #48725e; font-weight: 700; }
+.survey-item form { padding: 0 16px 16px; }
+.survey-submit { width: 100%; margin: 20px 0 10px; }
+.survey-group { color: #8c7662; margin: 16px 0 8px; }
+#history-filter { box-sizing: border-box; width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #eae3d5; border-radius: 8px; font: inherit; }
+#history-list { max-height: 360px; overflow-y: auto; }
+.history-date { font-size: 11px; color: #999; }
+#advice-text { white-space: pre-line; }
+
+/* Survey v2 */
+.survey-guide { margin: 0 0 16px; color: #4a544f; }
+.survey-head em { padding: 6px 14px; border: 1px solid #48725e; border-radius: 999px; }
+.survey-last { margin-top: 6px; font-weight: 700; }
+.survey-question.missing { border-left: 3px solid #e67e22; padding-left: 10px; }
+.survey-warning { color: #a35c4c; font-weight: 700; }
+
+/* Nút modal đồng bộ */
+.zen-btn, .modal-actions button, .end-confirm-box button { box-sizing: border-box; min-height: 44px; padding: 10px 20px; border: 1px solid #2c4a3e; border-radius: 25px; background: #2c4a3e; color: #fff; font: 600 14px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+.zen-btn:hover, .modal-actions button:hover, .end-confirm-box button:hover { filter: brightness(0.94); }
+.zen-outline, .modal-actions .btn-skip, .end-confirm-box #btn-confirm-end { background: #fff; color: #2c4a3e; border-color: #2c4a3e !important; }
+.zen-btn.zen-danger { background: #fff; color: #a35c4c; border-color: #a35c4c; }
+.zen-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.zen-close { width: 100%; flex-shrink: 0; margin-top: 12px; position: sticky; bottom: 0; }
+.zen-modal { z-index: 10000; }

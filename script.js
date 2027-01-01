@@ -1046,6 +1046,14 @@ function recoverId(rawId, isoDate) {
 
 // 1. XUẤT DỮ LIỆU (EXPORT CSV) - Đã được chuẩn hóa để an toàn khi Import
 document.getElementById('btn-export-csv').addEventListener('click', () => {
+    if (!(JSON.parse(localStorage.getItem('zenPracticeHistory')) || []).length) {
+        alert("Chưa có dữ liệu để xuất.");
+        return;
+    }
+    zenModal("Xuất file CSV?", "Lịch sử thiền tập sẽ được tải về máy của bạn.", "Xuất file", exportPracticeCSV, "Hủy");
+});
+
+function exportPracticeCSV() {
     const history = JSON.parse(localStorage.getItem('zenPracticeHistory')) || [];
     if (history.length === 0) {
         alert("Chưa có dữ liệu để xuất.");
@@ -1077,7 +1085,7 @@ document.getElementById('btn-export-csv').addEventListener('click', () => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-});
+}
 
 // 2. KÍCH HOẠT HỘP THOẠI CHỌN FILE
 document.getElementById('btn-import-csv').addEventListener('click', () => {
@@ -1801,71 +1809,6 @@ if (tabStats && tabHistory) {
     });
 }
 
-/* ==========================================================================
-   TAB 3: SURVEY SYSTEM
-   ========================================================================== */
-function processSurvey(event) {
-    event.preventDefault();
-    const formData = new FormData(document.getElementById("mindfulness-form"));
-    
-    let totalScore = 0;
-    for (let i = 1; i <= 10; i++) {
-        const val = formData.get(`q${i}`);
-        if(val) totalScore += parseInt(val);
-    }
-
-    let state = "";
-    let advice = "";
-
-    if (totalScore <= 18) {
-        state = "Tâm Trí Bình Ổn & An Nhiên";
-        advice = "Tuyệt vời! Tâm trí bạn đang có khả năng tự cân bằng sâu sắc. Tiếp tục duy trì 5-10 phút thiền thở Box Breathing hàng ngày.";
-    } else if (totalScore <= 28) {
-        state = "Tâm Trí Bất An Nhẹ & Stress Tích Tụ";
-        advice = "Cảnh báo nhẹ: Bạn có dấu hiệu mệt mỏi. Mở Tab 2 thực hành ngay bài thở sâu khi cảm thấy nóng giận.";
-    } else {
-        state = "Tâm Trí Quá Tải / Cần Chữa Lành";
-        advice = "Báo động: Bạn đang lo âu sâu sắc. Cần ưu tiên thiền buông thư toàn thân (Tab 2) và đọc kỹ bài viết Tab 1.";
-    }
-
-    document.getElementById("score-number").innerText = `${totalScore} / 40`;
-    document.getElementById("score-status-text").innerText = state;
-    document.getElementById("advice-text").innerText = advice;
-    document.getElementById("survey-result-box").classList.remove("hidden");
-
-    saveToHistory(totalScore, state);
-    document.getElementById("survey-result-box").scrollIntoView({ behavior: 'smooth' });
-}
-
-function saveToHistory(score, state) {
-    let history = JSON.parse(localStorage.getItem("meditation_survey_history")) || [];
-    history.unshift({
-        date: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute:'2-digit', day: '2-digit', month: '2-digit' }),
-        score: score,
-        state: state
-    });
-    if(history.length > 7) history.pop();
-    localStorage.setItem("meditation_survey_history", JSON.stringify(history));
-    renderSurveyHistory();
-}
-
-function renderSurveyHistory() {
-    const list = document.getElementById("history-list");
-    let history = JSON.parse(localStorage.getItem("meditation_survey_history")) || [];
-    if(history.length === 0) {
-        list.innerHTML = `<li class="empty-history">Chưa có dữ liệu khảo sát.</li>`;
-        return;
-    }
-    list.innerHTML = history.map(item => `<li><div><strong>${item.score}đ</strong> - ${item.state}</div><span style="font-size:11px;color:#999;">${item.date}</span></li>`).join('');
-}
-
-function clearSurveyHistory() {
-    if(confirm("Xóa lịch sử khảo sát?")) {
-        localStorage.removeItem("meditation_survey_history");
-        renderSurveyHistory();
-    }
-}
-
 // ==========================================
 // HỆ THỐNG TỦ CÚP (TROPHY ROOM)
 // ==========================================
@@ -2452,3 +2395,29 @@ function renderRecap() {
             </svg>
         </div>`;
 }
+
+// ===== MODAL DÙNG CHUNG =====
+// danger: nút giữ lại nổi bật, nút xóa viền đỏ đất. okText = null: chỉ có nút Đóng
+function zenModal(title, message, okText, onOk, cancelText = "Đóng", onCancel, danger = false) {
+    const overlay = document.createElement("div");
+    overlay.className = "modal-overlay zen-modal";
+    overlay.innerHTML = `<div class="modal-content" role="dialog" aria-modal="true"><h3 class="modal-title"></h3><p></p><div class="zen-actions"></div></div>`;
+    overlay.querySelector("h3").textContent = title;
+    overlay.querySelector("p").textContent = message;
+    const add = (text, cls, action) => {
+        const btn = Object.assign(document.createElement("button"), { type: "button", textContent: text, className: "zen-btn " + cls });
+        btn.onclick = () => { overlay.remove(); action?.(); };
+        overlay.querySelector(".zen-actions").appendChild(btn);
+    };
+    if (okText && !danger) add(okText, "", onOk);
+    add(cancelText, okText && !danger ? "zen-outline" : "", onCancel);
+    if (okText && danger) add(okText, "zen-danger", onOk);
+    overlay.onclick = e => { if (e.target === overlay) overlay.remove(); };
+    document.body.appendChild(overlay);
+}
+window.alert = message => zenModal("Thông báo", message);
+
+// Sửa buổi tập cũ: nút phụ là "Hủy"; buổi mới: "Để sau"
+new MutationObserver(() => {
+    document.getElementById('btn-skip-modal').textContent = editingRecordId ? "Hủy" : "Để sau";
+}).observe(document.getElementById('completion-modal'), { attributes: true, attributeFilter: ['class'] });

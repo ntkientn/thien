@@ -1867,3 +1867,10 @@ a.auth-link { display: inline-block; }
   .tab-container > :not(.auth-btn) { flex: 0 1 240px; min-width: 0; justify-content: center; }
   .tab-container .auth-btn { right: max(20px, calc((100% - 1060px) / 2)); }
 }
+
+/* Desktop: chữ tab rõ hơn */
+@media (min-width: 769px) {
+  .tab-container .tab-button { font-size: 17px; font-weight: 600; }
+  .tab-container .tab-button:not(.active) { color: #4a544f; }
+  .tab-container .tab-icon { width: 22px; height: 22px; }
+}

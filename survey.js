@@ -116,9 +116,10 @@ function processSurvey(event) {
     const history = readStore(SURVEY_KEY, []);
     history.unshift({
         date: new Date().toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' }),
-        score, state: level.name, surveyId: survey.id
+        score, state: level.name, surveyId: survey.id, id: Date.now()
     });
     localStorage.setItem(SURVEY_KEY, JSON.stringify(history.slice(0, 20)));
+    window.dispatchEvent(new Event('zen-survey-changed'));
     localStorage.removeItem(DRAFT_KEY);
     openSurveyId = null;
 
@@ -149,6 +150,6 @@ function renderSurveyHistory() {
 
 function clearSurveyHistory() {
     zenModal("Xóa lịch sử khảo sát?", "Toàn bộ kết quả đã lưu sẽ mất và không khôi phục được.", "Xóa",
-        () => { localStorage.removeItem(SURVEY_KEY); renderSurveyList(); renderSurveyHistory(); }, "Giữ lại", null, true);
+        () => { localStorage.removeItem(SURVEY_KEY); renderSurveyList(); renderSurveyHistory(); window.dispatchEvent(new Event('zen-survey-cleared')); }, "Giữ lại", null, true);
 }
 

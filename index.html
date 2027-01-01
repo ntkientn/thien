@@ -49,6 +49,7 @@
             <h1 class="brand-title">THIỀN ĐỊNH</h1>
             <p class="brand-tagline"><span class="tagline-extra">Hơi thở là sự sống • </span>Tâm an trí sáng</p>
         </div>
+        <button type="button" id="auth-btn" class="auth-btn" aria-label="Đăng nhập" hidden></button>
     </header>
     <!-- Tab Switching Controls -->
     <nav class="tab-container">
@@ -58,7 +59,7 @@
         </button>
         <button class="tab-button" onclick="switchTab(2)">
             <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.500"/><path d="M12 9c-3 0-4 3-4.500 6M12 9c3 0 4 3 4.500 6M4 19c3-3 13-3 16 0M4 19h16"/></svg>
-            <span>Thực tập Thiền</span>
+            <span>Thiền tập</span>
         </button>
         <button class="tab-button" onclick="switchTab(3)">
             <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-15 15zM4 20l9-9"/></svg>
@@ -87,7 +88,7 @@
             <div class="article-frame">
                 <div class="article-frame-head">
                     <h2 class="section-title">Bài Đọc Về Thiền</h2>
-                    <button type="button" class="library-btn" onclick="openArticleLibrary()">☰ Thư viện Thiền Tập</button>
+                    <button type="button" class="library-btn" onclick="openArticleLibrary()">☰ Thư viện bài đọc</button>
                 </div>
                 <article class="featured-article animate-fade" id="featured-article-container">
                 <!-- Dynamically populated from JSON -->
@@ -478,7 +479,7 @@
         <div id="library-modal" class="modal-overlay hidden" onclick="if (event.target === this) closeArticleLibrary()">
             <div class="modal-content library-content" role="dialog" aria-modal="true" aria-labelledby="library-title">
                 <div class="library-head">
-                    <h3 class="modal-title" id="library-title">Thư viện Thiền Tập</h3>
+                    <h3 class="modal-title" id="library-title">Thư viện bài đọc</h3>
                 </div>
                 <input type="search" id="library-search" placeholder="Tìm theo tiêu đề..." aria-label="Tìm bài viết theo tiêu đề" oninput="renderArticleLibrary()">
                 <div id="library-list"></div>
@@ -495,6 +496,8 @@
                 
                 <div class="benefit-chips" id="benefit-chips">
                     </div>
+
+                <p id="auth-remind" class="auth-remind" hidden>Lịch sử đang chỉ lưu trên máy này. <button type="button" class="auth-link">Đăng nhập để đồng bộ</button></p>
 
                 <div class="modal-actions">
                     <button class="btn-skip" id="btn-skip-modal">Để sau</button>
@@ -591,6 +594,7 @@
         </p>
         <p class="footer-subtext">Thiết kế tinh tế vì một cộng đồng sống khỏe, bình an và tỉnh thức.</p>
         <p class="footer-copyright">&copy; 2026 Kien NT &bull; All rights reserved.</p>
+        <p><a class="auth-link" href="privacy.html">Quyền riêng tư</a></p>
     </footer>
 
     <!-- Audio Utilities for Meditation Box Breathing Base Cues -->
@@ -598,5 +602,7 @@
 
     <script src="script.js"></script>
     <script src="survey.js"></script>
+    <script src="sync.js"></script>
+    <script src="auth.js"></script>
 </body>
 </html>

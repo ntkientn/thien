@@ -885,6 +885,7 @@ function saveMeditationSession(benefits) {
     }
     
     localStorage.setItem('zenPracticeHistory', JSON.stringify(practiceHistory));
+    window.dispatchEvent(new Event('zen-history-changed'));
     renderPracticeHistory();
 }
 
@@ -1181,6 +1182,7 @@ document.getElementById('file-import-csv').addEventListener('change', (event) =>
                 
                 // Lưu ngược lại vào hệ thống
                 localStorage.setItem('zenPracticeHistory', JSON.stringify(currentHistory));
+                window.dispatchEvent(new Event('zen-history-changed'));
                 alert(`Khôi phục thành công! Đã bổ sung ${newRecordsCount} bản ghi thiền tập mới. `);
                 refreshAfterChange();
             }

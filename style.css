@@ -1814,3 +1814,56 @@ body.practicing .visualizer-card .pacing-bars { margin-bottom: 20px; }
 .zen-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
 .zen-close { width: 100%; flex-shrink: 0; margin-top: 12px; position: sticky; bottom: 0; }
 .zen-modal { z-index: 10000; }
+
+/* Đăng nhập (S1) */
+.auth-btn { position: absolute; top: 8px; right: 10px; width: 40px; height: 40px; min-height: 0; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid #2c4a3e; border-radius: 50%; background: #fff; color: #2c4a3e; font: 600 16px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+.auth-btn::after { content: ""; position: absolute; inset: -4px; } /* vùng chạm 48px */
+.auth-btn.signed-in { background: #eae3d5; border-color: #eae3d5; color: #2c4a3e; }
+.auth-btn[hidden] { display: none; }
+.tab-container .auth-btn { top: 50%; right: 16px; transform: translateY(-50%); }
+.auth-remind { margin: 10px 0; font-size: 13px; color: #4a544f; }
+.brand { position: relative; }
+@media (max-width: 768px) { .brand .auth-btn { top: 4px; right: 0; width: 32px; height: 32px; font-size: 14px; } .brand .auth-btn::after { inset: -6px; } }
+.auth-overlay .auth-box { box-sizing: border-box; width: 92%; max-width: 380px; max-height: 94%; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.auth-box > *, .auth-box form > * { flex-shrink: 0; }
+.auth-box form { display: flex; flex-direction: column; gap: 10px; }
+.auth-box input[type="email"], .auth-box input[type="password"] { box-sizing: border-box; width: 100%; min-width: 0; padding: 11px 14px; border: 1px solid #eae3d5; border-radius: 12px; font: 16px 'Plus Jakarta Sans', sans-serif; }
+.auth-consent { display: flex; gap: 8px; text-align: left; font-size: 12.5px; line-height: 1.5; }
+.auth-note { margin: 0; font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.auth-msg { margin: -4px 0 0; font-size: 13px; text-align: left; color: #a35c4c; }
+.auth-msg:empty { display: none; }
+.auth-or { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #8c7662; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; border-top: 1px solid #eae3d5; }
+.auth-right { text-align: right; }
+.auth-switch { margin: 0; font-size: 13.5px; }
+.auth-link { min-height: 32px; padding: 4px; background: none; border: 0; color: #48725e; font: 600 13.5px 'Plus Jakarta Sans', sans-serif; text-decoration: underline; cursor: pointer; }
+.auth-close { min-height: 44px; background: none; border: 0; color: #4a544f; font: 600 14px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+.auth-box .zen-btn:disabled, .auth-box.busy .zen-btn { opacity: .5; cursor: default; }
+@media (max-width: 768px) {
+    .modal-overlay.auth-overlay { align-items: flex-end; padding: 0; }
+    .auth-overlay .auth-box { width: 100%; max-width: 100%; margin: 0; border-radius: 22px 22px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
+
+.auth-delete { color: #a35c4c; }
+a.auth-link { display: inline-block; }
+.auth-box .zen-danger { background: #fff; color: #a35c4c; border-color: #a35c4c; }
+
+/* Drawer tài khoản: trượt từ phải */
+.modal-overlay.auth-overlay.auth-drawer { justify-content: flex-end; align-items: stretch; padding: 0; }
+.auth-overlay.auth-drawer .auth-box { width: min(360px, 88%); max-width: none; height: 100%; max-height: 100%; margin: 0; border-radius: 22px 0 0 22px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); animation: auth-slide .25s ease-out; }
+@keyframes auth-slide { from { transform: translateX(100%); } }
+@media (max-width: 768px) { .auth-drawer .auth-box > :first-child { margin-top: auto; } } /* dồn nút xuống tầm ngón cái */
+
+/* Nút tài khoản trên mobile (v2) */
+@media (max-width: 768px) {
+  .brand { box-sizing: border-box; width: 100%; justify-content: flex-start; padding-right: 52px; }
+  .brand-tagline { text-align: left; }
+  .brand .auth-btn { top: 50%; right: 0; width: 40px; height: 40px; font-size: 15px; transform: translateY(-50%); }
+  .brand .auth-btn::after { inset: -4px; }
+}
+/* Desktop: tab rộng hơn, avatar thẳng mép phải cột nội dung */
+@media (min-width: 769px) {
+  .tab-container { box-sizing: border-box; gap: 24px; padding: 0 72px; }
+  .tab-container > :not(.auth-btn) { flex: 0 1 240px; min-width: 0; justify-content: center; }
+  .tab-container .auth-btn { right: max(20px, calc((100% - 1060px) / 2)); }
+}

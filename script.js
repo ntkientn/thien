@@ -1236,7 +1236,70 @@ function openEditModal(recordId) {
 }
 
 // Hàm tự động tạo mã ảnh SVG cho các Huy hiệu theo từng mốc tiến hóa
+// ===== Cấp 5 (600h, 800h, 1000h): tím hoàng gia viền vàng =====
+function topStops(id, list) {
+    return list.map((c, i) => `<stop offset="${i / (list.length - 1)}" stop-color="${c}"/>`).join('');
+}
+
+function generateTopHourSVG(hours) {
+    const id = 'top' + hours;
+    const star = 'M0-8Q1-1 8 0Q1 1 0 8Q-1 1-8 0Q-1-1 0-8Z';
+    const text = (y, size) => `<text x="0" y="${y}" font-family="'Plus Jakarta Sans', sans-serif" font-size="${size}" font-weight="800" fill="#ffe9a8" text-anchor="middle">${hours}h</text>`;
+    const gold = `<linearGradient id="${id}au" x1="0" y1="0" x2="1" y2="1">${topStops(id, ['#fff6c6', '#d9a328', '#fff0a0', '#c58a14'])}</linearGradient>`;
+    const halo = (color) => `<radialGradient id="${id}h"><stop offset=".65" stop-color="${color}" stop-opacity=".7"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`;
+
+    if (hours < 1000) {
+        // 600h: kim cương; 800h: ngôi sao trên quỹ đạo
+        const art = hours < 800
+            ? `<path d="M-18-20L-10-30H10L18-20L0 2Z" fill="#dff6ff" stroke="#fff"/>
+               <path d="M-18-20H18M-10-30L-6-20L0 2L6-20L10-30M-6-20L0-30L6-20" fill="none" stroke="#5aa9e6" stroke-width="1.2"/>
+               <g fill="#fff6c8"><path d="${star}" transform="translate(-30 -8) scale(.6)"/><path d="${star}" transform="translate(30 -12) scale(.5)"/></g>`
+            : `<ellipse cx="0" cy="-15" rx="32" ry="10" fill="none" stroke="url(#${id}au)" stroke-width="2" transform="rotate(-18 0 -15)"/>
+               <path d="${star}" transform="translate(0 -15) scale(2.2)" fill="#fff"/>
+               <g fill="#fff6c8"><circle cx="-26" cy="-20" r="1.8"/><circle cx="22" cy="-33" r="1.5"/><circle cx="30" cy="2" r="1.8"/><circle cx="-30" cy="6" r="1.4"/><circle cx="28" cy="-20" r="2.6"/></g>`;
+        return `<svg viewBox="-50 -50 100 100" width="100%" height="100%" overflow="visible" xmlns="http://www.w3.org/2000/svg">
+            <defs>${gold}${halo('#9a86ff')}
+                <linearGradient id="${id}bg" x1="0" y1="0" x2="1" y2="1">${topStops(id, ['#b86bf0', '#7a22b8', '#360a5e'])}</linearGradient></defs>
+            <circle r="57" fill="url(#${id}h)"/>
+            <circle r="46" fill="url(#${id}bg)" stroke="url(#${id}au)" stroke-width="4"/>
+            ${art}${text(26, 19)}
+        </svg>`;
+    }
+
+    // 1000h: thiên hà gồm các hạt sao nhỏ (số ngẫu nhiên cố định, lần nào vẽ cũng giống nhau)
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const colors = ['#ffffff', '#bfe3ff', '#d9c4ff', '#ffd9ee', '#ffe9a8'];
+    const n = (v) => v.toFixed(1);
+    let stars = '';
+    for (let i = 0; i < 420; i++) {
+        const t = Math.pow(rnd(), 0.8);
+        const radius = 5 + t * 56 + (rnd() - 0.5) * 7;
+        const angle = (i % 3) * 2.094 + t * 4.6 + (rnd() - 0.5) * 1.1;
+        const x = Math.cos(angle) * radius, y = Math.sin(angle) * radius * 0.62;
+        const cx = x * 0.94 + y * 0.343, cy = -x * 0.343 + y * 0.94 - 8;
+        stars += `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(0.4 + rnd() * rnd() * 1.5 * (1.1 - t * 0.5))}" fill="${colors[Math.floor(rnd() * 5)]}" opacity="${n(0.6 + rnd() * 0.4)}"/>`;
+    }
+    let pearls = '';
+    for (let i = 0; i < 40; i++) {
+        const a = i * Math.PI / 20;
+        pearls += `<circle cx="${n(Math.cos(a) * 72)}" cy="${n(Math.sin(a) * 72)}" r="${i % 2 ? 1.2 : 2.2}" fill="#ffe9a0"/>`;
+    }
+    const gems = [[0, -80], [80, 0], [0, 80], [-80, 0]]
+        .map(([x, y]) => `<path d="M${x} ${y - 9}l7 9l-7 9l-7-9z" fill="#e9fbff" stroke="#8a6410"/>`).join('');
+    return `<svg viewBox="-78 -78 156 156" width="100%" height="100%" overflow="visible" xmlns="http://www.w3.org/2000/svg">
+        <defs>${gold}${halo('#ffd86a')}
+            <radialGradient id="${id}sky">${topStops(id, ['#3d2a78', '#1a0f48', '#0a0624'])}</radialGradient>
+            <radialGradient id="${id}core"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffe6a6" stop-opacity=".85"/><stop offset="1" stop-color="#ffe6a6" stop-opacity="0"/></radialGradient></defs>
+        <circle r="100" fill="url(#${id}h)"/>
+        <circle r="84" fill="url(#${id}au)"/><circle r="76" fill="#1a0f48"/>${pearls}
+        <circle r="68" fill="url(#${id}sky)" stroke="url(#${id}au)" stroke-width="2.5"/>
+        ${stars}<circle cy="-8" r="17" fill="url(#${id}core)"/>${gems}${text(52, 30)}
+    </svg>`;
+}
+
 function generateBadgeSVG(milestone) {
+    if (milestone >= 600) return generateTopHourSVG(milestone);
     let colorStart, colorEnd, textSize, textLabel, bgShape, textY;
 
     // Path chuẩn của 1 ngôi sao 5 cánh (Dùng chung để dễ quản lý)
@@ -1244,19 +1307,19 @@ function generateBadgeSVG(milestone) {
 
     if (milestone === 0) {
         // CẤP 0: HẠT GIỐNG (Giữ nguyên hình hạt mầm mộc mạc)
-        colorStart = "#b3cd91"; colorEnd = "#834256";
+        colorStart = "#e8b48a"; colorEnd = "#8c5a35";
         textLabel = "SEED"; textSize = "14"; textY = "34.5"; // Chữ nằm chính giữa
         bgShape = `<path d="M32 20 C 40 30 42 42 32 48 C 22 42 24 30 32 20 Z" fill="#ffffff" opacity="0.4"/>`;
         
     } else if (milestone <= 7) {
         // CẤP 1 (1h, 3h, 7h): 1 SAO TO (Nổi bật)
-        colorStart = "#a8e6cf"; colorEnd = "#3b7b54";
+        colorStart = "#ffc93d"; colorEnd = "#e8741f";
         textLabel = milestone + "h"; textSize = "18"; textY = "38"; // Chữ hạ thấp xuống để nhường chỗ cho sao
         bgShape = `<g transform="translate(32, 16) scale(1.3)"><path d="${starPath}" fill="#ffffff" opacity="0.8"/></g>`;
         
     } else if (milestone <= 70) {
         // CẤP 2 (10h, 30h, 70h): 2 SAO CÂN XỨNG
-        colorStart = "#89e4f0"; colorEnd = "#29afb9";
+        colorStart = "#79c8ae"; colorEnd = "#297957";
         textLabel = milestone + "h"; textSize = "18"; textY = "38";
         bgShape = `
             <g fill="#ffffff" opacity="0.8">
@@ -1266,7 +1329,7 @@ function generateBadgeSVG(milestone) {
             
     } else if (milestone <= 400) {
         // CẤP 3 (100h, 200h, 400h): 3 SAO (Đội hình vương miện)
-        colorStart = "#f6d365"; colorEnd = "#fda085";
+        colorStart = "#5468ee"; colorEnd = "#1c2aa8";
         textLabel = milestone + "h"; textSize = "18"; textY = "38";
         bgShape = `
             <g fill="#ffffff" opacity="0.8">
@@ -1850,38 +1913,20 @@ function generateStreakSVG(weeks) {
     let gradientId, fillConfig, dropShadow;
     let textColor = "#ffffff"; // Mặc định chữ màu trắng
 
-    // Phân nhóm 3 dải màu theo đúng yêu cầu
-    if (weeks <= 20) {
-        // Nhóm 1: Màu Đồng / Đất Nung (Earth Bronze)
-        gradientId = `streak-earth-${weeks}`;
-        fillConfig = `<linearGradient id="${gradientId}" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#ffdbc0" />
-                        <stop offset="100%" stop-color="#8c5a35" />
-                      </linearGradient>`;
-        dropShadow = '';
-    } else if (weeks <= 100) {
-        // Nhóm 2: Xanh Lục Bảo sâu (Deep Emerald)
-        gradientId = `streak-emerald-${weeks}`;
-        fillConfig = `<linearGradient id="${gradientId}" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#79c8ae" />
-                        <stop offset="100%" stop-color="#297957" />
-                      </linearGradient>`;
-        dropShadow = '';
-    } else {
-        // Nhóm 3 (150w+): Kim Cương Tỏa Sáng (Glowing Diamond)
-        gradientId = `streak-diamond-${weeks}`;
-        fillConfig = `<linearGradient id="${gradientId}" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#ffffff" />
-                        <stop offset="40%" stop-color="#cceef7" />
-                        <stop offset="100%" stop-color="#89d2e9" />
-                      </linearGradient>
-                      <filter id="glow-diamond-${weeks}" x="-30%" y="-30%" width="160%" height="160%">
-                        <feGaussianBlur stdDeviation="4" result="blur" />
-                        <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                      </filter>`;
-        dropShadow = 'filter="url(#glow-diamond-${weeks})"';
-        textColor = "#124a52"; // Chữ màu xanh thẫm để nổi bật trên nền kim cương sáng
-    }
+    // Thang màu chung với huy hiệu giờ
+    const colors = weeks <= 20 ? ['#e8b48a', '#8c5a35']
+        : weeks <= 60 ? ['#ffc93d', '#e8741f']
+        : weeks <= 100 ? ['#79c8ae', '#297957']
+        : weeks <= 200 ? ['#5468ee', '#1c2aa8']
+        : ['#b86bf0', '#360a5e'];
+    gradientId = `streak-grad-${weeks}`;
+    fillConfig = `<linearGradient id="${gradientId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="${colors[0]}" />
+                    <stop offset="100%" stop-color="${colors[1]}" />
+                  </linearGradient>`;
+    // Cấp cao nhất: viền vàng và quầng sáng tím
+    const isTop = weeks > 200;
+    dropShadow = isTop ? 'style="filter: drop-shadow(0 0 5px #9a86ff)"' : '';
 
     // Tọa độ vẽ Lục giác bo tròn góc (Rounded Hexagon)
     const hexPath = "M50 4 C53 4 56 6 58 7.5 L88 25 C92 27 94 30 94 34 L94 66 C94 70 92 73 88 75 L58 92.5 C56 94 53 96 50 96 C47 96 44 94 42 92.5 L12 75 C8 73 6 70 6 66 L6 34 C6 30 8 27 12 25 L42 7.5 C44 6 47 4 50 4 Z";
@@ -1891,7 +1936,7 @@ function generateStreakSVG(weeks) {
         <defs>
             ${fillConfig}
         </defs>
-        <path d="${hexPath}" fill="url(#${gradientId})" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" ${dropShadow}></path>
+        <path d="${hexPath}" fill="url(#${gradientId})" stroke="${isTop ? '#e8b83e' : 'rgba(255,255,255,0.25)'}" stroke-width="${isTop ? 4 : 1.5}" ${dropShadow}></path>
         
         <!-- Căn chỉnh con số và chữ 'w' -->
         <text x="50" y="58" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="28" fill="${textColor}" text-anchor="middle" letter-spacing="0.5">

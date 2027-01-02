@@ -149,7 +149,7 @@ window.createZenSync = async function (app, auth, SDK) {
             overlay.className = "modal-overlay zen-modal auth-overlay";
             overlay.innerHTML = `<div class="modal-content auth-box" role="dialog" aria-modal="true">
                 <h3 class="modal-title">${needConsent ? "Đồng bộ dữ liệu của bạn" : "Đưa vào tài khoản?"}</h3>
-                ${needConsent ? `<p class="auth-note">App sẽ lưu trên Google Firebase (máy chủ ngoài Việt Nam): email, tên, thời điểm và thời lượng buổi tập, tên bài, các lợi ích bạn ghi nhận (gồm cả cảm xúc), và kết quả khảo sát về tâm trạng. Mục đích: xem lại trên nhiều thiết bị.</p>
+                ${needConsent ? `<p class="auth-note">App sẽ lưu trên Google Firebase (máy chủ ngoài Việt Nam): email, tên, thông tin lịch sử các buổi thiền, và các lần khảo sát về tâm trí của bạn. Mục đích: có thể xem thông tin trên nhiều thiết bị được bạn đăng nhập.</p>
                 <label class="auth-consent"><input type="checkbox" data-agree> <span>Tôi đồng ý.</span></label>` : ""}
                 ${items ? `<label class="auth-consent"><input type="checkbox" data-merge checked> <span>Đưa ${items} đang có trên máy này vào tài khoản. Bỏ chọn nếu không phải của bạn.</span></label>` : ""}
                 <a class="auth-link" href="privacy.html" target="_blank" rel="noopener">Thông báo quyền riêng tư</a>

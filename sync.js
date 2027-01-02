@@ -214,7 +214,7 @@ window.createZenSync = async function (app, auth, SDK) {
         const ok = await sync();
         const left = [dirty().length && `${dirty().length} buổi tập`, surveyDirty().length && `${surveyDirty().length} kết quả khảo sát`, clearPending() && "lệnh xóa khảo sát"].filter(Boolean).join(", ");
         zenModal("Đăng xuất?",
-            ok ? "Lịch sử tập và khảo sát sẽ được xóa khỏi máy này. Dữ liệu vẫn còn trong tài khoản của bạn."
+            ok ? "Lịch sử tập và khảo sát sẽ được xóa khỏi máy này. Dữ liệu vẫn lưu tài khoản và sẽ đồng bộ khi bạn đăng nhập lại. Hãy vào Lịch Sử, xuất file lưu lại nếu cần."
                : `Chưa đồng bộ được${left ? `: ${left}` : ""}. Đăng xuất bây giờ, phần chưa lưu sẽ mất. Muốn giữ, hãy bấm Hủy và thử lại khi có mạng.`,
             "Đăng xuất và xóa", () => signOut().catch(e => console.warn(e)), "Hủy", null, true);
     }

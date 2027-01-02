@@ -166,14 +166,24 @@ const FIREBASE_CONFIG = {
         if (!auth.currentUser) return openLogin();
         const unverified = !user.emailVerified;
         if (!unverified) sync?.start(user);
-        const overlay = sheet(`<h3 class="modal-title">Tài khoản</h3>
-            <p class="auth-note"></p>
-            ${unverified ? '<button type="button" class="zen-btn" data-resend>Gửi lại thư xác minh</button>' : ""}
-            <button type="button" class="zen-btn zen-outline" data-out>Đăng xuất</button>
-            <a class="auth-link" href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a>
-            <button type="button" class="auth-link auth-delete" data-delete>Xóa tài khoản</button>
-            <button type="button" class="auth-close" data-close>Đóng</button>`, "auth-drawer");
+                const overlay = sheet(`<h3 class="modal-title">Tài khoản</h3>
+            <div class="drawer-user">
+                <span class="drawer-avatar" aria-hidden="true"></span>
+                <div><strong></strong><p class="auth-note"></p></div>
+            </div>
+            <div class="drawer-links">
+                <a class="auth-link" href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a>
+                <button type="button" class="auth-link auth-delete" data-delete>Xóa tài khoản</button>
+            </div>
+            <div class="drawer-foot">
+                ${unverified ? '<button type="button" class="zen-btn" data-resend>Gửi lại thư xác minh</button>' : ""}
+                <button type="button" class="zen-btn zen-outline" data-out>Đăng xuất</button>
+                <button type="button" class="zen-btn" data-close>Đóng</button>
+            </div>`, "auth-drawer");
         const $ = q => overlay.querySelector(q);
+        const name = user.displayName || user.email.split("@")[0];
+        $(".drawer-avatar").textContent = name.charAt(0).toUpperCase();
+        $(".drawer-user strong").textContent = name;
         $(".auth-note").textContent = user.email + (unverified ? " (chưa xác minh, chưa đồng bộ)" : "");
         $("[data-out]").onclick = () => { overlay.remove(); (sync ? sync.logout() : A.signOut(auth)).catch(e => alert(explain(e))); };
         $("[data-delete]").onclick = () => { overlay.remove(); openDelete(user); };

@@ -933,6 +933,10 @@ function renderPracticeHistory() {
 }
 
 // Hàm phụ trợ sinh ra mã HTML cho thẻ lịch sử (để dùng chung cho cả ngoài web lẫn trong Modal)
+// Chữ lấy từ CSV/cloud luôn hiển thị dạng chữ, không chạy như HTML
+function escapeHtml(v) {
+    return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 function generateHistoryHTML(historyArray) {
     let htmlContent = '';
     historyArray.forEach(session => {
@@ -941,7 +945,7 @@ function generateHistoryHTML(historyArray) {
         if (session.benefits && session.benefits.length > 0) {
             benefitsHtml = session.benefits.map(b => {
                 const groupName = BENEFIT_COLOR_MAP[b] || 'empty';
-                return `<span class="history-chip chip-${groupName}" style="padding: 4px 10px; border-radius: 12px; font-size: 12px; display: inline-block;">${b}</span>`;
+                return `<span class="history-chip chip-${groupName}" style="padding: 4px 10px; border-radius: 12px; font-size: 12px; display: inline-block;">${escapeHtml(b)}</span>`;
             }).join('');
         } else {
             benefitsHtml = `<span style="color: #999; font-size: 13px; font-style: italic; display: flex; align-items: center; gap: 5px;">
@@ -963,7 +967,7 @@ function generateHistoryHTML(historyArray) {
         // Đảm bảo tương thích ngược: Nếu dữ liệu cũ không có trackTitle thì bỏ qua
         let titleHtml = "";
         if (session.trackTitle) {
-            titleHtml = `<span style="margin: 0 4px; color: #ddd;">•</span> <span style="color: #5a7365; font-weight: 600;">${session.trackTitle}</span>`;
+            titleHtml = `<span style="margin: 0 4px; color: #ddd;">•</span> <span style="color: #5a7365; font-weight: 600;">${escapeHtml(session.trackTitle)}</span>`;
         }
 
         htmlContent += `
@@ -973,10 +977,10 @@ function generateHistoryHTML(historyArray) {
                     
                     <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;">
                         <strong style="color: #2c4a3e; font-size: 16px; letter-spacing: 0.3px;">
-                            ${dateStr}
+                            ${escapeHtml(dateStr)}
                         </strong>
                         <span style="color: #888; font-size: 13px;">
-                            lúc ${timeStr} <span style="margin: 0 4px; color: #ddd;">•</span> ${session.duration} Phút ${titleHtml}
+                            lúc ${escapeHtml(timeStr)} <span style="margin: 0 4px; color: #ddd;">•</span> ${session.duration} Phút ${titleHtml}
                         </span>
                     </div>
 

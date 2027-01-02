@@ -1823,7 +1823,6 @@ body.practicing .visualizer-card .pacing-bars { margin-bottom: 20px; }
 .tab-container .auth-btn { top: 50%; right: 16px; transform: translateY(-50%); }
 .auth-remind { margin: 10px 0; font-size: 13px; color: #4a544f; }
 .brand { position: relative; }
-@media (max-width: 768px) { .brand .auth-btn { top: 4px; right: 0; width: 32px; height: 32px; font-size: 14px; } .brand .auth-btn::after { inset: -6px; } }
 .auth-overlay .auth-box { box-sizing: border-box; width: 92%; max-width: 380px; max-height: 94%; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
 .auth-box > *, .auth-box form > * { flex-shrink: 0; }
 .auth-box form { display: flex; flex-direction: column; gap: 10px; }
@@ -1852,14 +1851,13 @@ a.auth-link { display: inline-block; }
 .modal-overlay.auth-overlay.auth-drawer { justify-content: flex-end; align-items: stretch; padding: 0; }
 .auth-overlay.auth-drawer .auth-box { width: min(360px, 88%); max-width: none; height: 100%; max-height: 100%; margin: 0; border-radius: 22px 0 0 22px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); animation: auth-slide .25s ease-out; }
 @keyframes auth-slide { from { transform: translateX(100%); } }
-@media (max-width: 768px) { .auth-drawer .auth-box > :first-child { margin-top: auto; } } /* dồn nút xuống tầm ngón cái */
 
 /* Nút tài khoản trên mobile (v2) */
 @media (max-width: 768px) {
   .brand { box-sizing: border-box; width: 100%; justify-content: flex-start; padding-right: 52px; }
   .brand-tagline { text-align: left; }
-  .brand .auth-btn { top: 50%; right: 0; width: 40px; height: 40px; font-size: 15px; transform: translateY(-50%); }
-  .brand .auth-btn::after { inset: -4px; }
+  .brand .auth-btn { top: 50%; right: 0; width: 34px; height: 34px; font-size: 14px; transform: translateY(-50%); }
+  .brand .auth-btn::after { inset: -6px; }
 }
 /* Desktop: tab rộng hơn, avatar thẳng mép phải cột nội dung */
 @media (min-width: 769px) {
@@ -1873,4 +1871,56 @@ a.auth-link { display: inline-block; }
   .tab-container .tab-button { font-size: 17px; font-weight: 600; }
   .tab-container .tab-button:not(.active) { color: #4a544f; }
   .tab-container .tab-icon { width: 22px; height: 22px; }
+}
+button, input, select, textarea { font-family: inherit; }
+
+/* Nút tài khoản: nhẹ hơn */
+.auth-btn:not(.signed-in) { border-color: transparent; background: transparent; color: #6f7a74; }
+.auth-btn:not(.signed-in):hover { background: #eae3d5; }
+.auth-btn.signed-in { width: 34px; height: 34px; font-size: 14px; }
+.auth-btn::after { inset: -6px; }
+
+/* Drawer: góc vuông, vòng sóng ở góc trên */
+.auth-overlay.auth-drawer .auth-box {
+  border-radius: 0; padding: 28px 24px calc(20px + env(safe-area-inset-bottom, 0px)); gap: 16px;
+  background: radial-gradient(circle at 100% 0, rgba(111,175,128,.16) 0 130px, transparent 131px 158px, rgba(72,114,94,.18) 159px 160px, transparent 161px 194px, rgba(72,114,94,.09) 195px 196px, transparent 197px), #f7f5f0;
+}
+.auth-overlay.auth-drawer .modal-title { margin: 0; text-align: left; }
+.auth-drawer .auth-box > .auth-close { margin-top: auto; }
+.drawer-user { display: flex; align-items: center; gap: 14px; padding: 16px; background: #fff; border: 1px solid #eae3d5; border-radius: 14px; text-align: left; }
+.drawer-user > div { min-width: 0; }
+.drawer-user strong { color: #2c4a3e; overflow-wrap: anywhere; }
+.drawer-avatar { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #eae3d5; color: #2c4a3e; font-weight: 700; font-size: 18px; }
+.drawer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.drawer-foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+
+/* Desktop rộng: logo, tab, tài khoản trên một hàng */
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 88px; }
+  .site-header { box-sizing: border-box; position: sticky; top: 0; height: 76px; display: flex; align-items: center;
+    padding: 0 max(20px, calc((100% - 1060px) / 2)); }
+  .brand { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 10px; margin: 0; text-align: left; }
+  .brand-logo { grid-row: 1 / 3; width: 44px; height: 44px; }
+  .brand-title { margin: 0; font-size: 1.5rem; letter-spacing: 2px; }
+  .brand-tagline { grid-column: 2; margin: 0; font-size: 0.65rem; letter-spacing: 0.5px; white-space: nowrap; }
+
+  .tab-container { height: 76px; margin-top: -76px; justify-content: flex-end; gap: 4px;
+    padding: 0 calc(max(20px, (100% - 1060px) / 2) + 56px) 0 0;
+    background: transparent; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .tab-container > .tab-button { flex: 0 0 auto; padding: 0 16px; }
+  .tab-container .tab-button { font-size: 16px; }
+
+  body:has(.modal-overlay:not(.hidden)) :is(.site-header, .tab-container) { z-index: 1; }
+}
+
+/* Desktop rộng: khoảng cách tab, vạch ngăn avatar, tab đang chọn nền bo góc */
+@media (min-width: 1024px) {
+  .tab-container { gap: 16px; padding-right: calc(max(20px, (100% - 1060px) / 2) + 80px); }
+  .tab-container::after { content: ""; position: absolute; top: 24px; bottom: 24px;
+    right: calc(max(20px, (100% - 1060px) / 2) + 58px); border-left: 1px solid #eae3d5; }
+  .tab-container > .tab-button { align-self: center; height: 44px; min-height: 44px; padding: 0 18px; border-radius: 12px; }
+  .tab-container .tab-icon { width: 18px; height: 18px; }
+  .tab-container .tab-button:hover { background: #f7f5f0; }
+  .tab-container .tab-button.active { background: #e8f0ea; }
+  .tab-container .tab-button.active::before, .tab-container .tab-button.active::after { content: none; }
 }

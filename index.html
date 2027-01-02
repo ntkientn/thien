@@ -464,6 +464,7 @@
                     <p class="audio-hint-notice" id="audio-hint">
                         <b>Lưu ý:</b> Nhớ lắng nghe âm thanh hướng dẫn nhịp thở ở 2 phút đầu. Giai đoạn sau, hãy buông xả để hơi thở diễn ra hoàn toàn tự nhiên.
                     </p>
+                    <p class="screen-off-hint" id="screen-off-hint">Bạn có thể tắt màn hình, khép mắt lại, và an yên thiền tập.</p>
                     <button type="button" id="btn-end-practice" class="btn-end-practice">Kết thúc</button>
                 </div>
             <div id="end-confirm" class="end-confirm hidden">
@@ -551,6 +552,10 @@
                         <ul id="history-list" class="history-list-items">
                             <li class="empty-history">Chưa có dữ liệu khảo sát trước đó. Hãy hoàn thành bài test đầu tiên!</li>
                         </ul>
+                        <div class="data-actions">
+                            <button type="button" class="data-btn" id="btn-import-survey">Nhập file CSV</button>
+                            <button type="button" class="data-btn" id="btn-export-survey">Xuất file CSV</button>
+                        </div>
                         <button class="btn-danger-light" onclick="clearSurveyHistory()">Xóa Lịch Sử</button>
                     </div>
                 </div>

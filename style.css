@@ -1924,3 +1924,35 @@ button, input, select, textarea { font-family: inherit; }
   .tab-container .tab-button.active { background: #e8f0ea; }
   .tab-container .tab-button.active::before, .tab-container .tab-button.active::after { content: none; }
 }
+
+/* Cuộn tới khung Bài Đọc: chỉ chừa đúng phần header đang ghim */
+.article-frame { scroll-margin-top: 12px; }
+@media (min-width: 769px) and (max-width: 1023px) { .article-frame { scroll-margin-top: 64px; } }
+@media (min-width: 1024px) { .article-frame { scroll-margin-top: 0; } } /* html đã có scroll-padding 88px */
+
+/* Nút tài khoản chưa đăng nhập: vòng tròn cùng cỡ avatar */
+.auth-btn:not(.signed-in) { width: 34px; height: 34px; border-color: #48725e; background: #fff; color: #48725e; }
+.auth-btn svg { width: 18px; height: 18px; }
+
+/* Lời nhắc tắt màn hình */
+.screen-off-hint { display: none; margin: 20px auto 0; max-width: 360px; text-align: center; color: #48725e; font: italic 15px/1.6 'Playfair Display', serif; }
+body.practicing .screen-off-hint { display: block; }
+body.practicing .screen-off-hint.fade-out { display: none; }
+
+/* Huy hiệu đủ 100 lần */
+.recap-pebble-count.is-full { background: #fbf1d9; color: #8a6414; }
+
+/* Xuất / nhập CSV */
+.export-option { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-size: 14px; color: #4a544f; cursor: pointer; }
+.export-option input { width: 18px; height: 18px; accent-color: #2c4a3e; }
+.data-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; margin: 12px 0; border-top: 1px dashed #eae3d5; padding-top: 8px; }
+.data-btn { min-height: 44px; padding: 0 8px; background: transparent; border: 0; color: #6f7a74; font: 600 13px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+.data-btn:hover { color: #2c4a3e; }
+
+/* Xóa lịch sử khảo sát: thao tác phụ, nằm riêng dưới cùng */
+.history-card > .btn-danger-light { display: block; width: auto; min-height: 44px; margin: 16px auto 0; padding: 0 16px; background: transparent; border: 0; color: #a35c4c; font: 500 12.5px 'Plus Jakarta Sans', sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.history-card:has(.empty-history) > .btn-danger-light { display: none; }
+
+/* Nhãn huy hiệu luôn nằm một dòng */
+.recap-pebble-count { white-space: nowrap; }
+.recap-pebble-count.is-full { padding-left: 6px; padding-right: 6px; }

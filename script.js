@@ -527,6 +527,7 @@ function togglePractice() {
         elapsedTime = 0;
         clockStart = 0;
         stopSoundPreview();
+        document.getElementById("screen-off-hint").classList.remove("fade-out");
         document.body.classList.add("practicing");
         sessionStartTime = new Date(); // THÊM DÒNG NÀY: Chốt giờ bắt đầu
 
@@ -671,6 +672,7 @@ function transitionToMeditation() {
     // 5. Ẩn thanh Pacing
     document.getElementById("pacing-bars-container").classList.add("fade-out");
     document.getElementById("audio-hint").classList.add("fade-out");
+    document.getElementById("screen-off-hint").classList.add("fade-out");
 }
 
 function updateTimerDisplay(seconds) {
@@ -1049,152 +1051,186 @@ function recoverId(rawId, isoDate) {
     return /^\d{13}$/.test(rawId) ? Number(rawId) : Date.parse(isoDate);
 }
 
-// 1. XUẤT DỮ LIỆU (EXPORT CSV) - Đã được chuẩn hóa để an toàn khi Import
-document.getElementById('btn-export-csv').addEventListener('click', () => {
-    if (!(JSON.parse(localStorage.getItem('zenPracticeHistory')) || []).length) {
-        alert("Chưa có dữ liệu để xuất.");
-        return;
-    }
-    zenModal("Xuất file CSV?", "Lịch sử thiền tập sẽ được tải về máy của bạn.", "Xuất file", exportPracticeCSV, "Hủy");
-});
+// 1. XUẤT DỮ LIỆU (EXPORT CSV): buổi tập, khảo sát, hoặc cả hai trong một file
+const PRACTICE_HEADER = "ID,ISO_Date,Ngày giờ hiển thị,Thời lượng (phút),Bài thiền,Thành quả";
+const SURVEY_HEADER = "ID_Khảo_sát,ISO_Date,Ngày giờ,Mã bài,Tên bài,Điểm gốc (10-40),Điểm (/100),Mức";
+const readList = key => { try { return JSON.parse(localStorage.getItem(key)) || []; } catch (e) { return []; } };
+const DATA_NAMES = { practice: "lịch sử thiền tập", survey: "lịch sử khảo sát" };
+const DATA_KEYS = { practice: "zenPracticeHistory", survey: "meditation_survey_history" };
 
-function exportPracticeCSV() {
-    const history = JSON.parse(localStorage.getItem('zenPracticeHistory')) || [];
-    if (history.length === 0) {
-        alert("Chưa có dữ liệu để xuất.");
-        return;
+function askExport(primary) {
+    const other = primary === "practice" ? "survey" : "practice";
+    const has = type => readList(DATA_KEYS[type]).length > 0;
+    if (!has(primary) && !has(other)) return alert("Chưa có dữ liệu để xuất.");
+
+    const main = has(primary) ? primary : other;
+    const message = has(primary)
+        ? `File ${DATA_NAMES[main]} sẽ được tải về máy của bạn.`
+        : `Chưa có ${DATA_NAMES[primary]}. Bạn có muốn tải ${DATA_NAMES[other]}?`;
+    let check = null;
+    zenModal("Xuất file CSV?", message, "Xuất file",
+        () => exportCSV(check?.checked ? ["practice", "survey"] : [main]), "Hủy");
+
+    if (has(primary) && has(other)) {
+        const label = document.createElement("label");
+        label.className = "export-option";
+        label.innerHTML = `<input type="checkbox" checked> Xuất kèm ${DATA_NAMES[other]}`;
+        check = label.firstChild;
+        [...document.querySelectorAll(".zen-actions")].pop().before(label);
     }
-    
-    // THÊM BOM (Byte Order Mark) để Excel mở tiếng Việt có dấu không bị lỗi font
-    let csvContent = "\uFEFF"; 
-    // Các cột 'ID' và 'ISO_Date' đóng vai trò như neo kỹ thuật để phục hồi chính xác
-    csvContent += "ID,ISO_Date,Ngày giờ hiển thị,Thời lượng (phút),Bài thiền,Thành quả\n";
-    
-    history.forEach(row => {
-        const id = row.id || "";
-        const isoDate = row.isoDate || "";
-        const display = csvText(row.displayDate); // Bọc ngoặc kép để Excel không tự sửa format ngày
-        const duration = row.duration || 0;
-        const track = csvText(row.trackTitle);
-        const benefits = csvText((row.benefits || []).join(' | ')); // Các mảng nối với nhau bằng dấu gạch đứng
-        
-        csvContent += `${id},${isoDate},${display},${duration},${track},${benefits}\n`;
-    });
-    
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+}
+
+function practiceCsv() {
+    return [PRACTICE_HEADER, ...readList(DATA_KEYS.practice).map(row => [
+        row.id || "",
+        row.isoDate || "",
+        csvText(row.displayDate), // Bọc ngoặc kép để Excel không tự sửa format ngày
+        row.duration || 0,
+        csvText(row.trackTitle),
+        csvText((row.benefits || []).join(' | '))
+    ].join(','))].join('\n');
+}
+
+function surveyCsv() {
+    return [SURVEY_HEADER, ...readList(DATA_KEYS.survey).map(r => {
+        const view = surveyData ? toView(r) : r; // bản ghi cũ: cột Điểm gốc giữ nguyên để nhập lại đúng
+        return [
+            r.id || "",
+            r.id ? new Date(r.id).toISOString() : "",
+            csvText(r.date),
+            csvText(r.surveyId),
+            csvText(surveyData ? findSurvey(view.surveyId)?.title : ""),
+            r.score,
+            surveyData ? pct(view.score) : "",
+            csvText(surveyData ? surveyData.levels[levelOf(view.score)].name : r.state)
+        ].join(',');
+    })].join('\n');
+}
+
+function exportCSV(types) {
+    const blocks = types.map(t => t === "practice" ? practiceCsv() : surveyCsv());
+    const name = types.map(t => t === "practice" ? "BuoiThien" : "KhaoSat").join("_");
+    // BOM để Excel mở tiếng Việt không lỗi font
+    const blob = new Blob(["\uFEFF" + blocks.join('\n\n') + '\n'], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement("a");
-    const dateStr = new Date().toISOString().split('T')[0];
     link.href = URL.createObjectURL(blob);
-    link.download = `ThienDinh_Data_${dateStr}.csv`;
-    
+    link.download = `ThienDinh_${name}_${new Date().toLocaleDateString('en-CA')}.csv`; // ngày theo giờ máy
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
 }
 
-// 2. KÍCH HOẠT HỘP THOẠI CHỌN FILE
-document.getElementById('btn-import-csv').addEventListener('click', () => {
-    document.getElementById('file-import-csv').click();
-});
+document.getElementById('btn-export-csv').addEventListener('click', () => askExport("practice"));
+document.getElementById('btn-export-survey').addEventListener('click', () => askExport("survey"));
 
-// 3. THUẬT TOÁN ĐỌC VÀ NHẬP DỮ LIỆU (IMPORT CSV)
+// 2. KÍCH HOẠT HỘP THOẠI CHỌN FILE (hai nơi dùng chung)
+['btn-import-csv', 'btn-import-survey'].forEach(id => document.getElementById(id).addEventListener('click', () => {
+    document.getElementById('file-import-csv').click();
+}));
+
+// 3. NHẬP DỮ LIỆU: tự nhận biết từng khối theo dòng tiêu đề
+function headerType(row) {
+    const text = row.join(',').toLowerCase().normalize('NFC');
+    if (text.includes("id") && text.includes("iso_date") && text.includes("thời lượng")) return "practice";
+    if (text.includes("mã bài") && text.includes("điểm gốc")) return "survey";
+    return null;
+}
+
+function parsePracticeRow(cols) {
+    const id = recoverId(cols[0], cols[1]);
+    const duration = parseInt(cols[3], 10);
+    if (isNaN(id) || isNaN(duration)) throw new Error("practice");
+    return {
+        id,
+        isoDate: isNaN(Date.parse(cols[1])) ? new Date(id).toISOString() : cols[1],
+        displayDate: cols[2],
+        duration,
+        trackTitle: cols[4],
+        benefits: (cols[5] || "").split('|').map(b => b.trim()).filter(Boolean)
+    };
+}
+
+function parseSurveyRow(cols) {
+    const score = Number(cols[5]);
+    if (!Number.isInteger(score) || score < 10 || score > 40) throw new Error("survey");
+    const record = { date: cols[2], score, state: cols[7] || "" };
+    if (cols[3]) record.surveyId = cols[3];
+    const id = cols[0] ? recoverId(cols[0], cols[1]) : NaN;
+    if (!isNaN(id)) {
+        record.id = id;
+        // Lấy lại ngày giờ từ ID, phòng khi Excel đổi định dạng
+        record.date = new Date(id).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+    return record;
+}
+
+// Cùng cách nhận diện và sắp xếp với sync.js
+const surveyKeyOf = r => String(r.id || `${r.surveyId}|${r.date}|${r.score}`);
+function surveyTimeOf(r) {
+    if (r.id) return r.id;
+    const m = /(\d+):(\d+)\D+(\d+)\/(\d+)\/(\d+)/.exec(r.date || "");
+    return m ? new Date(m[5], m[4] - 1, m[3], m[1], m[2]).getTime() : 0;
+}
+
+function mergePractice(imported) {
+    const current = readList(DATA_KEYS.practice);
+    const ids = new Set(current.map(r => r.id));
+    const added = imported.filter(r => !ids.has(r.id) && ids.add(r.id));
+    if (!added.length) return 0;
+    localStorage.setItem(DATA_KEYS.practice, JSON.stringify([...current, ...added].sort((a, b) => a.id - b.id)));
+    window.dispatchEvent(new Event('zen-history-changed'));
+    refreshAfterChange();
+    renderRecap();
+    return added.length;
+}
+
+function mergeSurveyResults(imported) {
+    const current = readList(DATA_KEYS.survey);
+    const keys = new Set(current.map(surveyKeyOf));
+    // addedAt: để đồng bộ không loại bản ghi vừa khôi phục sau khi đã "Xóa Lịch Sử"
+    const added = imported.filter(r => !keys.has(surveyKeyOf(r)) && keys.add(surveyKeyOf(r)))
+        .map(r => ({ ...r, addedAt: Date.now() }));
+    const merged = [...current, ...added].sort((a, b) => surveyTimeOf(b) - surveyTimeOf(a)).slice(0, 20);
+    const count = merged.filter(r => added.includes(r)).length;
+    if (!count) return 0;
+    localStorage.setItem(DATA_KEYS.survey, JSON.stringify(merged));
+    window.dispatchEvent(new Event('zen-survey-changed'));
+    if (surveyData) { renderSurveyList(); renderSurveyHistory(); }
+    return count;
+}
+
+function importCSV(text) {
+    const data = { practice: [], survey: [] };
+    let type = null;
+    try {
+        for (const cols of readCsvRows(text)) {
+            if (cols.every(v => !v)) continue;
+            const header = headerType(cols);
+            if (header) { type = header; continue; }
+            if (!type) return alert('Lỗi: File CSV không đúng cấu trúc hoặc sai bảng mã. Trong Excel, hãy lưu dạng "CSV UTF-8".');
+            if (type === "practice" && cols.length >= 6) data.practice.push(parsePracticeRow(cols));
+            if (type === "survey" && cols.length >= 8) data.survey.push(parseSurveyRow(cols));
+        }
+    } catch (e) {
+        // Có lỗi thì không ghi gì cả
+        return alert("Lỗi: Dữ liệu trong file đã bị hỏng hoặc sai định dạng số. Chưa có gì được nhập.");
+    }
+    if (!data.practice.length && !data.survey.length) return alert("Lỗi: File CSV trống hoặc không có dữ liệu.");
+
+    const sessions = mergePractice(data.practice), surveys = mergeSurveyResults(data.survey);
+    const done = [sessions && `${sessions} buổi tập`, surveys && `${surveys} kết quả khảo sát`].filter(Boolean).join(" và ");
+    const note = data.survey.length ? " Lịch sử khảo sát giữ tối đa 20 kết quả mới nhất." : "";
+    alert((done ? `Khôi phục thành công! Đã bổ sung ${done}.` : "Không có dữ liệu mới nào được thêm.") + note);
+}
+
 document.getElementById('file-import-csv').addEventListener('change', (event) => {
     const file = event.target.files[0];
     if (!file) return;
-
     const reader = new FileReader();
-    reader.onload = function(e) {
-        const text = e.target.result;
-        const rows = readCsvRows(text);
-        if (rows.length <= 1) {
-            alert("Lỗi: File CSV trống hoặc không có dữ liệu.");
-            event.target.value = '';
-            return;
-        }
-
-        // Kiểm tra header; chữ Việt bị hỏng nghĩa là file đã lưu sai bảng mã
-        const header = rows[0].join(',').toLowerCase().normalize('NFC');
-        if (!header.includes("id") || !header.includes("iso_date") || !header.includes("thời lượng")) {
-            alert('Lỗi: File CSV không đúng cấu trúc hoặc sai bảng mã. Trong Excel, hãy lưu dạng "CSV UTF-8".');
-            event.target.value = '';
-            return;
-        }
-
-        let importedHistory = [];
-        let hasError = false;
-
-        // Quét từng dòng dữ liệu (bỏ qua dòng tiêu đề [0])
-        for (let i = 1; i < rows.length; i++) {
-            const cols = rows[i];
-
-            if (cols.length < 6) continue; // Bỏ qua nếu dòng rỗng hoặc thiếu dữ liệu
-
-            try {
-                // Tái tạo lại Object
-                const id = recoverId(cols[0], cols[1]);
-                const duration = parseInt(cols[3], 10);
-                
-                let benefits = [];
-                if (cols[5]) {
-                    benefits = cols[5].split('|').map(b => b.trim()).filter(b => b !== "");
-                }
-
-                if (isNaN(id) || isNaN(duration)) {
-                    hasError = true;
-                    break;
-                }
-
-                importedHistory.push({
-                    id: id,
-                    isoDate: isNaN(Date.parse(cols[1])) ? new Date(id).toISOString() : cols[1],
-                    displayDate: cols[2],
-                    duration: duration,
-                    trackTitle: cols[4],
-                    benefits: benefits
-                });
-            } catch (err) {
-                hasError = true;
-                break;
-            }
-        }
-
-        if (hasError) {
-            alert("Lỗi: Dữ liệu bên trong file đã bị hỏng hoặc bạn đã nhập sai định dạng số. Vui lòng kiểm tra lại file Excel.");
-        } else if (importedHistory.length > 0) {
-            // THUẬT TOÁN HỢP NHẤT (MERGE) DỮ LIỆU
-            let currentHistory = JSON.parse(localStorage.getItem('zenPracticeHistory')) || [];
-            
-            // Tạo một danh sách các ID hiện có để dò tìm siêu tốc
-            const existingIds = new Set(currentHistory.map(record => record.id));
-            let newRecordsCount = 0;
-
-            // Kiểm tra từng bản ghi trong file CSV
-            importedHistory.forEach(newRecord => {
-                // Nếu ID này chưa từng tồn tại trên máy, thì mới thêm vào
-                if (!existingIds.has(newRecord.id)) {
-                    currentHistory.push(newRecord);
-                    existingIds.add(newRecord.id);
-                    newRecordsCount++;
-                }
-            });
-
-            if (newRecordsCount === 0) {
-                alert("Không có dữ liệu mới nào được thêm. Toàn bộ lịch sử trong file CSV đã tồn tại trên máy của bạn.");
-            } else {
-                // Sắp xếp lại toàn bộ lịch sử theo đúng dòng thời gian (Từ cũ nhất đến mới nhất)
-                currentHistory.sort((a, b) => a.id - b.id);
-                
-                // Lưu ngược lại vào hệ thống
-                localStorage.setItem('zenPracticeHistory', JSON.stringify(currentHistory));
-                window.dispatchEvent(new Event('zen-history-changed'));
-                alert(`Khôi phục thành công! Đã bổ sung ${newRecordsCount} bản ghi thiền tập mới. `);
-                refreshAfterChange();
-            }
-        }
-        
-        event.target.value = ''; // Reset input để có thể nạp lại file nếu muốn
+    reader.onload = e => {
+        importCSV(e.target.result);
+        event.target.value = ''; // Reset input để có thể nạp lại file
     };
-    
     reader.readAsText(file);
 });
 
@@ -1385,6 +1421,11 @@ function generateBadgeSVG(milestone) {
     </svg>`;
 }
 
+// Đủ 100 lần thì thay số bằng "Viên mãn"
+function benefitTag(count) {
+    return count >= 100 ? 'Viên mãn' : `${count}/100`;
+}
+
 function renderDashboard() {
     const history = JSON.parse(localStorage.getItem('zenPracticeHistory')) || [];
 
@@ -1561,7 +1602,7 @@ function renderDashboard() {
     const topHoursText = top3Data.length > 0 
         ? top3Data.map(item => 
             // white-space: nowrap giúp giữ thời gian và số lần không bao giờ bị rớt dòng tách rời nhau
-            `<span style="white-space: nowrap;">${String(item.hour).padStart(2, '0')}:00 <span style="color:#e67e22; font-size: 0.9em;">(${item.count} lần)</span></span>`
+            `<span style="white-space: nowrap; color:#e67e22;">${String(item.hour).padStart(2, '0')}:00 <span style="color:#48725e; font-size: 0.9em;">(${item.count} lần)</span></span>`
           ).join(' <span style="color:#ddd; margin: 0 6px;">•</span> ')
         : "--:--";
     document.getElementById('dash-top-hours').innerHTML = topHoursText;
@@ -1605,8 +1646,10 @@ function renderDashboard() {
     let achievedBenefitsHtml = '';
     let achievedCount = 0;
 
-    BENEFITS_CONFIG.forEach(category => {
-        category.items.forEach(item => {
+    // Nhiều lần nhất lên đầu
+    const ranked = BENEFITS_CONFIG.flatMap(category => category.items)
+        .sort((a, b) => (benefitCounts[b.value] || 0) - (benefitCounts[a.value] || 0));
+    ranked.forEach(item => {
             const count = benefitCounts[item.value] || 0;
             if (count > 0) { // Chỉ show những cái đã từng đạt ít nhất 1 lần
                 achievedCount++;
@@ -1622,18 +1665,15 @@ function renderDashboard() {
                         <div class="${look.cls}" style="width: 56px; height: 56px; opacity: ${look.opacity}; transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
                             ${svgPebble}
                         </div>
-                        <div style="font-size: 11px; font-weight: 700; color: #2c4a3e; margin-top: 4px; background: #eae3d5; padding: 2px 8px; border-radius: 10px; white-space: nowrap;">
-                            ${count}/100
-                        </div>
+                        <span class="recap-pebble-count ${count >= 100 ? 'is-full' : ''}" style="margin-top: 4px; white-space: nowrap;">${benefitTag(count)}</span>
                     </div>
                 `;
             }
-        });
     });
 
     // 3. Render ra UI
     const benefitRow = document.getElementById('benefit-badges-row');
-    benefitRow.style.paddingTop = '8px'; // Chừa chỗ cho viền sáng
+    benefitRow.style.padding = '12px 12px 10px'; // Chừa chỗ cho viền sáng
     if (achievedCount > 0) {
         benefitRow.innerHTML = achievedBenefitsHtml;
     } else {
@@ -2074,7 +2114,7 @@ window.openCategoryModal = function(type, targetName = null) {
                 const svgIcon = generateBenefitSVG(item.groupClass, item.value);
                 
                 // Cập nhật text hiển thị tiến độ
-                const desc = `Tiến độ: ${count}/100 lần.<br>Bạn đã tìm thấy sự ${item.value.toLowerCase()} thông qua các buổi thiền định.`;
+                const desc = `${count >= 100 ? `Viên mãn · ${count} lần` : `Tiến độ: ${count}/100 lần`}.<br>Bạn đã tìm thấy sự ${item.value.toLowerCase()} thông qua các buổi thiền định.`;
                 
                 html += `
                     <div class="trophy-badge-item ${look.cls}" style="width: 64px; height: 64px; opacity: ${look.opacity};"
@@ -2307,6 +2347,7 @@ function finishWithVoice() {
     updateTimerDisplay(0);
     document.getElementById("breath-status").innerText = "Buổi thiền đã hoàn tất";
     document.getElementById("audio-hint").classList.add("fade-out");
+    document.getElementById("screen-off-hint").classList.add("fade-out");
     document.getElementById("pacing-bars-container").classList.add("fade-out");
 
     const openModal = () => {
@@ -2379,7 +2420,7 @@ function renderRecap() {
             const look = benefitLook(count);
             return `<button type="button" class="recap-pebble" title="${name}" aria-label="${name}: ${count} lần" onclick="openCategoryModal('benefit', '${name}')">
                 <span class="recap-pebble-art ${look.cls}" style="opacity: ${look.opacity}">${generateBenefitSVG(BENEFIT_COLOR_MAP[name], name)}</span>
-                <span class="recap-pebble-count">${count}/100</span>
+                <span class="recap-pebble-count ${count >= 100 ? 'is-full' : ''}">${benefitTag(count)}</span>
             </button>`;
         })
         .join('');
